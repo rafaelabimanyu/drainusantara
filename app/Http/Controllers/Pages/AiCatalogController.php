@@ -40,7 +40,7 @@ class AiCatalogController extends Controller
                     'slug' => $s->slug,
                     'startingPrice' => (int) $s->price_starting_from,
                     'shortDescription' => $s->short_description ?? '',
-                    'url' => url('/#layanan-' . $s->slug),
+                    'url' => route('services.show', ['slug' => $s->canonical_slug]),
                 ])
                 ->values()
                 ->all();
@@ -52,21 +52,21 @@ class AiCatalogController extends Controller
                         'slug' => 'wastafel-cuci-piring',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pelancaran leher angsa sifon dan pipa lemak dapur tanpa bongkar',
-                        'url' => url('/#layanan-wastafel'),
+                        'url' => route('services.show', ['slug' => 'jasa-wastafel-dan-cucian-piring-mampet']),
                     ],
                     [
                         'name' => 'Kloset & WC Meluap',
                         'slug' => 'kloset-wc-mampet',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pembersihan sumbatan kloset dengan spiral baja mekanikal fleksibel',
-                        'url' => url('/#layanan-kloset'),
+                        'url' => route('services.show', ['slug' => 'jasa-wc-dan-kloset-mampet']),
                     ],
                     [
                         'name' => 'Floor Drain Kamar Mandi',
                         'slug' => 'floor-drain-kamar-mandi',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pembersihan gumpalan rambut dan endapan sabun di pembuangan kamar mandi',
-                        'url' => url('/#layanan-floor-drain'),
+                        'url' => route('services.show', ['slug' => 'jasa-kamar-mandi-dan-floor-drain-mampet']),
                     ],
                 ];
             }
@@ -194,7 +194,7 @@ class AiCatalogController extends Controller
                         'identifier' => 'urn:air:drainusantara.id:geo:coverage-areas',
                         'displayName' => 'Cakupan Wilayah Operasional & SLA Teknisi',
                         'type' => 'application/json',
-                        'description' => 'Area jangkauan mobilisasi teknisi siaga di seluruh Jabodetabek, Semarang, dan Bandar Lampung.',
+                        'description' => 'Area jangkauan mobilisasi teknisi siaga di seluruh Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.',
                         'data' => [
                             'provinces' => $provinceNames,
                             'cities' => $coverageCities,
@@ -207,7 +207,7 @@ class AiCatalogController extends Controller
                             'Cakupan teknisi pipa di Semarang Barat dan sekitarnya',
                             'Wilayah jangkauan pelancar saluran air di Tangerang Selatan',
                         ],
-                        'tags' => ['coverage-area', 'geolocation', 'jabodetabek', 'semarang', 'lampung'],
+                        'tags' => ['coverage-area', 'geolocation', 'jabodetabek', 'bandung-raya', 'semarang', 'lampung', 'bali'],
                     ],
                     [
                         'identifier' => 'urn:air:drainusantara.id:fleet:equipment',

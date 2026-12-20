@@ -109,7 +109,7 @@ Route::get('/robots.txt', [Pages\SitemapController::class, 'robots'])
     ])
     ->name('robots');
 
-// llms.txt for AI crawlers (llmstxt.org)
+// llms.txt & llms-full.txt for AI crawlers (llmstxt.org)
 Route::get('/llms.txt', [Pages\SitemapController::class, 'llms'])
     ->withoutMiddleware([
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
@@ -118,6 +118,24 @@ Route::get('/llms.txt', [Pages\SitemapController::class, 'llms'])
         \App\Http\Middleware\CompressResponse::class,
     ])
     ->name('llms');
+
+Route::get('/llms-full.txt', [Pages\SitemapController::class, 'llmsFull'])
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \App\Http\Middleware\CompressResponse::class,
+    ])
+    ->name('llms.full');
+
+// Cached JSON index of searchable areas for lazy-loaded Quick Area Finder
+Route::get('/data/areas-index.json', [Pages\SitemapController::class, 'areasIndex'])
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    ])
+    ->name('data.areas-index');
 
 // Agentic Resource Discovery (ARD v1.0) AI Catalog
 Route::get('/.well-known/ai-catalog.json', [Pages\AiCatalogController::class, 'catalog'])->name('ai-catalog.well-known');

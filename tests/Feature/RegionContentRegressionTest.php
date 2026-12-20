@@ -64,14 +64,14 @@ class RegionContentRegressionTest extends TestCase
             $response = $this->get($url)->assertOk()->assertSeeText($label);
             $response->assertDontSeeText('Lihat 44 Kecamatan')->assertDontSeeText('PILIH KECAMATAN DI')->assertDontSeeText('KECAMATAN SIAGA:');
             $response->assertSee('Ketik nama kota atau area', false);
-            $dom = new \DOMDocument;
-            @$dom->loadHTML($response->getContent());
-            $data = json_decode($dom->getElementById('drainusantara-areas-data')->textContent, true, 512, JSON_THROW_ON_ERROR);
-            $this->assertSame('Kawasan', collect($data)->firstWhere('name', 'BSD City')['type']);
-            $bogor = collect($data)->firstWhere('url', route('area.city', ['city' => 'bogor']));
-            $this->assertSame('Kota & Kabupaten', $bogor['type']);
-            $this->assertStringNotContainsString('Kecamatan Siaga', $bogor['subtitle']);
+            $response->assertDontSee('id="drainusantara-areas-data"', false);
+            $response->assertSee('/data/areas-index.json', false);
         }
+        $data = $this->getJson('/data/areas-index.json')->assertOk()->json();
+        $this->assertSame('Kawasan', collect($data)->firstWhere('name', 'BSD City')['type']);
+        $bogor = collect($data)->firstWhere('url', route('area.city', ['city' => 'bogor']));
+        $this->assertSame('Kota & Kabupaten', $bogor['type']);
+        $this->assertStringNotContainsString('Kecamatan Siaga', $bogor['subtitle']);
         $this->actingAs(User::factory()->create());
         $this->get(route('admin.coverage-areas.index'))->assertOk()->assertSeeText('Nama Area')->assertDontSeeText('Kecamatan');
         $this->get(route('admin.coverage-areas.create'))->assertOk()->assertDontSeeText('kecamatan')->assertDontSeeText('{Kecamatan}');
@@ -119,7 +119,14 @@ class RegionContentRegressionTest extends TestCase
     {
         $cityData = RegionService::findCity($city);
         $this->assertContains($name, $cityData['districts']);
-        $url = route('area.detail', ['city' => $city, 'district' => \Illuminate\Support\Str::slug($name)]);
+        $districtSlug = \Illuminate\Support\Str::slug($name);
+        $url = route('area.detail', ['city' => $city, 'district' => $districtSlug]);
+        if (RegionService::isForcedCityRedirect($city, $districtSlug)) {
+            $this->assertSame($type, RegionService::districtType($cityData, $name));
+            $this->get($url)->assertStatus(301)->assertRedirect(route('area.city', ['city' => $city]));
+
+            return;
+        }
         $response = $this->get($url)->assertOk();
         $label = str_starts_with($name, $type.' ') ? $name : $type.' '.$name;
         $response->assertSeeText('Wilayah Layanan: '.$label.', '.$cityData['name'])->assertDontSeeText('KECAMATAN SEKITAR');

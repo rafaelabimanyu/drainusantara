@@ -32,8 +32,11 @@ return [
     'google' => [
         'site_verification' => env('GOOGLE_SITE_VERIFICATION'),
     ],
+    'ga4' => [
+        'id' => env('GA4_MEASUREMENT_ID', 'G-VN5KHRRZ1D') ?: null,
+    ],
     'gtm' => [
-        'id' => env('GTM_CONTAINER_ID') ?: 'GTM-5C655FNM',
+        'id' => env('GTM_CONTAINER_ID', 'GTM-5C655FNM') ?: null,
     ],
     'social' => [
         'instagram' => env('SOCIAL_INSTAGRAM', 'https://www.instagram.com/drainusantara'),
@@ -51,7 +54,8 @@ return [
         'phone' => env('COMPANY_PHONE', '+6285609009009'),
         'whatsapp' => env('WHATSAPP_NUMBER', '6285609009009'),
         'email' => env('COMPANY_OFFICE_EMAIL', 'drainusantara@gmail.com'),
-        'google_maps_url' => env('GOOGLE_MAPS_URL', 'https://maps.google.com/?cid=drainusantara'),
+        'holding_url' => env('COMPANY_HOLDING_URL', 'https://jawajayagroup.co.id/'),
+        'google_maps_url' => env('GOOGLE_MAPS_URL') ?: null,
         'address' => [
             'full' => env('COMPANY_OFFICE_ADDRESS', 'Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13810'),
             'street' => 'Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung',

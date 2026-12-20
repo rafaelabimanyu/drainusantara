@@ -88,8 +88,15 @@ class SitemapTest extends TestCase
         $this->assertStringContainsString('User-agent: Google-Extended', $content);
         $this->assertStringContainsString('User-agent: GPTBot', $content);
         $this->assertStringContainsString('User-agent: ChatGPT-User', $content);
-        $this->assertStringContainsString('User-agent: Claude-Bot', $content);
+        $this->assertStringContainsString('User-agent: OAI-SearchBot', $content);
+        $this->assertStringContainsString('User-agent: ClaudeBot', $content);
+        $this->assertStringNotContainsString('User-agent: Claude-Bot', $content);
+        $this->assertStringContainsString('User-agent: Claude-SearchBot', $content);
+        $this->assertStringContainsString('User-agent: Claude-User', $content);
         $this->assertStringContainsString('User-agent: PerplexityBot', $content);
+        $this->assertStringContainsString('User-agent: Perplexity-User', $content);
+        $this->assertStringContainsString('User-agent: Applebot-Extended', $content);
+        $this->assertStringContainsString('User-agent: Bingbot', $content);
         $this->assertStringContainsString('Sitemap: '.url('/sitemap.xml'), $content);
         $this->assertStringContainsString(url('/.well-known/ai-catalog.json'), $content);
     }
@@ -224,5 +231,109 @@ class SitemapTest extends TestCase
         $this->assertNotNull($matching);
         $this->assertSame('0 2 * * *', $matching->expression);
         $this->assertSame('Asia/Jakarta', $matching->timezone);
+    }
+
+    public function test_sitemap_decouples_service_and_static_lastmod_from_article_updates(): void
+    {
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-03-01 10:00:00', 'UTC'));
+        \App\Models\Service::create([
+            'name' => 'Wastafel Mampet',
+            'slug' => 'jasa-wastafel-dan-cucian-piring-mampet',
+            'short_description' => 'Pelancaran wastafel tanpa bongkar.',
+            'price_starting_from' => 400000,
+            'is_active' => true,
+            'order' => 1,
+        ]);
+
+        Cache::forget('sitemap.xml');
+        Cache::forget('sitemap_xml');
+        $beforeXml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+        $before = [];
+        foreach ($beforeXml->url as $entry) {
+            $before[(string) $entry->loc] = (string) $entry->lastmod;
+        }
+
+        $this->travelTo(\Illuminate\Support\Carbon::parse('2026-03-15 14:00:00', 'UTC'));
+        Article::create([
+            'title' => 'Artikel Baru Tidak Mengubah Lastmod Layanan',
+            'slug' => 'artikel-baru-tidak-mengubah-lastmod-layanan',
+            'content' => 'Konten edukasi pipa.',
+            'is_published' => true,
+        ]);
+
+        Cache::forget('sitemap.xml');
+        Cache::forget('sitemap_xml');
+        $afterXml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+        $after = [];
+        foreach ($afterXml->url as $entry) {
+            $after[(string) $entry->loc] = (string) $entry->lastmod;
+        }
+
+        $this->assertSame($before[url('/layanan')], $after[url('/layanan')]);
+        $this->assertSame($before[route('customer-service.index')], $after[route('customer-service.index')]);
+        $this->assertSame($before[route('contact')], $after[route('contact')]);
+        $this->assertNotSame($before[url('/pengetahuan')], $after[url('/pengetahuan')]);
+        $this->travelBack();
+    }
+
+    public function test_gsc_indexing_remediation_seeder_enriches_priority_districts_and_decannibalizes_semarang_article(): void
+    {
+        $existingKebonJeruk = \App\Models\CoverageArea::create([
+            'type' => 'district',
+            'province_name' => 'DKI Jakarta',
+            'city' => 'Jakarta Barat',
+            'district' => 'Kebon Jeruk',
+            'slug' => 'jakarta-barat-kebon-jeruk',
+            'local_problem_profile' => 'Catatan kustom CMS Kebon Jeruk.',
+            'is_active' => true,
+            'is_priority' => false,
+        ]);
+
+        $semarangArticle = Article::create([
+            'title' => 'Jasa Saluran Pipa Mampet Semarang: Perbaikan Cepat Tanpa Bongkar Keramik',
+            'slug' => \Database\Seeders\GscIndexingRemediationSeeder::SEMARANG_ARTICLE_SLUG,
+            'content' => 'Konten panduan Semarang.',
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        $this->seed(\Database\Seeders\GscIndexingRemediationSeeder::class);
+        // Second run must be idempotent
+        $this->seed(\Database\Seeders\GscIndexingRemediationSeeder::class);
+
+        // All 15 unindexed districts seeded with unique hyperlocal fields and no duplicates across runs
+        $this->assertSame(15, \App\Models\CoverageArea::count());
+        $this->assertSame(
+            15,
+            \App\Models\CoverageArea::whereNotNull('local_problem_profile')
+                ->whereNotNull('dispatch_route_note')
+                ->where('is_priority', true)
+                ->count()
+        );
+
+        // Existing custom local_problem_profile preserved, missing dispatch_route_note filled, is_priority promoted
+        $existingKebonJeruk->refresh();
+        $this->assertSame('Catatan kustom CMS Kebon Jeruk.', $existingKebonJeruk->local_problem_profile);
+        $this->assertNotEmpty($existingKebonJeruk->dispatch_route_note);
+        $this->assertTrue((bool) $existingKebonJeruk->is_priority);
+
+        // Newly seeded districts (including Dec 19 drop Tanjung Karang Pusat and Kota Bandung alias) render hyperlocal data
+        $cilandakHtml = $this->get('/area/jakarta-selatan/cilandak')->assertOk()->getContent();
+        $this->assertStringContainsString('Tol JORR TB Simatupang', $cilandakHtml);
+        $this->assertStringContainsString('Cipete, Fatmawati', $cilandakHtml);
+
+        $tkpHtml = $this->get('/area/bandar-lampung/tanjung-karang-pusat')->assertOk()->getContent();
+        $this->assertStringContainsString('Pasar Bambu Kuning', $tkpHtml);
+        $this->assertStringContainsString('Jl. Raden Intan', $tkpHtml);
+
+        $babakanCiparayHtml = $this->get('/area/bandung/babakan-ciparay')->assertOk()->getContent();
+        $this->assertStringContainsString('Jl. Soekarno-Hatta, Caringin', $babakanCiparayHtml);
+        $this->assertStringContainsString('Jl. Jamika-Caringin', $babakanCiparayHtml);
+
+        // Semarang article title/meta rewritten to educational angle while keeping canonical slug
+        $semarangArticle->refresh();
+        $this->assertSame(\Database\Seeders\GscIndexingRemediationSeeder::SEMARANG_ARTICLE_SLUG, $semarangArticle->slug);
+        $this->assertStringStartsWith('Panduan', $semarangArticle->title);
+        $this->assertStringStartsWith('Panduan', (string) $semarangArticle->meta_title);
     }
 }

@@ -149,6 +149,10 @@
                 </p>
             </div>
 
+            <div class="mb-8">
+                <x-pricing.transparent-rates :compact="true" :whatsapp-number="$whatsappNumber" />
+            </div>
+
             <x-conversion.quick-quote />
         </div>
     </section>

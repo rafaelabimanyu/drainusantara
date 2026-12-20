@@ -470,6 +470,16 @@
                     <label for="posko_address" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Alamat Operasional Armada</label>
                     <textarea name="posko_address" id="posko_address" rows="2" placeholder="Pusat Operasional Armada Siaga Drainusantara Area {{ $coverageArea->city }} (Melayani seluruh kelurahan di {{ $coverageArea->district }})..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-700/20 outline-hidden transition shadow-2xs">{{ old('posko_address', $coverageArea->posko_address) }}</textarea>
                 </div>
+
+                <div class="sm:col-span-2">
+                    <label for="local_problem_profile" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Karakteristik Masalah Pipa Lokal (Konten Hiper-Lokal Unik)</label>
+                    <textarea name="local_problem_profile" id="local_problem_profile" rows="2" placeholder="Contoh: Perumahan lama dengan pipa PVC 2 inch rentan lemak dapur, atau deretan ruko kuliner dengan grease trap jenuh..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-700/20 outline-hidden transition shadow-2xs">{{ old('local_problem_profile', $coverageArea->local_problem_profile) }}</textarea>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label for="dispatch_route_note" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Catatan Rute &amp; Estimasi Tempuh Posko</label>
+                    <textarea name="dispatch_route_note" id="dispatch_route_note" rows="2" placeholder="Contoh: Akses cepat via Jl. Raya Bogor &amp; Tol Jagorawi, estimasi teknisi tiba 30-45 menit ke perumahan sekitar..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-700/20 outline-hidden transition shadow-2xs">{{ old('dispatch_route_note', $coverageArea->dispatch_route_note) }}</textarea>
+                </div>
             </div>
         </div>
 

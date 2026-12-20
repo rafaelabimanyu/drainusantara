@@ -145,6 +145,13 @@
         </div>
     </section>
 
+    <!-- 2.5. Tabel Transparansi Rentang Estimasi Tarif -->
+    <section class="pb-12 lg:pb-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <x-pricing.transparent-rates />
+        </div>
+    </section>
+
     <!-- 3. Internal Linking: Cakupan Area Kota Utama -->
     @if(isset($majorCities) && $majorCities->isNotEmpty())
         <section class="py-10 bg-white border-y border-slate-200">

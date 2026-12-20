@@ -135,9 +135,11 @@ class CoverageAreaController extends Controller
             'presence_image' => $request->hasFile('presence_image') ? [new OptimizedImage] : ['nullable', 'string', 'max:255'],
             'presence_image_url' => ['nullable', 'string', 'max:255'],
             'presence_description' => ['nullable', 'string'],
+            'local_problem_profile' => ['nullable', 'string', 'max:2000'],
             'posko_name' => ['nullable', 'string', 'max:255'],
             'posko_address' => ['nullable', 'string', 'max:1000'],
             'posko_coverage_radius' => ['nullable', 'string', 'max:255'],
+            'dispatch_route_note' => ['nullable', 'string', 'max:1000'],
             'cta_headline' => ['nullable', 'string', 'max:255'],
             'cta_button_text' => ['nullable', 'string', 'max:255'],
             'cta_whatsapp_text' => ['nullable', 'string', 'max:1000'],
@@ -171,10 +173,10 @@ class CoverageAreaController extends Controller
         }
 
         $defaultMetaTitle = ($validated['type'] ?? 'district') === 'province'
-            ? "Jasa Saluran Pipa Mampet {$validated['city']} - Tanpa Bongkar & Garansi 30 Hari"
+            ? "Jasa Saluran Pipa Mampet {$validated['city']}"
             : ((($validated['type'] ?? 'district') === 'city')
-                ? "Jasa Saluran Pipa Mampet {$validated['city']} - Tanpa Bongkar & Garansi 30 Hari"
-                : "Jasa Saluran Pipa Mampet {$validated['district']}, {$validated['city']} - Tanpa Bongkar & Garansi 30 Hari");
+                ? "Jasa Saluran Pipa Mampet {$validated['city']}"
+                : "Jasa Pipa Mampet {$validated['district']}, {$validated['city']}");
 
         $defaultMetaDescription = ($validated['type'] ?? 'district') === 'province'
             ? "Layanan pelancaran pipa saluran mampet tanpa bongkar keramik di wilayah {$validated['city']}. Armada siaga di seluruh kota dengan garansi resmi 30 hari."
@@ -226,10 +228,12 @@ class CoverageAreaController extends Controller
                 'hero_image' => $heroImageUrl,
                 'presence_image' => $presenceImageUrl,
                 'presence_description' => $validated['presence_description'] ?? null,
+                'local_problem_profile' => $validated['local_problem_profile'] ?? null,
                 'gallery_ids' => !empty($galleryIds) ? $galleryIds : null,
                 'posko_name' => $validated['posko_name'] ?? null,
                 'posko_address' => $validated['posko_address'] ?? null,
                 'posko_coverage_radius' => $validated['posko_coverage_radius'] ?? null,
+                'dispatch_route_note' => $validated['dispatch_route_note'] ?? null,
                 'cta_headline' => $validated['cta_headline'] ?? null,
                 'cta_button_text' => $validated['cta_button_text'] ?? null,
                 'cta_whatsapp_text' => $validated['cta_whatsapp_text'] ?? null,
@@ -304,9 +308,11 @@ class CoverageAreaController extends Controller
             'presence_image' => $request->hasFile('presence_image') ? [new OptimizedImage] : ['nullable', 'string', 'max:255'],
             'presence_image_url' => ['nullable', 'string', 'max:255'],
             'presence_description' => ['nullable', 'string'],
+            'local_problem_profile' => ['nullable', 'string', 'max:2000'],
             'posko_name' => ['nullable', 'string', 'max:255'],
             'posko_address' => ['nullable', 'string', 'max:1000'],
             'posko_coverage_radius' => ['nullable', 'string', 'max:255'],
+            'dispatch_route_note' => ['nullable', 'string', 'max:1000'],
             'cta_headline' => ['nullable', 'string', 'max:255'],
             'cta_button_text' => ['nullable', 'string', 'max:255'],
             'cta_whatsapp_text' => ['nullable', 'string', 'max:1000'],
@@ -370,10 +376,12 @@ class CoverageAreaController extends Controller
                 'hero_image' => $heroImageUrl,
                 'presence_image' => $presenceImageUrl,
                 'presence_description' => array_key_exists('presence_description', $validated) ? $validated['presence_description'] : $coverageArea->presence_description,
+                'local_problem_profile' => array_key_exists('local_problem_profile', $validated) ? $validated['local_problem_profile'] : $coverageArea->local_problem_profile,
                 'gallery_ids' => !empty($galleryIds) ? $galleryIds : null,
                 'posko_name' => array_key_exists('posko_name', $validated) ? $validated['posko_name'] : $coverageArea->posko_name,
                 'posko_address' => array_key_exists('posko_address', $validated) ? $validated['posko_address'] : $coverageArea->posko_address,
                 'posko_coverage_radius' => array_key_exists('posko_coverage_radius', $validated) ? $validated['posko_coverage_radius'] : $coverageArea->posko_coverage_radius,
+                'dispatch_route_note' => array_key_exists('dispatch_route_note', $validated) ? $validated['dispatch_route_note'] : $coverageArea->dispatch_route_note,
                 'cta_headline' => array_key_exists('cta_headline', $validated) ? $validated['cta_headline'] : $coverageArea->cta_headline,
                 'cta_button_text' => array_key_exists('cta_button_text', $validated) ? $validated['cta_button_text'] : $coverageArea->cta_button_text,
                 'cta_whatsapp_text' => array_key_exists('cta_whatsapp_text', $validated) ? $validated['cta_whatsapp_text'] : $coverageArea->cta_whatsapp_text,

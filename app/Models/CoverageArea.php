@@ -30,10 +30,12 @@ class CoverageArea extends Model
         'hero_image',
         'presence_image',
         'presence_description',
+        'local_problem_profile',
         'gallery_ids',
         'posko_name',
         'posko_address',
         'posko_coverage_radius',
+        'dispatch_route_note',
         'cta_headline',
         'cta_button_text',
         'cta_whatsapp_text',
@@ -269,8 +271,16 @@ class CoverageArea extends Model
         $district = ($this->district && $this->district !== '[KOTA]' && $this->district !== '[PROVINSI]') ? $this->district : null;
 
         $profile = \App\Services\RegionalTaxonomy::getProfile($citySlug, $district, $this->city);
+        $sanitized = \App\Services\RegionalTaxonomy::sanitizeRecursive($profile, $this->city, $district);
 
-        return \App\Services\RegionalTaxonomy::sanitizeRecursive($profile, $this->city, $district);
+        if (! empty($this->local_problem_profile)) {
+            $sanitized['challenges'] = (string) $this->local_problem_profile;
+        }
+        if (! empty($this->dispatch_route_note)) {
+            $sanitized['dispatch_route_note'] = (string) $this->dispatch_route_note;
+        }
+
+        return $sanitized;
     }
 
     /**

@@ -26,8 +26,9 @@ class ComprehensiveEnhancementsV5Test extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('G-VN5KHRRZ1D', false);
-        $response->assertSee('googletagmanager.com/gtag/js?id=G-VN5KHRRZ1D', false);
+        $response->assertSee('GTM-5C655FNM', false);
+        $response->assertSee('https://www.googletagmanager.com/gtm.js?id=', false);
+        $response->assertDontSee('googletagmanager.com/gtag/js', false);
     }
 
     public function test_legal_pages_privacy_policy_and_terms_of_service(): void
@@ -70,8 +71,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $this->assertStringContainsString('Paragraf ke-1 mengenai penanganan', $rendered);
         $this->assertStringContainsString('Paragraf ke-200 mengenai penanganan', $rendered);
 
-        $this->get(route('articles.show', $article->slug))->assertRedirect($article->silo_url);
-        $response = $this->get($article->silo_url);
+        $response = $this->get(route('articles.show', $article->slug));
         $response->assertStatus(200);
         $response->assertSee('Paragraf ke-200 mengenai penanganan', false);
     }
@@ -133,8 +133,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
 
         $currentArticle = $created[0];
 
-        $this->get(route('articles.show', $currentArticle->slug))->assertRedirect($currentArticle->silo_url);
-        $response = $this->get($currentArticle->silo_url);
+        $response = $this->get(route('articles.show', $currentArticle->slug));
         $response->assertStatus(200);
 
         $recentArticles = $response->viewData('recentArticles');

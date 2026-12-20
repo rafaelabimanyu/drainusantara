@@ -184,6 +184,13 @@
         </div>
     </section>
 
+    <!-- 3.5. Tabel Transparansi Rentang Estimasi Tarif -->
+    <section class="py-12 lg:py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <x-pricing.transparent-rates :highlight-slug="$service['slug']" />
+        </div>
+    </section>
+
     <!-- 4. Pertanyaan Sering Diajukan (FAQ) -->
     @if(!empty($service['faqs']))
         <section class="py-12 lg:py-16 bg-white border-b border-slate-200">

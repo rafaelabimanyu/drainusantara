@@ -234,8 +234,16 @@
                 @endif
 
                 <!-- Rendered Markdown & HTML Content with Rich Typography & Shortcodes -->
+                @php
+                    $rawRenderedContent = $article->rendered_content;
+                    $articleBodyContent = preg_replace(
+                        ['/<h1(?=[\s>\/])([^>]*)>/i', '/<\/h1\s*>/i'],
+                        ['<h2$1>', '</h2>'],
+                        $rawRenderedContent
+                    ) ?? $rawRenderedContent;
+                @endphp
                 <div class="article-content prose prose-slate max-w-none text-slate-700 leading-relaxed">
-                    {!! $article->rendered_content !!}
+                    {!! $articleBodyContent !!}
                 </div>
 
                 <!-- Interkoneksi Silo Wilayah & Layanan (Internal Linking Contextual) -->
@@ -328,18 +336,45 @@
                 </div>
 
                 <!-- Google E-E-A-T Author & Technical Reviewer Credentials Box -->
-                <div class="mt-8 p-5 sm:p-6 rounded-xl bg-slate-900 text-white border border-slate-800 shadow-xs">
+                @php
+                    $authorInfo = $articleAuthor ?? [
+                        'name' => 'Wibowo Pratikno',
+                        'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Rooter)',
+                        'initials' => 'WP',
+                        'photo_url' => null,
+                        'profile_url' => route('about.profile'),
+                    ];
+                @endphp
+                <div class="mt-8 p-5 sm:p-6 rounded-lg bg-slate-900 text-white border border-slate-800">
                     <div class="flex flex-col sm:flex-row items-start gap-4">
-                        <div class="w-12 h-12 rounded-lg bg-sky-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs">
-                            DN
-                        </div>
+                        @if(!empty($authorInfo['photo_url']))
+                            <img src="{{ $authorInfo['photo_url'] }}"
+                                 alt="{{ $authorInfo['name'] }} - {{ $authorInfo['role'] }}"
+                                 width="56"
+                                 height="56"
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0">
+                        @else
+                            <div class="w-12 h-12 rounded-lg bg-sky-700 text-white flex items-center justify-center font-black text-sm shrink-0 border border-sky-600">
+                                {{ $authorInfo['initials'] }}
+                            </div>
+                        @endif
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm font-extrabold text-white">Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara</h4>
+                                <a href="{{ $authorInfo['profile_url'] }}" class="text-sm font-extrabold text-white hover:text-sky-300 transition-colors">
+                                    {{ $authorInfo['name'] }}
+                                </a>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                                    {{ $authorInfo['role'] }}
+                                </span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                                     PT Jawa Jaya Rooter
                                 </span>
                             </div>
+                            <p class="text-[11px] font-semibold text-sky-300">
+                                Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara
+                            </p>
                             <p class="text-xs text-slate-300 leading-relaxed">
                                 Seluruh materi edukasi dan instruksi teknis di halaman ini disusun berdasarkan standar operasional prosedur (SOP) sanitasi pipa, sertifikasi pengoperasian mesin rotary spiral elektrik, kepatuhan K3 keselamatan kerja pemipaan, serta pengalaman lebih dari 10 tahun menangani ribuan kasus saluran buntu di seluruh Indonesia.
                             </p>

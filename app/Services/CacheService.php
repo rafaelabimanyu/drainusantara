@@ -29,7 +29,10 @@ class CacheService
         'sitemap_xml',
         'sitemap.html_data',
         'llms.txt',
+        'llms-full.txt',
         'ai-catalog.json',
+        'areas-index.json',
+        'articles.primary_author_staff',
     ];
 
     /**

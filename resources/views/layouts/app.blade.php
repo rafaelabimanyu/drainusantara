@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- Preconnect & DNS-Prefetch for Google Tag Manager / Analytics -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+@if($gtmId = config('services.gtm.id'))
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ $gtmId }}');</script>
+    <!-- End Google Tag Manager -->
+@endif
+
     {!! SEO::generate() !!}
 
     <!-- Browser, Mobile OS & Progressive Display -->
@@ -46,9 +60,7 @@
 
     <link rel="preload" as="font" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" type="font/woff2" crossorigin>
 
-    <!-- Preconnect & DNS-Prefetch for Third-Party Analytics and WhatsApp Dispatch -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <!-- Preconnect & DNS-Prefetch for WhatsApp Dispatch -->
     <link rel="preconnect" href="https://wa.me" crossorigin>
     <link rel="dns-prefetch" href="https://wa.me">
 
@@ -71,30 +83,11 @@
         });
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VN5KHRRZ1D"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-VN5KHRRZ1D');
-    </script>
-
-    @if(config('services.gtm.id'))
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','{{ config('services.gtm.id') }}');</script>
-    <!-- End Google Tag Manager -->
-    @endif
     <script type="application/json" id="drainusantara-webmcp-data">
         {!! json_encode([
             'services' => ($navServices ?? collect())->map(fn ($s) => [
                 'name' => $s->name,
-                'slug' => $s->slug,
+                'slug' => $s->canonical_slug,
                 'short_description' => $s->short_description,
                 'price_starting_from' => (int) $s->price_starting_from,
             ])->values()->all(),
@@ -136,12 +129,12 @@
       x-data="layoutData"
       @keydown.escape.window="activeMenu = null; sidebarOpen = false; mobileSearchOpen = false">
 
-    @if(config('services.gtm.id'))
+@if($gtmId = config('services.gtm.id'))
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ config('services.gtm.id') }}"
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    @endif
+@endif
 
     <a href="#main-content" 
        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2.5 focus:bg-slate-900 focus:text-white focus:text-xs focus:font-bold focus:rounded-lg focus:shadow-xl focus:ring-2 focus:ring-sky-500 focus:outline-hidden">

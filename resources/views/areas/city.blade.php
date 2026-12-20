@@ -35,7 +35,7 @@
         : "Halo Tim Drainusantara, saya membutuhkan jasa pelancaran pipa saluran mampet di area {$cityData['name']}. Mohon info estimasi biaya dan kedatangan teknisi ke lokasi.";
     $cityWaUrl = "https://wa.me/{$whatsappNumber}?text=" . urlencode($customWaText);
     
-    $heroHeadline = $area->cta_headline ?: "Jasa Saluran Pipa Mampet <span class=\"text-sky-700\">{$cityData['name']}</span> &amp; Tukang Saluran Mampet 24 Jam";
+    $heroHeadline = $area->cta_headline ?: "Jasa Saluran Pipa Mampet <span class=\"text-sky-700\">{$cityData['name']}</span> Tanpa Bongkar Keramik";
     $startingPriceFormatted = 'Rp ' . number_format($area->resolved_price, 0, ',', '.');
     
     $heroBgImage = $resolvedAreaImage ?? $area->resolved_hero_image;
@@ -654,7 +654,7 @@
                     SEKTOR PENANGANAN DI {{ strtoupper($cityData['name']) }}
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    Jasa Kuras Grease Trap Restoran &amp; Perawatan Pipa Gedung {{ $cityData['name'] }} — Solusi Pipa untuk Beragam Kategori Bangunan
+                    Jasa Kuras Grease Trap Restoran &amp; Perawatan Pipa Gedung {{ $cityData['name'] }} - Solusi Pipa untuk Beragam Kategori Bangunan
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">
                     Dari perumahan residensial, kafe &amp; restoran komersial, hingga gedung bertingkat dan kawasan industri.

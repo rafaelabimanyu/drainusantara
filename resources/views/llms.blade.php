@@ -46,14 +46,14 @@ Melayani cakupan rumah tinggal (residensial), ruko, restoran komersial, gedung p
 
 ## Katalog Layanan Teknis
 @forelse($services as $service)
-- [{!! $service->name !!}]({{ url('/') }}/#layanan-{{ $service->slug }}): {!! $service->short_description ? $service->short_description : '' !!}
+- [{!! $service->name !!}]({{ route('services.show', ['slug' => $service->canonical_slug ?? $service->slug]) }}): {!! $service->short_description ? $service->short_description : '' !!}
 @empty
-- [Kloset & WC Mampet]({{ url('/') }}/#layanan): Penanganan sumbatan benda padat (tisu, pembalut) tanpa pembongkaran kloset duduk maupun jongkok.
-- [Wastafel & Sink Dapur]({{ url('/') }}/#layanan): Ekstraksi kerak lemak jenuh (fatberg) dan sisa makanan di leher angsa sifon.
-- [Floor Drain Kamar Mandi]({{ url('/') }}/#layanan): Pembersihan gumpalan rambut dan kerak sabun penyumbat arus air.
-- [Talang Air & Rooftop]({{ url('/') }}/#layanan): Pembersihan lumpur, pasir dak, dan tumpukan dedaunan yang menyumbat pipa vertikal.
-- [Kuras Grease Trap]({{ url('/') }}/#layanan): Sedot dan pembersihan limbah lemak jenuh dapur komersial.
-- [Inspeksi CCTV Pipa 30M]({{ url('/') }}/#layanan): Diagnostik visual menggunakan kamera IP68 untuk memetakan titik jalur pipa retak, pecah, atau tersumbat parah.
+- [Kloset & WC Mampet]({{ route('services.show', ['slug' => 'jasa-wc-dan-kloset-mampet']) }}): Penanganan sumbatan benda padat (tisu, pembalut) tanpa pembongkaran kloset duduk maupun jongkok.
+- [Wastafel & Sink Dapur]({{ route('services.show', ['slug' => 'jasa-wastafel-dan-cucian-piring-mampet']) }}): Ekstraksi kerak lemak jenuh (fatberg) dan sisa makanan di leher angsa sifon.
+- [Floor Drain Kamar Mandi]({{ route('services.show', ['slug' => 'jasa-kamar-mandi-dan-floor-drain-mampet']) }}): Pembersihan gumpalan rambut dan kerak sabun penyumbat arus air.
+- [Talang Air & Rooftop]({{ route('services.show', ['slug' => 'jasa-talang-air-dan-saluran-utama-mampet']) }}): Pembersihan lumpur, pasir dak, dan tumpukan dedaunan yang menyumbat pipa vertikal.
+- [Kuras Grease Trap]({{ route('services.show', ['slug' => 'jasa-hydro-jetting-dan-rooter-pipa']) }}): Sedot dan pembersihan limbah lemak jenuh dapur komersial.
+- [Inspeksi CCTV Pipa 30M]({{ route('services.show', ['slug' => 'jasa-inspeksi-kamera-cctv-pipa']) }}): Diagnostik visual menggunakan kamera IP68 untuk memetakan titik jalur pipa retak, pecah, atau tersumbat parah.
 @endforelse
 
 ## Peta Situs Kontekstual
@@ -66,3 +66,4 @@ Melayani cakupan rumah tinggal (residensial), ruko, restoran komersial, gedung p
 - [Katalog Peralatan]({{ route('about.equipment') }})
 - [Pusat Customer Service Resmi]({{ route('customer-service.index') }})
 - [FAQ & Bantuan]({{ route('about.faq') }})
+- [Dokumentasi Lengkap Tarif & Teknis (llms-full.txt)]({{ route('llms.full') }})

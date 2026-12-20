@@ -23,7 +23,38 @@
          x-transition:leave-start="translate-y-0"
          x-transition:leave-end="translate-y-full"
          class="fixed inset-x-0 bottom-0 max-h-[85vh] bg-white rounded-t-2xl border-t border-slate-200 p-5 shadow-xl flex flex-col overflow-hidden pb-4">
-            <div class="flex flex-col flex-1 overflow-hidden">
+            <div class="flex flex-col flex-1 overflow-hidden"
+                 x-data="{
+                     areas: [],
+                     areasLoading: false,
+                     areasLoaded: false,
+                     areasError: false,
+                     async loadAreas() {
+                         if (this.areasLoaded || this.areasLoading) return;
+                         if (Array.isArray(window.__DRAINUSANTARA_AREAS__) && window.__DRAINUSANTARA_AREAS__.length > 0) {
+                             this.areas = window.__DRAINUSANTARA_AREAS__;
+                             this.areasLoaded = true;
+                             return;
+                         }
+                         this.areasLoading = true;
+                         this.areasError = false;
+                         try {
+                             const response = await fetch('/data/areas-index.json', {
+                                 headers: { Accept: 'application/json' }
+                             });
+                             if (!response.ok) throw new Error('HTTP ' + response.status);
+                             const data = await response.json();
+                             this.areas = Array.isArray(data) ? data : [];
+                             window.__DRAINUSANTARA_AREAS__ = this.areas;
+                             this.areasLoaded = true;
+                         } catch (e) {
+                             this.areasError = true;
+                         } finally {
+                             this.areasLoading = false;
+                         }
+                     }
+                 }"
+                 x-init="if (mobileSearchOpen) loadAreas(); $watch('mobileSearchOpen', open => { if (open) loadAreas(); })">
                 <!-- Sheet Grab Bar Handle -->
                 <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-3 shrink-0"></div>
 
@@ -36,7 +67,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h2 id="area-search-title" class="font-extrabold text-slate-900 text-sm block leading-tight">Cari Wilayah Layanan</h2>
+                            <p id="area-search-title" class="font-extrabold text-slate-900 text-sm block leading-tight">Cari Wilayah Layanan</p>
                             <span class="text-[10px] text-slate-500 font-medium">Cari armada teknisi siaga di kota Anda</span>
                         </div>
                     </div>
@@ -70,7 +101,23 @@
 
                 <!-- Result List with Generous Bottom Clearance (Anti-Overlap) -->
                 <div class="mt-3 overflow-y-auto space-y-2 flex-1 max-h-[50vh] pr-1 pb-4">
-                    <template x-for="area in (mobileSearchOpen ? areas.filter(a => filterArea(a)) : [])" :key="area.url">
+                    <div x-show="areasLoading"
+                         role="status"
+                         aria-live="polite"
+                         class="py-8 text-center text-xs text-slate-500">
+                        Memuat daftar wilayah layanan...
+                    </div>
+                    <div x-show="!areasLoading && areasError"
+                         role="alert"
+                         class="py-8 text-center text-xs text-slate-500 space-y-2">
+                        <p>Gagal memuat daftar wilayah layanan. Periksa koneksi Anda lalu coba lagi.</p>
+                        <button type="button"
+                                @click="loadAreas()"
+                                class="inline-flex items-center px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 font-semibold text-xs hover:bg-sky-100 transition-colors cursor-pointer">
+                            Coba Lagi
+                        </button>
+                    </div>
+                    <template x-for="area in (mobileSearchOpen && areasLoaded ? areas.filter(a => filterArea(a)) : [])" :key="area.url">
                         <a :href="area.url" 
                            @click="mobileSearchOpen = false" 
                            class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-sky-400 hover:bg-white transition-all btn-press">
@@ -85,7 +132,7 @@
                             <p class="text-[11px] text-slate-500 mt-1 line-clamp-1" x-html="area.subtitle"></p>
                         </a>
                     </template>
-                    <div x-show="areas.filter(a => filterArea(a)).length === 0" 
+                    <div x-show="areasLoaded && !areasLoading && !areasError && areas.filter(a => filterArea(a)).length === 0" 
                          class="py-8 text-center text-xs text-slate-500">
                         Wilayah tidak ditemukan. Hubungi hotline kami untuk konfirmasi teknisi di area Anda.
                     </div>
@@ -105,8 +152,3 @@
             </div>
     </div>
 </dialog>
-
-<!-- Searchable Areas JSON (Evaluated on-demand by Alpine, non-render-blocking) -->
-<script type="application/json" id="drainusantara-areas-data">
-    {!! json_encode(\App\Services\RegionService::getSearchableItems(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-</script>

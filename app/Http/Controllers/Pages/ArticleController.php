@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Pages;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\HasPageSeo;
 use App\Models\Article;
+use App\Models\Staff;
 use App\Services\RegionService;
 use App\Support\PageMetadata;
 use Artesaos\SEOTools\Facades\JsonLdMulti;
@@ -16,6 +17,7 @@ use Artesaos\SEOTools\Facades\TwitterCard;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class ArticleController extends Controller
@@ -189,9 +191,15 @@ class ArticleController extends Controller
      */
     protected function renderArticleView(Article $article): View
     {
+        $userAgent = (string) request()->userAgent();
+        $isCrawler = $userAgent !== '' && preg_match(
+            '/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|bingpreview|google-extended|chatgpt-user|claude-user|perplexity-user/i',
+            $userAgent
+        ) === 1;
+
         $sessionKey = 'viewed_article_' . $article->id;
-        if (!session()->has($sessionKey)) {
-            $article->increment('views_count');
+        if (! $isCrawler && ! session()->has($sessionKey)) {
+            Article::withoutTimestamps(static fn () => $article->increment('views_count'));
             session()->put($sessionKey, true);
         }
 
@@ -213,26 +221,45 @@ class ArticleController extends Controller
         TwitterCard::setDescription($metaDescription);
         TwitterCard::setImage($thumbnailUrl);
 
+        $articleAuthor = $this->resolveArticleAuthor();
+
         JsonLdMulti::setTitle($cleanTitle);
         JsonLdMulti::setDescription($metaDescription);
         JsonLdMulti::setType('Article');
+        $authorSchema = array_filter([
+            '@type' => 'Person',
+            'name' => $articleAuthor['name'],
+            'jobTitle' => $articleAuthor['role'],
+            'url' => $articleAuthor['profile_url'],
+            'image' => $articleAuthor['photo_url'],
+            'worksFor' => [
+                '@type' => 'Organization',
+                '@id' => url('/#organization'),
+                'name' => 'PT Jawa Jaya Rooter',
+                'url' => config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/',
+            ],
+        ], fn ($v) => $v !== null && $v !== '');
+
         JsonLdMulti::addValues([
             'headline' => $article->title,
             'datePublished' => $article->published_at?->toIso8601String() ?? $article->created_at->toIso8601String(),
             'dateModified' => $article->updated_at->toIso8601String(),
             'image' => $thumbnailUrl,
-            'author' => [
+            'author' => $authorSchema,
+            'reviewedBy' => [
                 '@type' => 'Organization',
+                '@id' => url('/#organization'),
                 'name' => 'Tim Ahli Teknis Drainusantara (PT Jawa Jaya Rooter)',
-                'url' => url('/'),
+                'url' => route('about.profile'),
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'PT JAWA JAYA ROOTER',
+                '@id' => url('/#organization'),
+                'name' => 'PT Jawa Jaya Rooter',
                 'url' => url('/'),
                 'logo' => [
                     '@type' => 'ImageObject',
-                    'url' => asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'),
+                    'url' => asset('images/logo/WebIcon.webp'),
                 ],
             ],
             'articleSection' => $article->category_label ?? 'Edukasi',
@@ -246,30 +273,34 @@ class ArticleController extends Controller
         $breadcrumbElements = [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => url('/')],
             ['@type' => 'ListItem', 'position' => 2, 'name' => 'Edukasi', 'item' => route('articles.index')],
-            ['@type' => 'ListItem', 'position' => 3, 'name' => $article->category_label, 'item' => route('articles.index', ['category' => $article->category_slug])],
         ];
+        $nextPos = 3;
+
+        // Avoid duplicate "Edukasi > Edukasi" breadcrumb level for the default Edukasi category
+        if (strtolower(trim((string) $article->category_slug)) !== 'edukasi') {
+            $breadcrumbElements[] = [
+                '@type' => 'ListItem',
+                'position' => $nextPos++,
+                'name' => $article->category_label,
+                'item' => route('articles.index', ['category' => $article->category_slug]),
+            ];
+        }
 
         if (!empty($article->sub_category)) {
             $breadcrumbElements[] = [
                 '@type' => 'ListItem',
-                'position' => 4,
+                'position' => $nextPos++,
                 'name' => $article->sub_category,
                 'item' => route('articles.index', ['category' => $article->category_slug, 'sub' => $article->subcategory_slug]),
             ];
-            $breadcrumbElements[] = [
-                '@type' => 'ListItem',
-                'position' => 5,
-                'name' => $article->title,
-                'item' => $canonicalUrl,
-            ];
-        } else {
-            $breadcrumbElements[] = [
-                '@type' => 'ListItem',
-                'position' => 4,
-                'name' => $article->title,
-                'item' => $canonicalUrl,
-            ];
         }
+
+        $breadcrumbElements[] = [
+            '@type' => 'ListItem',
+            'position' => $nextPos,
+            'name' => $article->title,
+            'item' => $canonicalUrl,
+        ];
 
         $breadcrumb = JsonLdMulti::newJsonLd();
         $breadcrumb->setType('BreadcrumbList');
@@ -326,7 +357,48 @@ class ArticleController extends Controller
         $contextualWaMsg = "Halo Tim Drainusantara, saya sedang membaca artikel '{$article->title}' dan ingin konsultasi penanganan saluran pipa di tempat saya.";
         $contextualWaUrl = 'https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009') . '?text=' . rawurlencode($contextualWaMsg);
 
-        return view('articles.show', compact('article', 'recentArticles', 'relatedArticles', 'prevArticle', 'nextArticle', 'contextualAreaHub', 'contextualWaMsg', 'contextualWaUrl'));
+        return view('articles.show', compact('article', 'articleAuthor', 'recentArticles', 'relatedArticles', 'prevArticle', 'nextArticle', 'contextualAreaHub', 'contextualWaMsg', 'contextualWaUrl'));
+    }
+
+    /**
+     * Resolve real human technical author/reviewer (from active Staff CMS or verified Operational Lead fallback) for E-E-A-T & Person schema.
+     *
+     * @return array{name: string, role: string, initials: string, photo_url: ?string, profile_url: string}
+     */
+    protected function resolveArticleAuthor(): array
+    {
+        $staff = Cache::remember('articles.primary_author_staff', 3600, function () {
+            try {
+                return Staff::where('is_active', true)->orderBy('order')->first();
+            } catch (\Throwable) {
+                return null;
+            }
+        });
+
+        if ($staff && ! empty($staff->name)) {
+            $photoUrl = null;
+            if (! empty($staff->photo)) {
+                $photoUrl = filter_var($staff->photo, FILTER_VALIDATE_URL)
+                    ? $staff->photo
+                    : asset(ltrim((string) $staff->photo, '/'));
+            }
+
+            return [
+                'name' => (string) $staff->name,
+                'role' => (string) ($staff->role ?: 'Kepala Operasional Teknis Drainusantara'),
+                'initials' => (string) $staff->initials,
+                'photo_url' => $photoUrl,
+                'profile_url' => route('about.profile'),
+            ];
+        }
+
+        return [
+            'name' => 'Wibowo Pratikno',
+            'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Rooter)',
+            'initials' => 'WP',
+            'photo_url' => null,
+            'profile_url' => route('about.profile'),
+        ];
     }
 
     /**

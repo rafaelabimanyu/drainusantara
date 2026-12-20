@@ -77,11 +77,11 @@
         
        
         <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 shrink-0 bg-slate-900">
-            <h2 id="mobile-drawer-title" class="min-w-0 pr-3">
+            <div id="mobile-drawer-title" class="min-w-0 pr-3">
                 <div class="inline-flex items-center px-2.5 py-1.5 rounded-md">
                     <img src="{{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }}" srcset="{{ asset('images/logo/TEKSBRAND-TAGLINE-224.webp') }} 224w, {{ asset('images/logo/TEKSBRAND-TAGLINE-448.webp') }} 448w, {{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }} 1198w" sizes="224px" alt="Drainusantara: Menu &amp; Layanan" class="block h-auto w-44 max-w-full object-contain" width="1198" height="208">
                 </div>
-            </h2>
+            </div>
             <button @click="sidebarOpen = false" 
                     x-ref="closeButton"
                     type="button"

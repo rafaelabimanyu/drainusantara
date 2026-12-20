@@ -29,16 +29,35 @@ function getWebMcpData() {
     };
 }
 
-function getSearchableAreas() {
+async function getSearchableAreas() {
+    if (Array.isArray(window.__DRAINUSANTARA_AREAS__) && window.__DRAINUSANTARA_AREAS__.length > 0) {
+        return window.__DRAINUSANTARA_AREAS__;
+    }
     try {
         const el = document.getElementById('drainusantara-areas-data');
         if (el && el.textContent) {
-            return JSON.parse(el.textContent);
+            const parsed = JSON.parse(el.textContent);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                window.__DRAINUSANTARA_AREAS__ = parsed;
+                return parsed;
+            }
         }
     } catch {
         // Fallback gracefully
     }
-    return window.__DRAINUSANTARA_AREAS__ || [];
+    try {
+        const response = await fetch('/data/areas-index.json', { headers: { Accept: 'application/json' } });
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                window.__DRAINUSANTARA_AREAS__ = data;
+                return data;
+            }
+        }
+    } catch {
+        // Fallback gracefully
+    }
+    return [];
 }
 
 export function registerWebMcpTools() {
@@ -99,13 +118,13 @@ export function registerWebMcpTools() {
     try {
         mc.registerTool({
             name: 'cek_jangkauan_area',
-            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di Jabodetabek, Semarang, dan Bandar Lampung.',
+            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.',
             inputSchema: {
                 type: 'object',
                 properties: {
                     lokasi: {
                         type: 'string',
-                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Kebayoran Baru, Semarang, Bandar Lampung)'
+                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Kebayoran Baru, Bandung, Semarang, Bandar Lampung, Denpasar)'
                     }
                 },
                 required: ['lokasi']
@@ -116,7 +135,7 @@ export function registerWebMcpTools() {
                 return { status: 'gagal', pesan: 'Parameter lokasi diperlukan.' };
             }
 
-            const areas = getSearchableAreas();
+            const areas = await getSearchableAreas();
             const matched = areas.filter(a =>
                 (a.name && a.name.toLowerCase().includes(loc)) ||
                 (a.search && a.search.toLowerCase().includes(loc)) ||

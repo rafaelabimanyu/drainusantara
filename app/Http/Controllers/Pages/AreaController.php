@@ -99,16 +99,16 @@ class AreaController extends Controller
     public function areasIndex(): View
     {
         PageMetadata::title('Wilayah Jangkauan Teknisi Pipa Mampet');
-        SEOMeta::setDescription('Daftar jangkauan posko siaga teknisi pipa mampet Drainusantara di Jabodetabek, Semarang, & Lampung. Siaga 24 jam respon cepat & garansi 30 hari.');
+        SEOMeta::setDescription('Daftar posko siaga teknisi pipa mampet Drainusantara di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali. Siaga 24 jam & garansi 30 hari.');
         SEOMeta::setCanonical(route('area.index'));
 
         $areaImage = AreaImageResolver::resolveUrl(null, 'dki-jakarta');
 
-        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Semarang, dan Bandar Lampung.');
+        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.');
         OpenGraph::setUrl(route('area.index'));
         OpenGraph::addImage($areaImage);
 
-        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Semarang, dan Bandar Lampung.');
+        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.');
         TwitterCard::setImage($areaImage);
 
         JsonLdMulti::setTitle('Wilayah Jangkauan Layanan Drainusantara');
@@ -166,25 +166,22 @@ class AreaController extends Controller
                 'city' => $provinceData['name'],
                 'district' => '[PROVINSI]',
                 'slug' => $provinceData['slug'],
-                'meta_title' => "Jasa Saluran Pipa Mampet {$provinceData['name']} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Saluran Pipa Mampet {$provinceData['name']}",
+                    "Jasa Pipa Mampet {$provinceData['name']}"
+                ),
                 'meta_description' => "Layanan pelancaran pipa saluran mampet tanpa bongkar keramik di wilayah {$provinceData['name']}. Armada siaga di seluruh kota dengan garansi resmi 30 hari.",
                 'content' => "Layanan pelancaran saluran pipa mampet profesional untuk wilayah Provinsi {$provinceData['name']}.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$provinceData['name']} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Saluran Pipa Mampet {$provinceData['name']}",
+            "Jasa Pipa Mampet {$provinceData['name']}"
+        );
 
         $description = $area->meta_description ?: "Layanan pelancaran pipa saluran mampet tanpa bongkar keramik di wilayah {$provinceData['name']}. Armada siaga di seluruh kota dengan garansi resmi 30 hari.";
 
@@ -363,25 +360,22 @@ class AreaController extends Controller
                 'city' => $cityData['name'],
                 'district' => '[KOTA]',
                 'slug' => $cityData['slug'],
-                'meta_title' => "Jasa Saluran Pipa Mampet {$searchCityName} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Saluran Pipa Mampet {$searchCityName}",
+                    "Jasa Pipa Mampet {$searchCityName}"
+                ),
                 'meta_description' => "Jasa saluran pipa mampet di {$cityData['name']} & tukang saluran mampet panggilan 24 jam. Ahli wastafel, WC kloset tersumbat & kuras grease trap tanpa bongkar keramik pakai spiral baja rotary. Garansi 30 hari!",
                 'content' => "Layanan penanganan saluran pipa mampet di seluruh wilayah {$cityData['name']} dan sekitarnya.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$searchCityName} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Saluran Pipa Mampet {$searchCityName}",
+            "Jasa Pipa Mampet {$searchCityName}"
+        );
 
         $description = $area->meta_description ?: "Jasa saluran pipa mampet di {$cityData['name']} & tukang saluran mampet panggilan 24 jam. Ahli wastafel, WC kloset tersumbat & kuras grease trap tanpa bongkar keramik pakai spiral baja rotary. Garansi 30 hari!";
 
@@ -605,25 +599,24 @@ class AreaController extends Controller
                 'slug' => $combinedSlug,
                 'city' => $cityFormatted,
                 'district' => $districtFormatted,
-                'meta_title' => "Jasa Saluran Pipa Mampet {$districtFormatted}, {$cityFormatted} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Pipa Mampet {$districtFormatted}, {$cityFormatted}",
+                    "Jasa Pipa Mampet {$districtFormatted} Tanpa Bongkar",
+                    "Jasa Pipa Mampet {$districtFormatted}"
+                ),
                 'meta_description' => "Jasa saluran pipa mampet di {$districtFormatted}, {$cityFormatted}. Tukang pipa & WC mampet terdekat pelancar wastafel serta saluran air tanpa bongkar keramik pakai spiral baja rotary. Siaga 24 jam & garansi 30 hari!",
                 'content' => "Layanan penanganan saluran pipa mampet berstandar profesional di area {$districtFormatted}, {$cityFormatted} dan sekitarnya.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$area->district}, {$area->city} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Pipa Mampet {$area->district}, {$area->city}",
+            "Jasa Pipa Mampet {$area->district} Tanpa Bongkar",
+            "Jasa Pipa Mampet {$area->district}"
+        );
 
         $description = $area->meta_description ?: "Jasa saluran pipa mampet di {$area->district}, {$area->city}. Tukang pipa & WC mampet terdekat pelancar wastafel serta saluran air tanpa bongkar keramik pakai spiral baja rotary. Siaga 24 jam & garansi 30 hari!";
 
@@ -1021,5 +1014,38 @@ class AreaController extends Controller
 
             return $localArticles;
         });
+    }
+
+    /**
+     * Build a concise SEO title (<= 44 chars before " | Drainusantara", total <= 60 chars)
+     * while preserving explicit custom CMS titles.
+     */
+    protected function buildAreaSeoTitle(?string $metaTitle, string $primaryFallback, string ...$shorterFallbacks): string
+    {
+        $maxBaseLength = 44;
+
+        if (! empty($metaTitle)) {
+            $cleaned = PageMetadata::cleanTitle($metaTitle);
+            // Strip legacy verbose suffix from previously seeded area titles
+            $stripped = preg_replace('/\s*-\s*Tanpa Bongkar\s*(?:&|dan)\s*Garansi 30 Hari\s*$/i', '', $cleaned) ?? $cleaned;
+            $stripped = trim($stripped);
+
+            if ($stripped !== '') {
+                if (mb_strlen($stripped) <= $maxBaseLength || ! preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet/i', $stripped)) {
+                    return $stripped;
+                }
+            }
+        }
+
+        foreach ([$primaryFallback, ...$shorterFallbacks] as $candidate) {
+            $candidate = trim($candidate);
+            if ($candidate !== '' && mb_strlen($candidate) <= $maxBaseLength) {
+                return $candidate;
+            }
+        }
+
+        $last = end($shorterFallbacks);
+
+        return trim(is_string($last) && $last !== '' ? $last : $primaryFallback);
     }
 }

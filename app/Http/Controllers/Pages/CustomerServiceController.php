@@ -119,6 +119,7 @@ class CustomerServiceController extends Controller
         PageMetadata::title($channel['seo_title']);
         SEOMeta::setDescription($channel['seo_description']);
         SEOMeta::setCanonical($canonicalUrl);
+        SEOMeta::setRobots('noindex, follow');
         SEOMeta::addKeyword($channel['seo_keywords']);
 
         OpenGraph::setDescription($channel['seo_description']);

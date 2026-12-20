@@ -59,10 +59,10 @@
         
         <!-- Header with Close Button -->
         <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 bg-slate-900 text-white shrink-0">
-            <h2 id="quick-quote-modal-title" class="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+            <p id="quick-quote-modal-title" class="text-sm font-bold tracking-tight text-white flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                 <span>Estimasi Biaya &amp; Konsultasi WhatsApp</span>
-            </h2>
+            </p>
             <button @click="quickQuoteOpen = false" 
                     type="button" 
                     class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors btn-press cursor-pointer"

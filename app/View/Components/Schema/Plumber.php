@@ -177,8 +177,10 @@ class Plumber extends Component
             ],
             'parentOrganization' => [
                 '@type' => 'Organization',
-                'name' => 'PT JAWA JAYA ROOTER',
-                'url' => url('/'),
+                '@id' => url('/#organization'),
+                'name' => 'PT Jawa Jaya Rooter',
+                'legalName' => 'PT Jawa Jaya Rooter',
+                'url' => (string) (config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/'),
             ],
         ];
 
