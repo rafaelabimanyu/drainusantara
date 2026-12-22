@@ -81,37 +81,44 @@ class Plumber extends Component
             }
         });
 
+        $showPricing = \App\Models\SiteSetting::showPublicPricing();
         $offerItems = [];
         if ($services->isNotEmpty()) {
             foreach ($services as $srv) {
-                $offerItems[] = [
+                $offer = [
                     '@type' => 'Offer',
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => $srv->name,
                         'description' => $srv->short_description ?: 'Pelancaran saluran pipa mampet tanpa bongkar keramik.',
                     ],
-                    'priceSpecification' => [
+                ];
+                if ($showPricing) {
+                    $offer['priceSpecification'] = [
                         '@type' => 'PriceSpecification',
                         'price' => $srv->price_starting_from ?: $resolvedPrice,
                         'priceCurrency' => 'IDR',
-                    ],
-                ];
+                    ];
+                }
+                $offerItems[] = $offer;
             }
         } else {
-            $offerItems[] = [
+            $offer = [
                 '@type' => 'Offer',
                 'itemOffered' => [
                     '@type' => 'Service',
                     'name' => 'Pelancaran Saluran Pipa Tanpa Bongkar',
                     'description' => 'Penanganan wastafel, kloset toilet, dan floor drain dengan mesin spiral rotary.',
                 ],
-                'priceSpecification' => [
+            ];
+            if ($showPricing) {
+                $offer['priceSpecification'] = [
                     '@type' => 'PriceSpecification',
                     'price' => $resolvedPrice,
                     'priceCurrency' => 'IDR',
-                ],
-            ];
+                ];
+            }
+            $offerItems[] = $offer;
         }
 
         $cityName = $this->cityData['name'] ?? ($this->area?->city ?? 'Jabodetabek');
@@ -153,7 +160,7 @@ class Plumber extends Component
             'url' => $canonicalUrl,
             'image' => $imageUrl,
             'telephone' => $this->telephone,
-            'priceRange' => 'Mulai Rp ' . number_format((float) $resolvedPrice, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange((int) $resolvedPrice),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [

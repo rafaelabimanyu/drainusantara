@@ -7,6 +7,8 @@
 @php
     $whatsappNumber = $whatsappNumber ?: (config('app.whatsapp_number') ?: '6285609009009');
     $itemsLayanan = (isset($services) && $services->isNotEmpty()) ? $services : collect($problemCatalogs);
+    $showPricing = \App\Models\SiteSetting::showPublicPricing();
+    $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
 @endphp
 <section id="layanan" class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200" x-data="mobileCarousel({{ count($itemsLayanan) }}, 4000)">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,7 +118,11 @@
                         <div>
                             <span class="text-xs text-slate-500 block leading-tight mb-0.5">Estimasi Biaya:</span>
                             <div class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
-                                {{ $price > 0 ? 'Mulai Rp '.number_format($price, 0, ',', '.') : 'Hubungi untuk harga' }}
+                                @if($showPricing)
+                                    {{ $price > 0 ? 'Mulai Rp '.number_format($price, 0, ',', '.') : 'Hubungi untuk harga' }}
+                                @else
+                                    {{ $pricingCta }}
+                                @endif
                             </div>
                             <span class="text-[11px] text-emerald-700 font-semibold block leading-tight mt-0.5">No Cure No Pay &bull; Garansi 30 Hari</span>
                             <span class="text-[11px] text-slate-500 block mt-0.5">Hemat s/d 70% vs bongkar keramik</span>

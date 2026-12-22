@@ -21,7 +21,7 @@
                 ['name' => 'Bekasi & Cikarang', 'slug' => 'bekasi-cikarang', 'hub' => 'Posko Summarecon & Cikarang'],
             ],
             'subregions' => ['Kebayoran', 'Kemang', 'PIK & Kelapa Gading', 'BSD Serpong', 'Bintaro', 'Margonda', 'Summarecon Bekasi', 'Cikarang'],
-            'responseTime' => '30 - 45 Menit',
+            'responseTime' => 'Secepatnya',
             'color' => 'sky',
         ],
         [
@@ -34,7 +34,7 @@
                 ['name' => 'Kota Cimahi', 'slug' => 'kota-cimahi', 'hub' => 'Posko Cimahi Tengah'],
             ],
             'subregions' => ['Bandung Utara', 'Bandung Barat', 'Bandung Tengah', 'Bandung Timur'],
-            'responseTime' => '30 - 60 Menit',
+            'responseTime' => 'Secepatnya',
             'color' => 'blue',
         ],
         [
@@ -47,7 +47,7 @@
                 ['name' => 'Kab. Demak', 'slug' => 'demak', 'hub' => 'Posko Demak Kota & Mranggen'],
             ],
             'subregions' => ['Mranggen', 'Sayung', 'Ungaran', 'Ambarawa', 'Bawen'],
-            'responseTime' => '30 - 60 Menit',
+            'responseTime' => 'Secepatnya',
             'color' => 'indigo',
         ],
         [
@@ -58,7 +58,7 @@
                 ['name' => 'Bandar Lampung', 'slug' => 'bandar-lampung', 'hub' => 'Posko Tanjung Karang & Kedaton'],
             ],
             'subregions' => ['Kedaton', 'Rajabasa', 'Way Halim', 'Sukarame', 'Teluk Betung'],
-            'responseTime' => '45 - 60 Menit',
+            'responseTime' => 'Secepatnya',
             'color' => 'amber',
         ],
         [
@@ -72,7 +72,7 @@
                 ['name' => 'Kab. Tabanan', 'slug' => 'kabupaten-tabanan', 'hub' => 'Posko Tabanan & Kediri'],
             ],
             'subregions' => ['Sanur', 'Kuta', 'Seminyak', 'Canggu', 'Ubud', 'Nusa Dua'],
-            'responseTime' => '30 - 60 Menit',
+            'responseTime' => 'Secepatnya',
             'color' => 'emerald',
         ],
     ];

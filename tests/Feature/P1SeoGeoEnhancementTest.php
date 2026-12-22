@@ -94,6 +94,8 @@ class P1SeoGeoEnhancementTest extends TestCase
 
     public function test_llms_full_txt_exposes_pricing_matrix_canonical_services_and_robots_allow(): void
     {
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
+
         $robots = $this->get('/robots.txt')->assertOk()->getContent();
         $this->assertStringContainsString('Allow: /llms-full.txt', $robots);
 
@@ -111,6 +113,8 @@ class P1SeoGeoEnhancementTest extends TestCase
 
     public function test_transparent_pricing_table_renders_on_homepage_and_service_pages(): void
     {
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
+
         $this->get('/')
             ->assertOk()
             ->assertSee('id="daftar-tarif-transparan"', false)

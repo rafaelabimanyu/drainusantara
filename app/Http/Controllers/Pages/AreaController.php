@@ -126,7 +126,7 @@ class AreaController extends Controller
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
             'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'priceRange' => 'Mulai Rp 400.000',
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'parentOrganization' => $this->getParentOrganizationSchema(),
         ]);
 
@@ -224,7 +224,7 @@ class AreaController extends Controller
             'areaServed' => $provinceData['name'],
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -256,16 +256,7 @@ class AreaController extends Controller
                 '@id' => route('area.province', ['province' => $province]) . '#localbusiness',
             ],
             'areaServed' => $provinceData['name'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(
@@ -426,7 +417,7 @@ class AreaController extends Controller
             'areaServed' => ! empty($districtsServed) ? $districtsServed : "{$cityData['name']}, {$cityData['province_name']}",
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -469,16 +460,7 @@ class AreaController extends Controller
                 '@id' => route('area.city', ['city' => $cityData['slug']]) . '#localbusiness',
             ],
             'areaServed' => $districtsServed ?: $cityData['name'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(
@@ -677,7 +659,7 @@ class AreaController extends Controller
             'image' => $resolvedAreaImage,
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -742,16 +724,7 @@ class AreaController extends Controller
                 '@type' => 'AdministrativeArea',
                 'name' => $districtLabel,
             ],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(

@@ -17,6 +17,32 @@
     --color-cta-600: #ea580c;
 }
 
+/* Desktop Typography Scale (>= 1024px):
+ * Lift small body/UI tokens without altering root rem spacing or mobile layout (< 1024px).
+ * Preserves hierarchy: 12px floor (micro badges) < 14px (xs) < 15px (sm) < 16.5px (base) < 18px (lg).
+ */
+@media (min-width: 1024px) {
+    :root {
+        --text-xs: 0.875rem;
+        --text-xs--line-height: calc(1.3 / 0.875);
+        --text-sm: 0.9375rem;
+        --text-sm--line-height: calc(1.45 / 0.9375);
+        --text-base: 1.03125rem;
+        --text-base--line-height: calc(1.65 / 1.03125);
+    }
+
+    :where(
+        .text-\[9px\],
+        .text-\[10px\],
+        .text-\[11px\],
+        .sm\:text-\[10px\],
+        .sm\:text-\[11px\]
+    ):not([class*="sm:text-xs"]):not([class*="sm:text-sm"]):not([class*="sm:text-base"]):not([class*="sm:text-lg"]):not([class*="md:text-"]):not([class*="lg:text-"]):not([class*="xl:text-"]) {
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;

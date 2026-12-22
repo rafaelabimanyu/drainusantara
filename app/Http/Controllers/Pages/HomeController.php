@@ -83,7 +83,7 @@ class HomeController extends Controller
             'image' => asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'),
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp 400.000',
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -121,16 +121,7 @@ class HomeController extends Controller
                 '@id' => url('/#organization'),
             ],
             'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => '400000',
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => '400000',
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer(400000),
         ]);
 
         $webSiteJsonLd = JsonLdMulti::newJsonLd();

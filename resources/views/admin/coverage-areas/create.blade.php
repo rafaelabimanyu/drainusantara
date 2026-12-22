@@ -462,7 +462,7 @@
 
                 if (areaType === 'province') {
                     this.faqs = [
-                        { question: `Berapa lama estimasi armada teknisi tiba di kota/kabupaten dalam Provinsi ${provinceInput}?`, answer: `Dengan posko armada terdistribusi di setiap kota strategis di Provinsi ${provinceInput}, teknisi kami dapat tiba di lokasi dalam rentang waktu 30 hingga 60 menit setelah konfirmasi pesanan.` },
+                        { question: `Berapa lama estimasi armada teknisi tiba di kota/kabupaten dalam Provinsi ${provinceInput}?`, answer: `Dengan posko armada terdistribusi di setiap kota strategis di Provinsi ${provinceInput}, teknisi kami langsung meluncur secepatnya ke lokasi Anda setelah konfirmasi pesanan.` },
                         { question: `Apakah pengerjaan di seluruh Provinsi ${provinceInput} dilindungi garansi resmi?`, answer: `Ya, seluruh penanganan pipa mampet di Provinsi ${provinceInput} dilindungi garansi tertulis 30 hari kalender. Jika terjadi kendala berulang pada titik yang sama, perbaikan ulang dilakukan tanpa biaya tambahan.` },
                         { question: `Mengapa metode rotary spiral mekanis tanpa bongkar lebih aman dibanding bahan kimia?`, answer: `Zat kimia keras dapat melarutkan fitting sambungan pipa PVC dan memicu kebocoran di bawah struktur semen. Metode spiral baja rotary 100% mekanis dan aman untuk pipa segala usia.` },
                         { question: `Bagaimana sistem pembayaran No Cure No Pay di Provinsi ${provinceInput}?`, answer: `Jika tim teknisi kami tidak berhasil melancarkan sumbatan saluran pipa Anda, Anda tidak dikenakan biaya jasa pengerjaan sepeser pun.` },
@@ -470,7 +470,7 @@
                     ];
                 } else if (areaType === 'city') {
                     this.faqs = [
-                        { question: `Berapa lama estimasi kedatangan teknisi di ${cityInput}?`, answer: `Armada siaga teknisi kami di posko ${cityInput} umumnya tiba di lokasi alamat Anda dalam waktu 30 hingga 45 menit tergantung kondisi rute jalan terdekat.` },
+                        { question: `Berapa lama estimasi kedatangan teknisi di ${cityInput}?`, answer: `Armada siaga teknisi kami di posko ${cityInput} langsung meluncur secepatnya ke lokasi alamat Anda menyesuaikan kondisi rute jalan terdekat.` },
                         { question: `Apakah pengerjaan pipa mampet di ${cityInput} membutuhkan pembongkaran lantai keramik?`, answer: `Tidak ada pembongkaran keramik sama sekali (100% non-destruktif). Kami memakai mesin spiral rotary berdaya puntir tinggi yang meliuk fleksibel hingga titik mampet terdalam.` },
                         { question: `Kategori properti apa saja yang dilayani di ${cityInput}?`, answer: `Kami melayani hunian rumah tinggal, ruko, restoran, kafe F&B, gedung kantor, hingga fasilitas pergudangan dan pabrik di seluruh area di ${cityInput}.` },
                         { question: `Berapa tarif jasa pengerjaan pipa mampet di ${cityInput}?`, answer: `Tarif penanganan mulai dari ${price} dengan jaminan No Cure No Pay (tidak lancar plong, gratis biaya jasa pengerjaan).` },
@@ -478,7 +478,7 @@
                     ];
                 } else {
                     this.faqs = [
-                        { question: `Berapa lama estimasi teknisi Drainusantara tiba di area ${districtInput}, ${cityInput}?`, answer: `Armada siaga teknisi kami di posko ${cityInput} umumnya dapat tiba di lokasi Anda di area ${districtInput} dalam waktu 30 hingga 60 menit setelah konfirmasi pemesanan, menyesuaikan rute lalu lintas terdekat.` },
+                        { question: `Berapa lama estimasi teknisi Drainusantara tiba di area ${districtInput}, ${cityInput}?`, answer: `Armada siaga teknisi kami di posko ${cityInput} langsung meluncur secepatnya ke lokasi Anda di area ${districtInput} setelah konfirmasi pemesanan, menyesuaikan rute lalu lintas terdekat.` },
                         { question: `Apakah pengerjaan saluran mampet di ${districtInput} membongkar lantai keramik?`, answer: `Sama sekali tidak (100% tanpa bongkar ubin/keramik). Kami menggunakan mesin spiral baja rotary berdaya puntir tinggi yang meliuk mengikuti alur pipa PVC hingga titik sumbatan terdalam tanpa merusak struktur lantai.` },
                         { question: `Jenis saluran apa saja yang dilayani di ${districtInput}?`, answer: `Kami menangani pelancaran wastafel sink cuci piring, kloset toilet duduk/jongkok, floor drain kamar mandi, bak kontrol rumah, talang pipa atap, hingga pembersihan rutin grease trap restoran & ruko di seluruh area ${districtInput}.` },
                         { question: `Berapa biaya jasa pelancaran pipa mampet di ${districtInput}?`, answer: `Biaya jasa penanganan mulai dari ${price} dengan skema No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan).` },

@@ -37,7 +37,7 @@
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-white pt-1">
                     <span>No Cure No Pay</span>
                     <span>Garansi Nota 30 Hari</span>
-                    <span>Tarif Dasar Mulai Rp 400.000</span>
+                    <span>{{ \App\Models\SiteSetting::showPublicPricing() ? 'Tarif Dasar Mulai Rp 400.000' : 'Konsultasi Estimasi Gratis via WA' }}</span>
                 </div>
             </div>
 
@@ -170,7 +170,7 @@
                             <div class="space-y-1.5 min-w-0 flex-1">
                                 <div class="flex items-center gap-2.5 flex-wrap">
                                     <h3 class="text-base font-extrabold text-slate-900">{{ $service->name }}</h3>
-                                    @if($service->price_starting_from > 0)
+                                    @if(\App\Models\SiteSetting::showPublicPricing() && $service->price_starting_from > 0)
                                         <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-sm">
                                             Mulai Rp {{ number_format((int) $service->price_starting_from, 0, ',', '.') }}
                                         </span>

@@ -30,23 +30,33 @@ class AiCatalogController extends Controller
 
         $payload = Cache::remember('ai-catalog.json', 3600, function (): array {
             $whatsappNumber = (string) config('app.whatsapp_number', '6285609009009');
+            $showPricing = \App\Models\SiteSetting::showPublicPricing();
+            $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
 
             // 1. Dynamic active services
             $services = Service::where('is_active', true)
                 ->orderBy('order')
                 ->get()
-                ->map(fn (Service $s) => [
-                    'name' => $s->name,
-                    'slug' => $s->slug,
-                    'startingPrice' => (int) $s->price_starting_from,
-                    'shortDescription' => $s->short_description ?? '',
-                    'url' => route('services.show', ['slug' => $s->canonical_slug]),
-                ])
+                ->map(function (Service $s) use ($showPricing, $pricingCta): array {
+                    $item = [
+                        'name' => $s->name,
+                        'slug' => $s->slug,
+                        'shortDescription' => $s->short_description ?? '',
+                        'url' => route('services.show', ['slug' => $s->canonical_slug]),
+                    ];
+                    if ($showPricing) {
+                        $item['startingPrice'] = (int) $s->price_starting_from;
+                    } else {
+                        $item['pricingPolicy'] = "{$pricingCta} (No Cure No Pay)";
+                    }
+
+                    return $item;
+                })
                 ->values()
                 ->all();
 
             if (empty($services)) {
-                $services = [
+                $fallbackServices = [
                     [
                         'name' => 'Wastafel & Cuci Piring Mampet',
                         'slug' => 'wastafel-cuci-piring',
@@ -69,6 +79,15 @@ class AiCatalogController extends Controller
                         'url' => route('services.show', ['slug' => 'jasa-kamar-mandi-dan-floor-drain-mampet']),
                     ],
                 ];
+
+                $services = array_map(static function (array $item) use ($showPricing, $pricingCta): array {
+                    if (! $showPricing) {
+                        unset($item['startingPrice']);
+                        $item['pricingPolicy'] = "{$pricingCta} (No Cure No Pay)";
+                    }
+
+                    return $item;
+                }, $fallbackServices);
             }
 
             // 2. Dynamic coverage areas summary
@@ -157,17 +176,20 @@ class AiCatalogController extends Controller
                         'displayName' => 'Drainage Cost & Quick Quote Estimator',
                         'type' => 'application/mcp-server-card+json',
                         'description' => 'Estimasi biaya penanganan saluran mampet berdasarkan jenis properti, tingkat keparahan, dan garansi tertulis 30 hari.',
-                        'data' => [
+                        'data' => array_filter([
                             'currency' => 'IDR',
-                            'startingRates' => [
+                            'startingRates' => $showPricing ? [
                                 'residential' => 400000,
                                 'commercial' => 650000,
                                 'cctv_inspection' => 400000,
-                            ],
+                            ] : null,
+                            'pricingPolicy' => $showPricing
+                                ? 'Tarif transparan disepakati di awal, No Cure No Pay'
+                                : "{$pricingCta} — estimasi transparan via WhatsApp sebelum pengerjaan (No Cure No Pay)",
                             'guaranteeDays' => 30,
                             'method' => 'Mekanikal spiral baja tanpa bongkar keramik',
                             'calculatorUrl' => url('/#estimasi'),
-                        ],
+                        ], static fn ($v) => $v !== null),
                         'representativeQueries' => [
                             'Berapa biaya perbaikan wastafel tersumbat di rumah',
                             'Estimasi harga kuras grease trap restoran di Jakarta Barat',

@@ -24,9 +24,9 @@ Drainusantara (beroperasi di bawah badan hukum resmi PT Jawa Jaya Rooter) adalah
 
 ## Parameter Operasional & SLA
 - **Metode Kerja:** Non-destructive engineering (100% tanpa bongkar keramik lantai/dinding).
-- **Kebijakan Harga:** "No cure, no pay" (Tidak berhasil lancar, 100% gratis). Tarif dasar mulai Rp 400.000.
+- **Kebijakan Harga:** "No cure, no pay" (Tidak berhasil lancar, 100% gratis). {{ \App\Models\SiteSetting::showPublicPricing() ? 'Tarif dasar mulai Rp 400.000.' : 'Estimasi transparan dikonfirmasi via WhatsApp sebelum pengerjaan.' }}
 - **Ketentuan Garansi:** Garansi tertulis 30 hari kalender pasca-pengerjaan.
-- **Waktu Operasional:** Siaga 24 Jam (24/7). Waktu respons tim < 1 jam.
+- **Waktu Operasional:** Siaga 24 Jam (24/7). Armada meluncur secepatnya.
 - **Spesifikasi Alat:** Mesin spiral rotary (Rooter) Ridgid baja lentur, Inspeksi Kamera CCTV Endoskopi IP68 (jangkauan hingga 30 meter).
 - **Batas Bahan:** 100% bebas bahan kimia korosif / soda api (aman untuk instalasi pipa PVC jangka panjang).
 

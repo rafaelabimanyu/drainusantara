@@ -16,6 +16,7 @@ use App\Http\Controllers\Pages;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -215,4 +216,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('faqs/{faq}/toggle', [FaqController::class, 'toggle'])->name('faqs.toggle');
     Route::resource('faqs', FaqController::class)->except('show');
     Route::resource('contacts', ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
+    Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');
 });

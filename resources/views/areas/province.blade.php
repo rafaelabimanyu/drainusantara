@@ -36,7 +36,7 @@
             'specs' => [
                 'Mengikis kerak lemak jenuh tanpa merusak sifon',
                 'Aman untuk sambungan pipa PVC leher angsa',
-                'Pengerjaan 30-45 menit rapi tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => 400000,
@@ -201,10 +201,14 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                     </svg>
                                 </div>
-                                <div class="text-[11px] text-slate-500 font-semibold leading-tight">Biaya Mulai</div>
+                                <div class="text-[11px] text-slate-500 font-semibold leading-tight">{{ \App\Models\SiteSetting::showPublicPricing() ? 'Biaya Mulai' : 'Estimasi Biaya' }}</div>
                             </div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Rp {{ number_format($area->resolved_price, 0, ',', '.') }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Rp {{ number_format($area->resolved_price, 0, ',', '.') }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>

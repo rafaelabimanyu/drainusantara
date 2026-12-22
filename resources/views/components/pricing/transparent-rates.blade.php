@@ -6,6 +6,8 @@
 
 @php
     $waNumber = $whatsappNumber ?: (config('app.whatsapp_number') ?: '6285609009009');
+    $showPricing = \App\Models\SiteSetting::showPublicPricing();
+    $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
     $rates = [
         [
             'segment' => 'Residensial',
@@ -13,7 +15,7 @@
             'name' => 'Wastafel & Cuci Piring Dapur',
             'slug' => 'jasa-wastafel-dan-cucian-piring-mampet',
             'range' => 'Rp 400.000 - Rp 550.000',
-            'duration' => '30 - 45 menit',
+            'duration' => 'Secepatnya (sesuai kondisi)',
             'method' => 'Spiral Baja Rotary 16mm (tanpa bongkar sifon)',
         ],
         [
@@ -22,7 +24,7 @@
             'name' => 'Floor Drain & Saluran Kamar Mandi',
             'slug' => 'jasa-kamar-mandi-dan-floor-drain-mampet',
             'range' => 'Rp 400.000 - Rp 550.000',
-            'duration' => '30 - 60 menit',
+            'duration' => 'Secepatnya (sesuai kondisi)',
             'method' => 'Spiral Baja Fleksibel & Ekstraktor Rambut',
         ],
         [
@@ -31,7 +33,7 @@
             'name' => 'Kloset & WC Duduk/Jongkok',
             'slug' => 'jasa-wc-dan-kloset-mampet',
             'range' => 'Rp 450.000 - Rp 650.000',
-            'duration' => '45 - 60 menit',
+            'duration' => 'Secepatnya (sesuai kondisi)',
             'method' => 'Rooter Torsi Meliuk (tanpa lepas kloset)',
         ],
         [
@@ -40,7 +42,7 @@
             'name' => 'Talang Rooftop & Bak Kontrol Utama',
             'slug' => 'jasa-talang-air-dan-saluran-utama-mampet',
             'range' => 'Rp 450.000 - Rp 750.000',
-            'duration' => '45 - 90 menit',
+            'duration' => 'Secepatnya (sesuai kondisi)',
             'method' => 'Spiral Baja Heavy Duty s/d 30 Meter',
         ],
         [
@@ -49,7 +51,7 @@
             'name' => 'Kuras Grease Trap & Hydro-Jetting Resto/Gedung',
             'slug' => 'jasa-hydro-jetting-dan-rooter-pipa',
             'range' => 'Rp 650.000 - Rp 2.500.000',
-            'duration' => '60 - 150 menit',
+            'duration' => 'Secepatnya / after-hours',
             'method' => 'Hydro-Jetting 100-200 Bar & Rotary Degreaser',
         ],
         [
@@ -58,7 +60,7 @@
             'name' => 'Inspeksi Kamera CCTV Endoskopi Pipa IP68',
             'slug' => 'jasa-inspeksi-kamera-cctv-pipa',
             'range' => 'Rp 400.000 - Rp 750.000',
-            'duration' => '30 - 60 menit',
+            'duration' => 'Secepatnya (sesuai kondisi)',
             'method' => 'Kamera Pipa IP68 30m + Dokumentasi Video',
         ],
     ];
@@ -68,10 +70,10 @@
     <div class="px-5 py-4 sm:px-6 sm:py-5 bg-slate-900 text-white border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
             <p class="text-[11px] font-bold uppercase tracking-wider text-sky-300">
-                Transparansi Estimasi Tarif 2026
+                {{ $showPricing ? 'Transparansi Estimasi Tarif 2026' : 'Panduan Layanan & Konsultasi Estimasi 2026' }}
             </p>
             <h3 class="text-base sm:text-lg font-extrabold tracking-tight text-white mt-0.5">
-                Daftar Rentang Biaya Jasa Pelancaran Pipa Mampet (Residensial &amp; B2B)
+                {{ $showPricing ? 'Daftar Rentang Biaya Jasa Pelancaran Pipa Mampet (Residensial & B2B)' : 'Panduan Penanganan, Metode & Estimasi Pipa Mampet (Residensial & B2B)' }}
             </h3>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold shrink-0">
@@ -91,8 +93,10 @@
                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
                     <th scope="col" class="px-4 py-3 font-bold">Segmen</th>
                     <th scope="col" class="px-4 py-3 font-bold">Layanan &amp; Titik Masalah</th>
-                    <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap">Rentang Estimasi</th>
-                    <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap">Durasi</th>
+                    @if($showPricing)
+                        <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap">Rentang Estimasi</th>
+                    @endif
+                    <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap">Penanganan</th>
                     @if(!$compact)
                         <th scope="col" class="px-4 py-3 font-bold">Metode &amp; Peralatan</th>
                     @endif
@@ -103,7 +107,10 @@
                 @foreach($rates as $row)
                     @php
                         $isHighlighted = !empty($highlightSlug) && $highlightSlug === $row['slug'];
-                        $rowWaUrl = "https://wa.me/{$waNumber}?text=" . rawurlencode("Halo Admin Drainusantara, saya ingin tanya estimasi biaya untuk {$row['name']} ({$row['range']}). Mohon info jadwal teknisi.");
+                        $rowWaText = $showPricing
+                            ? "Halo Admin Drainusantara, saya ingin tanya estimasi biaya untuk {$row['name']} ({$row['range']}). Mohon info jadwal teknisi."
+                            : "Halo Admin Drainusantara, saya ingin tanya estimasi biaya untuk {$row['name']}. Mohon info estimasi dan jadwal teknisi.";
+                        $rowWaUrl = "https://wa.me/{$waNumber}?text=" . rawurlencode($rowWaText);
                     @endphp
                     <tr class="{{ $isHighlighted ? 'bg-sky-50/70' : 'hover:bg-slate-50/80' }} transition-colors">
                         <td class="px-4 py-3.5 align-middle whitespace-nowrap">
@@ -119,9 +126,11 @@
                                 <span class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-sm text-[10px] font-bold bg-sky-700 text-white">Halaman Ini</span>
                             @endif
                         </td>
-                        <td class="px-4 py-3.5 align-middle font-extrabold text-sky-800 whitespace-nowrap">
-                            {{ $row['range'] }}
-                        </td>
+                        @if($showPricing)
+                            <td class="px-4 py-3.5 align-middle font-extrabold text-sky-800 whitespace-nowrap">
+                                {{ $row['range'] }}
+                            </td>
+                        @endif
                         <td class="px-4 py-3.5 align-middle text-slate-600 whitespace-nowrap">
                             {{ $row['duration'] }}
                         </td>
@@ -135,7 +144,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors">
-                                Tanya WA
+                                {{ $showPricing ? 'Tanya WA' : $pricingCta }}
                             </a>
                         </td>
                     </tr>

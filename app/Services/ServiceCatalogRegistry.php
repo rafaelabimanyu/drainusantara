@@ -77,7 +77,9 @@ class ServiceCatalogRegistry
                     ],
                     [
                         'question' => 'Berapa biaya jasa pelancaran wastafel mampet di Drainusantara?',
-                        'answer' => 'Tarif jasa transparan mulai dari Rp 400.000 dengan garansi No Cure No Pay. Jika saluran air gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan.',
+                        'answer' => \App\Models\SiteSetting::showPublicPricing()
+                            ? 'Tarif jasa transparan mulai dari Rp 400.000 dengan garansi No Cure No Pay. Jika saluran air gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan.'
+                            : 'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan sesuai kondisi sumbatan, dengan garansi No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa).',
                     ],
                     [
                         'question' => 'Apakah melayani panggilan darurat malam hari untuk resto atau rumah tinggal?',
@@ -126,7 +128,9 @@ class ServiceCatalogRegistry
                     ],
                     [
                         'question' => 'Berapa tarif pelancaran kloset mampet di Drainusantara?',
-                        'answer' => 'Biaya penanganan mulai dari Rp 450.000 dengan sistem No Cure No Pay dan nota garansi 30 hari kalender.',
+                        'answer' => \App\Models\SiteSetting::showPublicPricing()
+                            ? 'Biaya penanganan mulai dari Rp 450.000 dengan sistem No Cure No Pay dan nota garansi 30 hari kalender.'
+                            : 'Estimasi biaya penanganan kloset mampet disepakati transparan via WhatsApp sebelum tindakan, dengan sistem No Cure No Pay dan nota garansi resmi 30 hari kalender.',
                     ],
                 ],
             ],
@@ -171,7 +175,9 @@ class ServiceCatalogRegistry
                     ],
                     [
                         'question' => 'Berapa biaya jasa pelancaran saluran kamar mandi mampet?',
-                        'answer' => 'Tarif penanganan mulai dari Rp 400.000 dengan jaminan No Cure No Pay.',
+                        'answer' => \App\Models\SiteSetting::showPublicPricing()
+                            ? 'Tarif penanganan mulai dari Rp 400.000 dengan jaminan No Cure No Pay.'
+                            : 'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan dengan jaminan No Cure No Pay dan garansi resmi 30 hari.',
                     ],
                 ],
             ],
@@ -306,7 +312,9 @@ class ServiceCatalogRegistry
                     ],
                     [
                         'question' => 'Berapa biaya jasa pelancaran talang air dan saluran utama di Drainusantara?',
-                        'answer' => 'Tarif penanganan mulai dari Rp 450.000 dengan jaminan No Cure No Pay dan nota garansi 30 hari.',
+                        'answer' => \App\Models\SiteSetting::showPublicPricing()
+                            ? 'Tarif penanganan mulai dari Rp 450.000 dengan jaminan No Cure No Pay dan nota garansi 30 hari.'
+                            : 'Estimasi biaya penanganan talang air dan saluran utama dikonfirmasi transparan via WhatsApp sebelum tindakan, dengan jaminan No Cure No Pay dan nota garansi 30 hari.',
                     ],
                 ],
             ],

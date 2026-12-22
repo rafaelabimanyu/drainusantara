@@ -71,6 +71,10 @@
     @endif
 
     <!-- Global Application State Data (Lightweight, Non-blocking) -->
+    @php
+        $globalShowPublicPricing = \App\Models\SiteSetting::showPublicPricing();
+        $globalPricingCtaLabel = \App\Models\SiteSetting::pricingCtaLabel();
+    @endphp
     <script>
         window.__DRAINUSANTARA_WA__ = "{{ config('app.whatsapp_number') ?: '6285609009009' }}";
         window.__DRAINUSANTARA_DYNAMIC_WA_URL__ = "{{ $contextualWaUrl ?? 'https://wa.me/6285609009009' }}";
@@ -85,12 +89,19 @@
 
     <script type="application/json" id="drainusantara-webmcp-data">
         {!! json_encode([
-            'services' => ($navServices ?? collect())->map(fn ($s) => [
-                'name' => $s->name,
-                'slug' => $s->canonical_slug,
-                'short_description' => $s->short_description,
-                'price_starting_from' => (int) $s->price_starting_from,
-            ])->values()->all(),
+            'services' => ($navServices ?? collect())->map(function ($s) use ($globalShowPublicPricing) {
+                $item = [
+                    'name' => $s->name,
+                    'slug' => $s->canonical_slug,
+                    'short_description' => $s->short_description,
+                ];
+                if ($globalShowPublicPricing) {
+                    $item['price_starting_from'] = (int) $s->price_starting_from;
+                }
+                return $item;
+            })->values()->all(),
+            'showPublicPricing' => $globalShowPublicPricing,
+            'pricingCtaLabel' => $globalPricingCtaLabel,
             'whatsappNumber' => config('app.whatsapp_number') ?: '6285609009009',
             'baseUrl' => url('/'),
         ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}

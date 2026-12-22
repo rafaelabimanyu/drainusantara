@@ -268,7 +268,7 @@
                         <div class="space-y-1">
                             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Durasi Pengerjaan</span>
                             <p class="text-sm font-semibold text-slate-900">
-                                {{ $caseStudy->duration ?: 'Estimasi 35 - 60 Menit' }}
+                                {{ $caseStudy->duration ?: 'Secepatnya (sesuai kondisi)' }}
                             </p>
                         </div>
 

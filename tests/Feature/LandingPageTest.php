@@ -49,7 +49,8 @@ class LandingPageTest extends TestCase
         $response->assertSee('Inspeksi CCTV 30M');
         $response->assertSee('Garansi 30 Hari');
         $response->assertSee('Edukasi &amp; Tips Perawatan Saluran Pipa', false);
-        $response->assertSee('Mulai Rp 400.000');
+        $response->assertSee('Tanya Estimasi via WA');
+        $response->assertDontSee('Mulai Rp 400.000');
         $response->assertSee('Posko Siaga Armada');
         $response->assertSee('Bandung Raya &amp; Cimahi', false);
         $response->assertSee('Semarang Raya &amp; Demak', false);

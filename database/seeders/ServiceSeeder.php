@@ -60,7 +60,7 @@ class ServiceSeeder extends Seeder
                 'features' => [
                     'Menembus endapan rambut & sabun',
                     'Bebas bau got & higienis',
-                    'Pengerjaan cepat 30-45 menit',
+                    'Pengerjaan secepatnya hingga tuntas',
                     'Garansi 30 hari pengerjaan tuntas',
                 ],
                 'is_active' => true,

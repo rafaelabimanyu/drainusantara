@@ -19,7 +19,7 @@
             'specs' => [
                 'Mengikis kerak minyak & lemak hingga tuntas',
                 'Aman untuk pipa leher angsa sifon PVC',
-                'Pengerjaan rapi 30–45 menit tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => 400000,

@@ -258,6 +258,7 @@ class CustomerServicePagesTest extends TestCase
         ]);
 
         $this->resetSeoTools();
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
         $this->get(route('customer-service.show', ['socialMedia' => 'whatsapp']))
             ->assertOk()
             ->assertSee('Sedot Lemak Sink Resto')

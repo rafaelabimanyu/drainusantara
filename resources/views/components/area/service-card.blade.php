@@ -16,6 +16,8 @@
         ? ($catalog->short_description ?: ($catalog->description ?: 'Pelancaran saluran pipa mampet tanpa bongkar keramik.')) 
         : ($catalog['short_description'] ?? ($catalog['desc'] ?? 'Pelancaran saluran pipa mampet tanpa bongkar keramik.'));
     
+    $showPricing = \App\Models\SiteSetting::showPublicPricing();
+    $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
     $rawPrice = $isModel ? $catalog->price_starting_from : ($catalog['price_starting_from'] ?? ($catalog['price'] ?? 0));
     $price = ($rawPrice > 0) ? $rawPrice : $areaPrice;
 
@@ -59,7 +61,11 @@
         <div class="space-y-0.5">
             <span class="text-[11px] text-slate-500 font-medium block leading-tight">Estimasi Biaya:</span>
             <span class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight block leading-snug">
-                {{ ($isModel && $catalog->price_starting_from === 0) ? 'Hubungi untuk harga' : ($price > 0 ? 'Mulai Rp ' . number_format($price, 0, ',', '.') : 'Hubungi untuk harga') }}
+                @if($showPricing)
+                    {{ ($isModel && $catalog->price_starting_from === 0) ? 'Hubungi untuk harga' : ($price > 0 ? 'Mulai Rp ' . number_format($price, 0, ',', '.') : 'Hubungi untuk harga') }}
+                @else
+                    {{ $pricingCta }}
+                @endif
             </span>
             <span class="text-[11px] font-semibold text-emerald-700 block leading-tight">No Cure No Pay &bull; Garansi 30 Hari</span>
         </div>

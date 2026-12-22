@@ -477,8 +477,8 @@
                 </div>
 
                 <div class="sm:col-span-2">
-                    <label for="dispatch_route_note" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Catatan Rute &amp; Estimasi Tempuh Posko</label>
-                    <textarea name="dispatch_route_note" id="dispatch_route_note" rows="2" placeholder="Contoh: Akses cepat via Jl. Raya Bogor &amp; Tol Jagorawi, estimasi teknisi tiba 30-45 menit ke perumahan sekitar..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-700/20 outline-hidden transition shadow-2xs">{{ old('dispatch_route_note', $coverageArea->dispatch_route_note) }}</textarea>
+                    <label for="dispatch_route_note" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Catatan Rute &amp; Akses Posko</label>
+                    <textarea name="dispatch_route_note" id="dispatch_route_note" rows="2" placeholder="Contoh: Akses cepat via Jl. Raya Bogor &amp; Tol Jagorawi, teknisi meluncur secepatnya ke perumahan sekitar..." class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-700/20 outline-hidden transition shadow-2xs">{{ old('dispatch_route_note', $coverageArea->dispatch_route_note) }}</textarea>
                 </div>
             </div>
         </div>
@@ -670,7 +670,7 @@
 
                 if (areaType === 'province') {
                     this.faqs = [
-                        { question: `Berapa lama estimasi armada teknisi tiba di kota/kabupaten dalam Provinsi ${provinceName}?`, answer: `Dengan posko armada terdistribusi di setiap kota strategis di Provinsi ${provinceName}, teknisi kami dapat tiba di lokasi dalam rentang waktu 30 hingga 60 menit setelah konfirmasi pesanan.` },
+                        { question: `Berapa lama estimasi armada teknisi tiba di kota/kabupaten dalam Provinsi ${provinceName}?`, answer: `Dengan posko armada terdistribusi di setiap kota strategis di Provinsi ${provinceName}, teknisi kami langsung meluncur secepatnya ke lokasi Anda setelah konfirmasi pesanan.` },
                         { question: `Apakah pengerjaan di seluruh Provinsi ${provinceName} dilindungi garansi resmi?`, answer: `Ya, seluruh penanganan pipa mampet di Provinsi ${provinceName} dilindungi garansi tertulis 30 hari kalender. Jika terjadi kendala berulang pada titik yang sama, perbaikan ulang dilakukan tanpa biaya tambahan.` },
                         { question: `Mengapa metode rotary spiral mekanis tanpa bongkar lebih aman dibanding bahan kimia?`, answer: `Zat kimia keras dapat melarutkan fitting sambungan pipa PVC dan memicu kebocoran di bawah struktur semen. Metode spiral baja rotary 100% mekanis dan aman untuk pipa segala usia.` },
                         { question: `Bagaimana sistem pembayaran No Cure No Pay di Provinsi ${provinceName}?`, answer: `Jika tim teknisi kami tidak berhasil melancarkan sumbatan saluran pipa Anda, Anda tidak dikenakan biaya jasa pengerjaan sepeser pun.` },
@@ -678,7 +678,7 @@
                     ];
                 } else if (areaType === 'city') {
                     this.faqs = [
-                        { question: `Berapa lama estimasi kedatangan teknisi di ${city}?`, answer: `Armada siaga teknisi kami di posko ${city} umumnya tiba di lokasi alamat Anda dalam waktu 30 hingga 45 menit tergantung kondisi rute jalan terdekat.` },
+                        { question: `Berapa lama estimasi kedatangan teknisi di ${city}?`, answer: `Armada siaga teknisi kami di posko ${city} langsung meluncur secepatnya ke lokasi alamat Anda menyesuaikan kondisi rute jalan terdekat.` },
                         { question: `Apakah pengerjaan pipa mampet di ${city} membutuhkan pembongkaran lantai keramik?`, answer: `Tidak ada pembongkaran keramik sama sekali (100% non-destruktif). Kami memakai mesin spiral rotary berdaya puntir tinggi yang meliuk fleksibel hingga titik mampet terdalam.` },
                         { question: `Kategori properti apa saja yang dilayani di ${city}?`, answer: `Kami melayani hunian rumah tinggal, ruko, restoran, kafe F&B, gedung kantor, hingga fasilitas pergudangan dan pabrik di seluruh kecamatan di ${city}.` },
                         { question: `Berapa tarif jasa pengerjaan pipa mampet di ${city}?`, answer: `Tarif penanganan mulai dari ${price} dengan jaminan No Cure No Pay (tidak lancar plong, gratis biaya jasa pengerjaan).` },
@@ -686,7 +686,7 @@
                     ];
                 } else {
                     this.faqs = [
-                        { question: `Berapa lama estimasi teknisi Drainusantara tiba di area ${district}, ${city}?`, answer: `Armada siaga teknisi kami di posko ${city} umumnya dapat tiba di lokasi Anda di area ${district} dalam waktu 30 hingga 60 menit setelah konfirmasi pemesanan, menyesuaikan rute lalu lintas terdekat.` },
+                        { question: `Berapa lama estimasi teknisi Drainusantara tiba di area ${district}, ${city}?`, answer: `Armada siaga teknisi kami di posko ${city} langsung meluncur secepatnya ke lokasi Anda di area ${district} setelah konfirmasi pemesanan, menyesuaikan rute lalu lintas terdekat.` },
                         { question: `Apakah pengerjaan saluran mampet di ${district} membongkar lantai keramik?`, answer: `Sama sekali tidak (100% tanpa bongkar ubin/keramik). Kami menggunakan mesin spiral baja rotary berdaya puntir tinggi yang meliuk mengikuti alur pipa PVC hingga titik sumbatan terdalam tanpa merusak struktur lantai.` },
                         { question: `Jenis saluran apa saja yang dilayani di ${district}?`, answer: `Kami menangani pelancaran wastafel sink cuci piring, kloset toilet duduk/jongkok, floor drain kamar mandi, bak kontrol rumah, talang pipa atap, hingga pembersihan rutin grease trap restoran & ruko di seluruh area ${district}.` },
                         { question: `Berapa biaya jasa pelancaran pipa mampet di ${district}?`, answer: `Biaya jasa penanganan mulai dari ${price} dengan skema No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan).` },

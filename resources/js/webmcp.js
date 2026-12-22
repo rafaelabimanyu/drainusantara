@@ -71,12 +71,16 @@ export function registerWebMcpTools() {
     const data = getWebMcpData();
     const baseUrl = data.baseUrl || window.location.origin;
     const waNumber = (data.whatsappNumber || '6285609009009').replace(/[^0-9]/g, '');
+    const showPricing = Boolean(data.showPublicPricing);
+    const pricingCtaLabel = data.pricingCtaLabel || 'Tanya Estimasi via WA';
 
     // Tool 1: Cari Layanan & Estimasi Biaya
     try {
         mc.registerTool({
             name: 'cari_layanan',
-            description: 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara beserta harga estimasi mulai dari Rp 400.000.',
+            description: showPricing
+                ? 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara beserta harga estimasi mulai dari Rp 400.000.'
+                : 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara (tanpa bongkar keramik, No Cure No Pay, konsultasi estimasi via WhatsApp).',
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -89,6 +93,8 @@ export function registerWebMcpTools() {
             }
         }, async (params = {}) => {
             const currentData = getWebMcpData();
+            const currentShowPricing = Boolean(currentData.showPublicPricing);
+            const currentPricingCta = currentData.pricingCtaLabel || pricingCtaLabel;
             const q = (params.kata_kunci || '').trim().toLowerCase();
             let items = currentData.services || [];
 
@@ -104,7 +110,9 @@ export function registerWebMcpTools() {
                 layanan: items.map(s => ({
                     nama: s.name,
                     deskripsi: s.short_description,
-                    harga: `Mulai dari Rp ${(s.price_starting_from || 400000).toLocaleString('id-ID')}`,
+                    harga: currentShowPricing
+                        ? `Mulai dari Rp ${(s.price_starting_from || 400000).toLocaleString('id-ID')}`
+                        : `${currentPricingCta} (No Cure No Pay)`,
                     metode: 'Mekanik Spiral Baja Rotary Tanpa Bongkar Keramik',
                     garansi: '30 Hari Kalender'
                 }))

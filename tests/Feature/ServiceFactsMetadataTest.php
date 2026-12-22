@@ -14,8 +14,8 @@ class ServiceFactsMetadataTest extends TestCase
     {
         $faq = $this->page('/tentang-kami/faq');
         $answer = $this->durationAnswer($faq, 'faq-page');
-        $this->assertStringContainsString('30 hingga 45 menit', $answer);
-        $this->assertStringContainsString('1 hingga 2 jam', $answer);
+        $this->assertStringContainsString('secepatnya', $answer);
+        $this->assertStringNotContainsString('menit', strtolower($answer));
         $this->assertSame($answer, $this->durationAnswer($this->page('/'), 'faq'));
 
         $schemas = [];

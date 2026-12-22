@@ -150,7 +150,7 @@ class ServicePageController extends Controller
                 'faqs' => [
                     [
                         'question' => "Berapa lama pengerjaan {$dbService->name}?",
-                        'answer' => 'Rata-rata pengerjaan tuntas dalam 30–45 menit langsung di lokasi Anda.',
+                        'answer' => 'Pengerjaan dilakukan secepatnya hingga tuntas langsung di lokasi Anda, menyesuaikan kondisi sumbatan.',
                     ],
                     [
                         'question' => "Apakah pengerjaan {$dbService->name} membongkar lantai keramik?",
@@ -212,16 +212,7 @@ class ServicePageController extends Controller
                 '@id' => url('/#organization'),
             ],
             'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $service['price_starting_from'],
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $service['price_starting_from'],
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer((int) $service['price_starting_from']),
         ]);
 
         // Schema JSON-LD FAQPage

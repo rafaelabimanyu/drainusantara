@@ -100,7 +100,7 @@ class RegionalTaxonomy
         $specs = [
             [
                 'label' => "Estimasi Waktu Tiba di {$loc}",
-                'value' => '30 – 45 Menit (Langsung Meluncur Pasca Konfirmasi WA)',
+                'value' => 'Secepatnya (Langsung Meluncur Pasca Konfirmasi WA)',
                 'badge' => 'Siaga 24 Jam Nonstop',
             ],
             [
@@ -115,7 +115,9 @@ class RegionalTaxonomy
             ],
             [
                 'label' => "Ketentuan Biaya & Garansi Resmi",
-                'value' => 'Tarif Transparan Mulai Rp 400rb • Jaminan No Cure No Pay & Garansi 30 Hari',
+                'value' => \App\Models\SiteSetting::showPublicPricing()
+                    ? 'Tarif Transparan Mulai Rp 400rb • Jaminan No Cure No Pay & Garansi 30 Hari'
+                    : 'Estimasi Transparan via WA • Jaminan No Cure No Pay & Garansi 30 Hari',
                 'badge' => 'Nota Tertulis Resmi',
             ],
         ];
@@ -278,7 +280,7 @@ class RegionalTaxonomy
                 ],
                 [
                     'question' => "Berapa lama estimasi teknisi tiba di kawasan {$loc}?",
-                    'answer' => "Teknisi armada posko {$cityName} bergerak cepat dari titik siaga terdekat. Estimasi kedatangan 30-45 menit tergantung kondisi lalu lintas jalur utama.",
+                    'answer' => "Teknisi armada posko {$cityName} bergerak cepat dari titik siaga terdekat dan meluncur secepatnya tergantung kondisi lalu lintas jalur utama.",
                 ],
                 [
                     'question' => "Apakah melayani panggilan darurat untuk pabrik kawasan industri dan ruko di {$loc}?",
@@ -379,7 +381,7 @@ class RegionalTaxonomy
             'local_faqs' => [
                 [
                     'question' => "Berapa lama teknisi Drainusantara bisa sampai ke lokasi saya di {$loc}?",
-                    'answer' => "Posko armada kami di {$cityName} siap meluncur langsung melalui akses jalan arteri utama. Estimasi tiba berkisar antara 30-45 menit setelah konfirmasi pesanan.",
+                    'answer' => "Posko armada kami di {$cityName} siap meluncur secepatnya melalui akses jalan arteri utama setelah konfirmasi pesanan.",
                 ],
                 [
                     'question' => "Apakah melayani pengerjaan ruko pertokoan dan restoran di {$loc}?",
@@ -426,7 +428,7 @@ class RegionalTaxonomy
                 ],
                 [
                     'question' => "Berapa lama estimasi teknisi tiba di perumahan area {$loc}?",
-                    'answer' => "Dengan posko siaga armada terdekat di {$cityName}, teknisi kami siap meluncur dengan waktu tempuh rata-rata 30-45 menit setelah konfirmasi via WhatsApp.",
+                    'answer' => "Dengan posko siaga armada terdekat di {$cityName}, teknisi kami siap meluncur secepatnya setelah konfirmasi via WhatsApp, menyesuaikan rute dan kondisi lalu lintas.",
                 ],
                 [
                     'question' => "Apakah pengerjaan di {$loc} bergaransi resmi?",
@@ -461,7 +463,7 @@ class RegionalTaxonomy
                 ],
                 [
                     'question' => "Berapa lama teknisi Drainusantara tiba di area {$loc}?",
-                    'answer' => "Armada mobile posko siaga kami tersebar di wilayah {$cityName}, siap menuju lokasi Anda dalam estimasi 30-45 menit tergantung kondisi lalu lintas.",
+                    'answer' => "Armada mobile posko siaga kami tersebar di wilayah {$cityName}, siap meluncur secepatnya menuju lokasi Anda menyesuaikan kondisi lalu lintas.",
                 ],
                 [
                     'question' => "Bagaimana komitmen sistem No Cure No Pay di {$loc}?",
@@ -507,7 +509,7 @@ class RegionalTaxonomy
                     'landmarks' => $landmarks,
                     'problem_desc' => "Jalur pipa di {$loc} berada di kontur perbukitan dengan elevasi miring. Kendala dominan adalah penumpukan kerak minyak beku di sambungan pipa elbow leher angsa rumah makan/kos mahasiswa, serta endapan kerak kapur air tanah yang menyempitkan diameter PVC.",
                     'problem_detail' => "Bebas dari risiko intrusi banjir rob pesisir, namun aliran pipa berkecepatan gravitasi tinggi kerap memerangkap gumpalan rambut dan kerak busa sabun di belokan pipa bawah lantai sebelum masuk ke bak kontrol.",
-                    'dispatch_desc' => "Posko armada bergerak melalui koridor Jl. Teuku Umar - Gombel atau Jl. Setiabudi, menjangkau seluruh perumahan dan area kos di {$loc} dengan waktu respon rata-rata 25–40 menit.",
+                    'dispatch_desc' => "Posko armada bergerak melalui koridor Jl. Teuku Umar - Gombel atau Jl. Setiabudi, menjangkau seluruh perumahan dan area kos di {$loc} secepatnya.",
                     'dispatch_detail' => "Teknisi mobile membawa unit portable Ridgid yang fleksibel bermanuver di gang pemukiman maupun jalan menanjak perumahan klaster.",
                     'solution_desc' => "Mata spiral cakar baja Ridgid meliuk menembus belokan leher angsa hingga 30 meter, merontokkan kerak lemak dan kapur tanpa merusak ubin lantai.",
                     'solution_detail' => "Dilanjutkan dengan pengujian flushing debit penuh bersama pemilik properti serta garansi resmi tertulis 30 hari kalender.",
@@ -529,7 +531,7 @@ class RegionalTaxonomy
                     'landmarks' => $landmarks,
                     'problem_desc' => "Kemiringan pipa pembuangan di {$loc} cenderung landai akibat ketinggian tanah yang sejajar air laut. Masalah utama adalah intrusi sedimen lumpur pasang rob, pasir dak semen, dan residu oli/minyak industri.",
                     'problem_detail' => "Endapan lumpur yang bercampur dengan lemak dapur mudah memadat di dalam bak kontrol tertutup, menyebabkan air buangan kamar mandi dan wastafel meluap kembali saat hujan deras.",
-                    'dispatch_desc' => "Unit armada siaga di koridor Jl. Kaligawe Raya / Arteri Yos Sudarso, siap meluncur cepat ke lokasi pergudangan, pabrik, dan pemukiman warga dalam 30–45 menit.",
+                    'dispatch_desc' => "Unit armada siaga di koridor Jl. Kaligawe Raya / Arteri Yos Sudarso, siap meluncur secepatnya ke lokasi pergudangan, pabrik, dan pemukiman warga.",
                     'dispatch_detail' => "Kendaraan operasional dibekali peralatan pengaman genangan air dan unit spiral heavy duty pemecah sedimen lumpur padat.",
                     'solution_desc' => "Penggunaan kepala spiral bulb auger pemecah lumpur yang mendorong endapan padat keluar menuju saluran primer kota tanpa membongkar saluran cor.",
                     'solution_detail' => "Bebas bahan kimia berbahaya yang dapat mencemari lingkungan resapan air pesisir. Garansi pekerjaan ulang 30 hari kalender.",
@@ -545,7 +547,7 @@ class RegionalTaxonomy
                 'landmarks' => $landmarks,
                 'problem_desc' => "Bangunan ruko komersial, hotel, dan perumahan di {$loc} memiliki instalasi pipa PVC berumur panjang di bawah lantai cor semen tebal. Kerak minyak makanan dan sisa sabun yang menumpuk bertahun-tahun sangat riskan jika dibongkar.",
                 'problem_detail' => "Penggunaan soda api oleh pemilik sebelumnya kerap menyebabkan pipa melengkung atau sambungan fitting lem meleleh. Diperlukan penanganan mekanis ekstra hati-hati.",
-                'dispatch_desc' => "Armada standby di pusat kota {$cityName}, mencapai ruko, hotel, maupun perumahan dalam estimasi 20–35 menit.",
+                'dispatch_desc' => "Armada standby di pusat kota {$cityName}, siap meluncur secepatnya menjangkau ruko, hotel, maupun perumahan.",
                 'dispatch_detail' => "Teknisi berseragam rapi dan menggunakan pelindung sepatu (cover shoes) agar lantai interior bisnis tetap steril dan higienis.",
                 'solution_desc' => "Kabel spiral baja berkecepatan 400 RPM berputar melumat sumbatan dari lubang pipa eksisting tanpa palu, pahat, atau kerusakan ubin.",
                 'solution_detail' => "Inspeksi visual opsional dengan kamera CCTV endoskopi 30M untuk memastikan pipa lama bebas dari retakan dan penyumbatan tersembunyi.",
@@ -578,7 +580,7 @@ class RegionalTaxonomy
                 'landmarks' => $landmarks,
                 'problem_desc' => "Suhu udara dingin di {$loc} mempercepat pembekuan sisa minyak nabati dan kuah berlemak pada pipa wastafel dapur resto dan rumah tinggal, membentuk kerak padat menyerupai lilin.",
                 'problem_detail' => "Saluran pipa talang air juga kerap tersumbat lumut tebal akibat curah hujan tinggi di lereng bukit Bandung.",
-                'dispatch_desc' => "Posko armada Bandung bergerak via akses jalan arteri kota dengan estimasi tiba 30–45 menit di seluruh titik hunian dan kafe.",
+                'dispatch_desc' => "Posko armada Bandung bergerak via akses jalan arteri kota, siap meluncur secepatnya ke seluruh titik hunian dan kafe.",
                 'dispatch_detail' => "Unit mobile siaga 24 jam untuk melayani panggilan darurat resto sebelum jam operasional dimulai.",
                 'solution_desc' => "Mata pengeruk spiral Ridgid memotong gumpalan lemak lilin padat dan menarik serat rambut dari floor drain tanpa merusak lantai keramik.",
                 'solution_detail' => "Aman 100% untuk pipa bangunan heritage maupun townhouse lereng bukit. Dilindungi garansi 30 hari.",
@@ -595,7 +597,7 @@ class RegionalTaxonomy
                 'landmarks' => $landmarks,
                 'problem_desc' => "Sumbatan pipa di {$loc} dipicu tingginya penggunaan sanitasi villa/resort, pasir pantai halus pada floor drain bilas luar, akar pohon kamboja/tropis yang menerobos fitting, dan lemak dapur kafe.",
                 'problem_detail' => "Properti pariwisata membutuhkan pengerjaan yang senyap, bersih, tanpa bau bahan kimia menyengat yang dapat mengganggu kenyamanan tamu.",
-                'dispatch_desc' => "Unit armada posko Bali bergerak cepat dari koridor Bypass Ngurah Rai / Sunset Road dengan estimasi tiba 30–45 menit.",
+                'dispatch_desc' => "Unit armada posko Bali bergerak secepatnya dari koridor Bypass Ngurah Rai / Sunset Road menuju lokasi Anda.",
                 'dispatch_detail' => "Teknisi berpenampilan rapi, sopan, dan wajib mengenakan cover shoes steril di area dalam villa.",
                 'solution_desc' => "Mesin spiral mekanis berdaya putar halus membersihkan pasir dan rambut tuntas dari lubang saluran tanpa membongkar lantai batu alam atau teraso.",
                 'solution_detail' => "Dukungan invoice digital resmi PT Jawa Jaya Rooter untuk administrasi manajemen properti dan garansi 30 hari.",
@@ -612,7 +614,7 @@ class RegionalTaxonomy
                 'landmarks' => $landmarks,
                 'problem_desc' => "Kerak kapur air tanah tinggi dan lemak sisa olahan masakan bersantan menjadi pemicu utama pipa wastafel dan saluran pembuangan mampet di {$loc}.",
                 'problem_detail' => "Bak kontrol rumah tapak yang tertimbun semen atau paving carport juga kerap meluap saat saluran utama tersumbat.",
-                'dispatch_desc' => "Armada siaga di jalan protokol Bandar Lampung meluncur ke lokasi alamat dalam 30–45 menit via akses bypass arteri.",
+                'dispatch_desc' => "Armada siaga di jalan protokol Bandar Lampung siap meluncur secepatnya ke lokasi alamat via akses bypass arteri.",
                 'dispatch_detail' => "Siaga 24 jam untuk hunian keluarga, ruko niaga, maupun rumah makan khas Sumatera.",
                 'solution_desc' => "Kabel spiral rotary fleksibel menghancurkan sedimen kapur dan lemak beku tanpa membongkar lantai keramik hunian.",
                 'solution_detail' => "Komitmen No Cure No Pay: saluran gagal lancar plong, gratis biaya jasa pengerjaan. Garansi 30 hari.",
@@ -628,7 +630,7 @@ class RegionalTaxonomy
             'landmarks' => $landmarks,
             'problem_desc' => "Instalasi pipa PVC klaster perumahan dan townhouse di {$loc} memiliki banyak belokan elbow di bawah carport. Penumpukan minyak goreng masakan dan gumpalan rambut kamar mandi memperlambat aliran air hingga meluap.",
             'problem_detail' => "Banyak pemilik rumah mencoba menuangkan soda api yang justru membeku seperti batu semen dan merusak sambungan pipa PVC.",
-            'dispatch_desc' => "Armada siaga posko {$cityName} tersebar di titik strategis, meluncur ke rumah Anda dalam 30–45 menit setelah konfirmasi pesanan.",
+            'dispatch_desc' => "Armada siaga posko {$cityName} tersebar di titik strategis, siap meluncur secepatnya ke rumah Anda setelah konfirmasi pesanan.",
             'dispatch_detail' => "Mobil operasional siap dengan unit cadangan spiral kabel panjang hingga jangkauan 30 meter.",
             'solution_desc' => "Spiral baja fleksibel Ridgid USA menembus leher angsa sifon dan lekukan 90 derajat tanpa membongkar keramik lantai atau membobok carport.",
             'solution_detail' => "Pembersihan menyeluruh disertai nota garansi resmi 30 hari kalender demi kenyamanan jangka panjang keluarga Anda.",
@@ -680,25 +682,25 @@ class RegionalTaxonomy
                 [
                     'property_type' => 'Rumah Tinggal Residensial',
                     'service_name' => 'Pelancaran Pipa Wastafel Dapur & Lemak',
-                    'turnaround' => 'Tuntas 40 menit tanpa bobok keramik',
-                    'comment' => "Pipa pembuangan dapur di rumah saya di {$loc} tersumbat parah oleh gumpalan minyak beku dan endapan pasir halus. Sempat panggil tukang biasa tapi mau dibongkar keramiknya. Untung langsung kontak Drainusantara, teknisi datang tepat waktu bawa mesin spiral Ridgid. Tanpa bongkar lantai, saluran langsung plong lancar!",
+                    'turnaround' => 'Tuntas cepat tanpa bobok keramik',
+                    'comment' => "Pipa pembuangan dapur di rumah saya di {$loc} tersumbat parah oleh gumpalan minyak beku dan endapan pasir halus. Sempat panggil tukang biasa tapi mau dibongkar keramiknya. Untung langsung kontak Drainusantara, teknisi datang sigap bawa mesin spiral Ridgid. Tanpa bongkar lantai, saluran langsung plong lancar!",
                 ],
                 [
                     'property_type' => 'Ruko Usaha & Toko',
                     'service_name' => 'Pembersihan Bak Kontrol & Pipa Utama',
-                    'turnaround' => 'Tuntas 45 menit pengerjaan bersih',
+                    'turnaround' => 'Tuntas cepat & pengerjaan bersih',
                     'comment' => "Bak kontrol saluran pembuangan ruko kami di {$loc} meluap karena endapan lumpur padat pasang rob dan sisa kotoran. Tim teknisi Drainusantara sangat profesional, bekerja dengan SOP higienis dan mesin spiral heavy-duty. Diberikan nota garansi fisik 30 hari.",
                 ],
                 [
                     'property_type' => 'Hunian Keluarga 2 Lantai',
                     'service_name' => 'Pelancaran Kloset & WC Meluap',
-                    'turnaround' => 'Tuntas 35 menit saluran kembali normal',
-                    'comment' => "Kloset duduk lantai 1 tiba-tiba mampet dan airnya meluap saat disiram. Respon admin WhatsApp sigap sekali, teknisi tiba dalam 30 menit dengan perlengkapan lengkap. Pengerjaan cepat, rapi, dan tidak ada bau kimia yang menyengat sama sekali.",
+                    'turnaround' => 'Tuntas cepat, saluran kembali normal',
+                    'comment' => "Kloset duduk lantai 1 tiba-tiba mampet dan airnya meluap saat disiram. Respon admin WhatsApp sigap sekali, teknisi meluncur cepat dengan perlengkapan lengkap. Pengerjaan cepat, rapi, dan tidak ada bau kimia yang menyengat sama sekali.",
                 ],
                 [
                     'property_type' => 'Rumah Tinggal',
                     'service_name' => 'Pelancaran Floor Drain Kamar Mandi',
-                    'turnaround' => 'Tuntas 30 menit bebas genangan air',
+                    'turnaround' => 'Tuntas cepat bebas genangan air',
                     'comment' => "Saluran pembuangan air kamar mandi mampet berhari-hari karena serat rambut dan kerak sabun tebal. Teknisi Drainusantara bersihkan sampai tuntas ke saluran luar. Komitmen No Cure No Pay terbukti nyata. Sangat direkomendasikan untuk warga {$cleanCity}!",
                 ],
             ],
@@ -706,25 +708,25 @@ class RegionalTaxonomy
                 [
                     'property_type' => 'Kafe & Resto Kuliner',
                     'service_name' => 'Kuras Grease Trap & Lemak Beku',
-                    'turnaround' => 'Tuntas 45 menit dapur langsung operasional',
+                    'turnaround' => 'Tuntas cepat, dapur langsung operasional',
                     'comment' => "Suhu dingin di {$loc} bikin sisa lemak kuah dan minyak di dapur cepat mengeras seperti lilin batu di dalam pipa. Saluran cuci piring macet total pas jam makan siang. Teknisi Drainusantara gerak cepat dengan mesin rooter spiral elektrik, gumpalan lemak putih padat hancur semua. Pelayanan luar biasa!",
                 ],
                 [
                     'property_type' => 'Townhouse Residensial',
                     'service_name' => 'Pelancaran Wastafel Cuci Piring',
-                    'turnaround' => 'Tuntas 35 menit aman untuk pipa PVC',
+                    'turnaround' => 'Tuntas cepat & aman untuk pipa PVC',
                     'comment' => "Wastafel dapur tersumbat sudah seminggu, air kotor sampai naik ke bak cuci. Teknisi datang berseragam rapi, pakai cover sepatu, dan ramah menjelaskan penyebab mampetnya. Tanpa soda api yang bisa merusak sambungan pipa PVC, saluran kembali lancar plong.",
                 ],
                 [
                     'property_type' => 'Rumah Tinggal 2 Lantai',
                     'service_name' => 'Pelancaran Kloset Duduk Tersumbat',
-                    'turnaround' => 'Tuntas 40 menit tanpa copot porselen kloset',
+                    'turnaround' => 'Tuntas cepat tanpa copot porselen kloset',
                     'comment' => "Kloset duduk anak tersumbat tisu tebal. Sangat khawatir kalau harus copot kloset porselen. Teknisi Drainusantara punya alat spiral khusus yang meliuk fleksibel menembus leher angsa porselen tanpa lecet sedikitpun. Mantap dan bergaransi resmi!",
                 ],
                 [
                     'property_type' => 'Villa & Rumah Lereng',
                     'service_name' => 'Pelancaran Talang Rooftop & Saluran Hujan',
-                    'turnaround' => 'Tuntas 50 menit jangkauan pipa vertikal',
+                    'turnaround' => 'Tuntas cepat jangkauan pipa vertikal',
                     'comment' => "Talang air dak lantai atas mampet lumut dan daun kering saat hujan deras di Bandung. Teknisi bersedia naik dan membersihkan pipa vertikal hingga ke resapan bawah. Air hujan sekarang mengalir deras tanpa rembes ke plafon rumah lagi.",
                 ],
             ],
@@ -732,25 +734,25 @@ class RegionalTaxonomy
                 [
                     'property_type' => 'Villa Privat & Resort',
                     'service_name' => 'Pelancaran Floor Drain Kamar Mandi',
-                    'turnaround' => 'Tuntas 35 menit senyap & steril',
+                    'turnaround' => 'Tuntas cepat, senyap & steril',
                     'comment' => "Floor drain kamar mandi tamu villa di {$loc} tersumbat pasir pantai dan rambut. Teknisi Drainusantara sangat menghormati standar kenyamanan tamu: senyap, higienis, dan mengenakan sarung tangan serta cover sepatu. Saluran plong seketika!",
                 ],
                 [
                     'property_type' => 'Restoran & Bistro',
                     'service_name' => 'Pelancaran Grease Trap Dapur Resto',
-                    'turnaround' => 'Tuntas 45 menit bebas bau menyengat',
+                    'turnaround' => 'Tuntas cepat bebas bau menyengat',
                     'comment' => "Saluran grease trap dapur resto tersumbat minyak jenuh. Menggunakan mesin spiral mekanis berputar halus, sumbatan langsung bersih tanpa bau kimia yang bisa mengganggu tamu restoran. Sangat profesional untuk mitra hospitality.",
                 ],
                 [
                     'property_type' => 'Residensial Villa',
                     'service_name' => 'Pelancaran Kloset Duduk & Toilet',
-                    'turnaround' => 'Tuntas 40 menit tanpa merusak lantai teraso',
-                    'comment' => "Kloset villa meluap saat jadwal tamu check-in tinggal beberapa jam. Tim Drainusantara tiba dalam 30 menit setelah dikonfirmasi via WA. Penanganan mekanis modern tanpa membongkar lantai batu alam atau teraso. Very recommended!",
+                    'turnaround' => 'Tuntas cepat tanpa merusak lantai teraso',
+                    'comment' => "Kloset villa meluap saat jadwal tamu check-in tinggal beberapa jam. Tim Drainusantara langsung meluncur cepat setelah dikonfirmasi via WA. Penanganan mekanis modern tanpa membongkar lantai batu alam atau teraso. Very recommended!",
                 ],
                 [
                     'property_type' => 'Properti Usaha',
                     'service_name' => 'Pembersihan Pipa Pembuangan Luar',
-                    'turnaround' => 'Tuntas 50 menit tembus akar tanaman',
+                    'turnaround' => 'Tuntas cepat tembus akar tanaman',
                     'comment' => "Pipa pembuangan luar halaman tersumbat jalinan akar tanaman hias. Ditembus menggunakan spiral baja bertenaga tinggi hingga akar hancur terdorong keluar. Diberikan nota garansi dan kwitansi resmi PT Jawa Jaya Rooter.",
                 ],
             ],
@@ -758,25 +760,25 @@ class RegionalTaxonomy
                 [
                     'property_type' => 'Rumah Tinggal',
                     'service_name' => 'Pelancaran Wastafel Dapur & Lemak',
-                    'turnaround' => 'Tuntas 40 menit pipa kembali plong',
+                    'turnaround' => 'Tuntas cepat, pipa kembali plong',
                     'comment' => "Pipa wastafel mampet parah karena campuran kerak air kapur dan sisa lemak masakan bersantan. Teknisi Drainusantara bersihkan sampai tuntas pakai mesin rotary spiral. Pipa plong seperti baru lagi, biaya transparan sesuai estimasi!",
                 ],
                 [
                     'property_type' => 'Ruko Usaha & Toko',
                     'service_name' => 'Pelancaran Kloset & WC Meluap',
-                    'turnaround' => 'Tuntas 35 menit tanpa merusak keramik',
-                    'comment' => "Kloset jongkok ruko meluap tidak mau surut saat jam operasional. Hubungi Drainusantara lewat WhatsApp langsung direspon cepat. 35 menit pengerjaan langsung beres tanpa ada lantai yang dibongkar. Teknisi sopan dan teliti.",
+                    'turnaround' => 'Tuntas cepat tanpa merusak keramik',
+                    'comment' => "Kloset jongkok ruko meluap tidak mau surut saat jam operasional. Hubungi Drainusantara lewat WhatsApp langsung direspon cepat. Pengerjaan langsung beres tanpa ada lantai yang dibongkar. Teknisi sopan dan teliti.",
                 ],
                 [
                     'property_type' => 'Rumah Makan',
                     'service_name' => 'Pembersihan Pipa Pembuangan & Bak Kontrol',
-                    'turnaround' => 'Tuntas 45 menit bebas residu lemak masakan',
+                    'turnaround' => 'Tuntas cepat bebas residu lemak masakan',
                     'comment' => "Saluran air kotor rumah makan di {$loc} tersumbat gumpalan minyak. Teknisi bawa unit spiral panjang, kerak pipa terkikis bersih sampai ke bak penampungan luar. Garansi tertulis 30 hari bikin tenang.",
                 ],
                 [
                     'property_type' => 'Hunian Residensial',
                     'service_name' => 'Pelancaran Floor Drain Kamar Mandi',
-                    'turnaround' => 'Tuntas 30 menit air mandi langsung surut',
+                    'turnaround' => 'Tuntas cepat, air mandi langsung surut',
                     'comment' => "Kamar mandi utama sering banjir karena air tidak mau mengalir ke pipa pembuangan. Teknisi berhasil menarik gumpalan kotoran yang menyumbat. Sekarang mandi nyaman lagi tanpa genangan air got.",
                 ],
             ],
@@ -784,25 +786,25 @@ class RegionalTaxonomy
                 [
                     'property_type' => 'Rumah Tinggal (Klaster)',
                     'service_name' => 'Pelancaran Wastafel Dapur & Jalur Carport',
-                    'turnaround' => 'Tuntas 40 menit tanpa bobok lantai carport',
+                    'turnaround' => 'Tuntas cepat tanpa bobok lantai carport',
                     'comment' => "Pipa pembuangan wastafel dapur rumah kami di {$loc} mampet total, air kotor meluap dari bak kontrol di carport. Banyak belokan pipa siku di bawah semen, tapi kabel spiral fleksibel teknisi Drainusantara berhasil tembus dan hancurkan kerak lemak tebal tanpa merusak keramik carport!",
                 ],
                 [
                     'property_type' => 'Hunian 2 Lantai',
                     'service_name' => 'Pelancaran Kloset Duduk Meluap',
-                    'turnaround' => 'Tuntas 35 menit pengerjaan bersih & steril',
-                    'comment' => "Kloset duduk lantai 2 tersumbat tisu dan pembalut. Teknisi tiba 30 menit setelah konfirmasi pesanan WhatsApp, bekerja pakai APD bersih dan pelindung sepatu. Kloset kembali lancar disiram hanya dalam 35 menit tanpa ada porselen yang dicopot.",
+                    'turnaround' => 'Tuntas cepat, pengerjaan bersih & steril',
+                    'comment' => "Kloset duduk lantai 2 tersumbat tisu dan pembalut. Teknisi langsung meluncur cepat setelah konfirmasi pesanan WhatsApp, bekerja pakai APD bersih dan pelindung sepatu. Kloset kembali lancar disiram tuntas tanpa ada porselen yang dicopot.",
                 ],
                 [
                     'property_type' => 'Ruko Komersial & Kantor',
                     'service_name' => 'Pelancaran Pipa Utama & Bak Kontrol',
-                    'turnaround' => 'Tuntas 45 menit jangkauan mesin 25 meter',
+                    'turnaround' => 'Tuntas cepat jangkauan mesin 25 meter',
                     'comment' => "Saluran pembuangan ruko 3 lantai kami macet di jalur utama. Teknisi menggunakan mesin Ridgid K-6200 daya putar torsi tinggi, kotoran endapan bertahun-tahun langsung hancur keluar tuntas. Ada nota garansi resmi 30 hari yang sangat meyakinkan.",
                 ],
                 [
                     'property_type' => 'Townhouse Residensial',
                     'service_name' => 'Pelancaran Floor Drain Kamar Mandi',
-                    'turnaround' => 'Tuntas 30 menit bebas genangan busa sabun',
+                    'turnaround' => 'Tuntas cepat bebas genangan busa sabun',
                     'comment' => "Air shower kamar mandi menggenang setinggi mata kaki karena gumpalan rambut dan kerak sabun tebal di pipa 2 inch. Teknisi bersihkan cepat dan rapi tanpa bau kimia menyengat. Komitmen No Cure No Pay sangat memuaskan!",
                 ],
             ],

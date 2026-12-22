@@ -13,24 +13,32 @@
 - **Kebijakan Pembayaran:** No Cure No Pay (saluran tidak berhasil lancar sesuai uji alir, 100% bebas biaya jasa).
 - **Garansi Purna Jual:** Garansi tertulis 30 hari kalender dengan nota fisik/invoice digital; kunjungan ulang gratis apabila saluran kembali mampet di titik yang sama dalam masa garansi.
 
-## Matriks Rentang Estimasi Biaya Layanan (Transparan)
+@php
+    $showPublicPricing = \App\Models\SiteSetting::showPublicPricing();
+    $serviceMatrix = [
+        ['Residensial', 'Wastafel & Bak Cuci Piring Dapur Mampet', 'Rp 400.000 - Rp 550.000', 'Secepatnya (sesuai kondisi)', 'Mesin Spiral Baja Rotary Ridgid 16mm (tanpa bongkar sifon)'],
+        ['Residensial', 'Floor Drain & Saluran Kamar Mandi Mampet', 'Rp 400.000 - Rp 550.000', 'Secepatnya (sesuai kondisi)', 'Spiral Baja Fleksibel & Ekstraktor Rambut/Kerak Sabun'],
+        ['Residensial', 'Kloset & WC Duduk/Jongkok Mampet (Bukan Sedot WC)', 'Rp 450.000 - Rp 650.000', 'Secepatnya (sesuai kondisi)', 'Rooter Heavy Duty Torsi Meliuk (tanpa lepas kloset)'],
+        ['Residensial', 'Talang Air Rooftop & Bak Kontrol Utama Mampet', 'Rp 450.000 - Rp 750.000', 'Secepatnya (sesuai kondisi)', 'Spiral Baja Heavy Duty Jangkauan s/d 30 Meter'],
+        ['Komersial B2B', 'Kuras Grease Trap & Lemak Dapur Restoran/Kafe', 'Mulai Rp 650.000 - Rp 1.500.000', 'Secepatnya / opsi after-hours', 'Ekstraksi Lemak & Rotary Degreaser (opsi jadwal after-hours)'],
+        ['Komersial B2B', 'High-Pressure Hydro-Jetting Pipa Utama (100-200 Bar)', 'Mulai Rp 850.000 - Rp 2.500.000', 'Secepatnya / opsi after-hours', 'Mesin Water Jetter Tekanan Tinggi Pembilas Kerak Lemak'],
+        ['Residensial & B2B', 'Inspeksi Kamera CCTV Endoskopi Pipa IP68 (s/d 30m)', 'Rp 400.000 - Rp 750.000', 'Secepatnya (sesuai kondisi)', 'Kamera Pipa Tahan Air IP68 HD + Dokumentasi Video Real-Time'],
+        ['Komersial B2B', 'Kontrak Preventive Maintenance Berkala (Resto/Hotel/Gedung)', 'Penawaran Khusus (SPK + e-Faktur PPN 11%)', 'Terjadwal', 'Audit berkala, rooter, hydro-jetting & laporan teknis BAPP (SPK + e-Faktur PPN 11%)'],
+    ];
+@endphp
+## {!! $showPublicPricing ? 'Matriks Rentang Estimasi Biaya Layanan (Transparan)' : 'Matriks Layanan, Metode & Penanganan' !!}
 
-| Segmen | Jenis Layanan & Titik Masalah | Rentang Estimasi Biaya | Estimasi Durasi | Metode & Alat Utama |
-| :--- | :--- | :--- | :--- | :--- |
-| Residensial | Wastafel & Bak Cuci Piring Dapur Mampet | Rp 400.000 - Rp 550.000 | 30 - 45 menit | Mesin Spiral Baja Rotary Ridgid 16mm (tanpa bongkar sifon) |
-| Residensial | Floor Drain & Saluran Kamar Mandi Mampet | Rp 400.000 - Rp 550.000 | 30 - 60 menit | Spiral Baja Fleksibel & Ekstraktor Rambut/Kerak Sabun |
-| Residensial | Kloset & WC Duduk/Jongkok Mampet (Bukan Sedot WC) | Rp 450.000 - Rp 650.000 | 45 - 60 menit | Rooter Heavy Duty Torsi Meliuk (tanpa lepas kloset) |
-| Residensial | Talang Air Rooftop & Bak Kontrol Utama Mampet | Rp 450.000 - Rp 750.000 | 45 - 90 menit | Spiral Baja Heavy Duty Jangkauan s/d 30 Meter |
-| Komersial B2B | Kuras Grease Trap & Lemak Dapur Restoran/Kafe | Mulai Rp 650.000 - Rp 1.500.000 | 60 - 120 menit | Ekstraksi Lemak & Rotary Degreaser (opsi jadwal after-hours) |
-| Komersial B2B | High-Pressure Hydro-Jetting Pipa Utama (100-200 Bar) | Mulai Rp 850.000 - Rp 2.500.000 | 60 - 150 menit | Mesin Water Jetter Tekanan Tinggi Pembilas Kerak Lemak |
-| Residensial & B2B | Inspeksi Kamera CCTV Endoskopi Pipa IP68 (s/d 30m) | Rp 400.000 - Rp 750.000 | 30 - 60 menit | Kamera Pipa Tahan Air IP68 HD + Dokumentasi Video Real-Time |
-| Komersial B2B | Kontrak Preventive Maintenance Berkala (Resto/Hotel/Gedung) | Penawaran Khusus (SPK + e-Faktur PPN 11%) | Terjadwal | Audit berkala, rooter, hydro-jetting & laporan teknis BAPP |
+| Segmen | Jenis Layanan & Titik Masalah |@if($showPublicPricing) Rentang Estimasi Biaya |@endif Penanganan | Metode & Alat Utama |
+| :--- | :--- |@if($showPublicPricing) :--- |@endif :--- | :--- |
+@foreach($serviceMatrix as [$segment, $serviceName, $priceRange, $duration, $method])
+| {!! $segment !!} | {!! $serviceName !!} |@if($showPublicPricing) {!! $priceRange !!} |@endif {!! $duration !!} | {!! $method !!} |
+@endforeach
 
-*Catatan Biaya: Harga final dikonfirmasi transparan sebelum pengerjaan berdasarkan tingkat keparahan sumbatan, panjang jalur pipa, dan akses titik kerja. Bebas biaya jasa jika saluran gagal lancar (No Cure No Pay).*
+*Catatan Biaya: Estimasi biaya dikonfirmasi transparan via WhatsApp sebelum pengerjaan berdasarkan tingkat keparahan sumbatan, panjang jalur pipa, dan akses titik kerja. Bebas biaya jasa jika saluran gagal lancar (No Cure No Pay).*
 
 ## Katalog Layanan Kanonik
 @forelse($services as $service)
-- [{!! $service->name !!}]({{ route('services.show', ['slug' => $service->canonical_slug ?? $service->slug]) }}): {!! $service->short_description ?: 'Pelancaran saluran pipa mampet tanpa bongkar keramik bergaransi 30 hari.' !!} (Mulai Rp {{ number_format((int) ($service->price_starting_from ?: 400000), 0, ',', '.') }})
+- [{!! $service->name !!}]({{ route('services.show', ['slug' => $service->canonical_slug ?? $service->slug]) }}): {!! $service->short_description ?: 'Pelancaran saluran pipa mampet tanpa bongkar keramik bergaransi 30 hari.' !!}@if($showPublicPricing) (Mulai Rp {{ number_format((int) ($service->price_starting_from ?: 400000), 0, ',', '.') }})@endif
 @empty
 - [Jasa Wastafel & Cuci Piring Mampet]({{ route('services.show', ['slug' => 'jasa-wastafel-dan-cucian-piring-mampet']) }}): Ekstraksi kerak lemak jenuh (fatberg) dan sisa makanan di leher angsa sifon tanpa bongkar meja dapur.
 - [Jasa WC & Kloset Mampet]({{ route('services.show', ['slug' => 'jasa-wc-dan-kloset-mampet']) }}): Penanganan kloset duduk/jongkok tersumbat tisu atau benda padat tanpa melepas dudukan kloset.

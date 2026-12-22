@@ -150,7 +150,7 @@ class CompanyPage extends Model
                 'content' => 'Drainusantara dipercaya oleh puluhan brand kuliner, hotel berbintang, dan pengelola properti untuk penanganan darurat 24 jam serta pemeliharaan berkala grease trap pencegah overflow.',
                 'sections_data' => [
                     'benefits' => [
-                        ['title' => 'Service Level Agreement (SLA) 24 Jam', 'desc' => 'Prioritas dispatch armada teknisi dalam waktu 30-45 menit untuk panggilan darurat bisnis F&B.'],
+                        ['title' => 'Service Level Agreement (SLA) 24 Jam', 'desc' => 'Prioritas dispatch armada teknisi secepatnya untuk panggilan darurat bisnis F&B.'],
                         ['title' => 'Faktur Pajak & Dokumen Resmi Lengkap', 'desc' => 'Kemudahan administrasi perusahaan dengan penagihan resmi, invoice, dan laporan berita acara foto pengerjaan.'],
                         ['title' => 'Paket Maintenance Rutin Grease Trap', 'desc' => 'Pencegahan pipa mampet berkala terjadwal di luar jam operasional resto sehingga tidak mengganggu pengunjung.'],
                     ],

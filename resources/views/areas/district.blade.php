@@ -128,7 +128,11 @@
                         <div class="bg-white p-3 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex flex-col justify-between gap-1 text-left">
                             <div class="text-[11px] text-slate-500 font-semibold leading-tight">Estimasi Biaya</div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>
@@ -1069,7 +1073,11 @@
                 {{ $cta['headline'] }}
             </h2>
             <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-lg mx-auto leading-relaxed">
-                Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, estimasi mulai {{ $startingPriceFormatted }} (No Cure No Pay), konsultasi gratis via WhatsApp, dan dilindungi garansi 30 hari.
+                @if(\App\Models\SiteSetting::showPublicPricing())
+                    Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, estimasi mulai {{ $startingPriceFormatted }} (No Cure No Pay), konsultasi gratis via WhatsApp, dan dilindungi garansi 30 hari.
+                @else
+                    Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, konsultasi estimasi gratis via WhatsApp (No Cure No Pay), dan dilindungi garansi resmi 30 hari.
+                @endif
             </p>
 
             <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">

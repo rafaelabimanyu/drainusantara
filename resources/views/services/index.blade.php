@@ -117,13 +117,21 @@
                             </div>
                         </div>
 
+                        @php
+                            $showPricing = \App\Models\SiteSetting::showPublicPricing();
+                            $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
+                        @endphp
                         <div class="p-5 sm:p-6 pt-0 space-y-3">
-                            <div class="p-3 bg-slate-50 rounded-md border border-slate-200/80 flex items-center justify-between">
+                            <div class="p-3 bg-slate-50 rounded-md border border-slate-200/80 flex items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[10px] text-slate-500 uppercase font-bold block">Estimasi Tarif:</span>
-                                    <strong class="text-sm font-extrabold text-slate-900">Mulai Rp {{ number_format($item['price_starting_from'], 0, ',', '.') }}</strong>
+                                    @if($showPricing)
+                                        <strong class="text-sm font-extrabold text-slate-900">Mulai Rp {{ number_format($item['price_starting_from'], 0, ',', '.') }}</strong>
+                                    @else
+                                        <strong class="text-sm font-extrabold text-slate-900">{{ $pricingCta }}</strong>
+                                    @endif
                                 </div>
-                                <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                                <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 shrink-0">
                                     No Cure No Pay
                                 </span>
                             </div>

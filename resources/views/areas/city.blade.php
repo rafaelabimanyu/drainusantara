@@ -55,7 +55,7 @@
             'specs' => [
                 'Mengikis kerak lemak jenuh tanpa merusak sifon',
                 'Aman untuk sambungan pipa PVC leher angsa',
-                'Pengerjaan 30-45 menit rapi tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => $area->resolved_price,
@@ -245,7 +245,11 @@
                                 <div class="text-[11px] text-slate-500 font-semibold leading-tight">Estimasi Biaya</div>
                             </div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>
@@ -438,6 +442,12 @@
                                 <span class="leading-relaxed">{{ $regProfile['technical_solution'] }}</span>
                             </div>
                         </div>
+                        @if(!empty($regProfile['dispatch_route_note']))
+                            <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-600">
+                                <span class="font-semibold text-slate-800">Rute &amp; Akses Posko:</span>
+                                <span>{{ $regProfile['dispatch_route_note'] }}</span>
+                            </div>
+                        @endif
                         @if(!empty($regProfile['prominent_areas']))
                             <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500">
                                 <span class="font-semibold text-slate-700">Area &amp; Koridor Reaksi Cepat:</span>
@@ -843,7 +853,11 @@
                     Biaya Tukang Pipa Mampet {{ $cityData['name'] }}: Tukang Konvensional vs Standar Drainusantara
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                    Tarif transparan mulai Rp {{ number_format($area->resolved_price, 0, ',', '.') }} dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @if(\App\Models\SiteSetting::showPublicPricing())
+                        Tarif transparan mulai Rp {{ number_format($area->resolved_price, 0, ',', '.') }} dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @else
+                        Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan, dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @endif
                 </p>
             </div>
 

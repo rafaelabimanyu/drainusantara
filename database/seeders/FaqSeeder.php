@@ -69,7 +69,7 @@ class FaqSeeder extends Seeder
             [
                 'category' => 'durasi',
                 'question' => 'Berapa lama rata-rata durasi pengerjaan pelancaran saluran pipa?',
-                'answer' => config('service_facts.duration_answer') ?: 'Pengerjaan pelancaran pipa standar membutuhkan waktu rata-rata 30 hingga 45 menit. Untuk kasus sumbatan kompleks kerak lemak membatu atau akar pohon, proses tindakan membutuhkan waktu 1 hingga 2 jam hingga aliran air teruji lancar tuntas.',
+                'answer' => config('service_facts.duration_answer') ?: 'Proses pelancaran mekanis dilakukan secepatnya hingga tuntas tanpa bongkar keramik, menyesuaikan jenis saluran dan tingkat keparahan sumbatan di lokasi.',
                 'order' => 7,
                 'is_active' => true,
                 'is_featured' => true,
@@ -77,7 +77,7 @@ class FaqSeeder extends Seeder
             [
                 'category' => 'durasi',
                 'question' => 'Berapa lama estimasi armada teknisi tiba di lokasi pemesan?',
-                'answer' => 'Waktu kedatangan teknisi rata-rata berkisar antara 30 hingga 60 menit setelah konfirmasi pesanan, bergantung pada jarak posko armada terdekat di kota Anda dan kondisi lalu lintas jalan raya.',
+                'answer' => 'Teknisi dari posko armada terdekat di kota Anda akan langsung meluncur secepatnya setelah konfirmasi pesanan, menyesuaikan jarak dan kondisi lalu lintas jalan raya.',
                 'order' => 8,
                 'is_active' => true,
                 'is_featured' => false,

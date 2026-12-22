@@ -390,10 +390,41 @@ class CoverageArea extends Model
             }));
 
             if (! empty($filtered)) {
-                return array_map(function ($faq) {
+                $showPricing = SiteSetting::showPublicPricing();
+
+                return array_map(function ($faq) use ($showPricing) {
+                    $answer = $this->sanitizeText($faq['answer']);
+                    // Normalize legacy HyperLocalTaxonomy minute-based ETA/duration templates from DB rows
+                    $answer = str_replace(
+                        [
+                            'dengan estimasi tiba 30–45 menit setelah konfirmasi via chat WhatsApp.',
+                            'dengan estimasi tiba 30-45 menit setelah konfirmasi via chat WhatsApp.',
+                            'dalam waktu 30–45 menit pengerjaan.',
+                            'dalam waktu 30-45 menit pengerjaan.',
+                            'Rata-rata pengerjaan tuntas dalam 30–50 menit',
+                            'Rata-rata pengerjaan tuntas dalam 30-50 menit',
+                        ],
+                        [
+                            'secepatnya setelah konfirmasi via chat WhatsApp, menyesuaikan jarak dan kondisi lalu lintas.',
+                            'secepatnya setelah konfirmasi via chat WhatsApp, menyesuaikan jarak dan kondisi lalu lintas.',
+                            'secepatnya sesuai kondisi di lokasi.',
+                            'secepatnya sesuai kondisi di lokasi.',
+                            'Pengerjaan dilakukan secepatnya hingga tuntas',
+                            'Pengerjaan dilakukan secepatnya hingga tuntas',
+                        ],
+                        $answer
+                    );
+                    if (! $showPricing) {
+                        $answer = (string) preg_replace(
+                            '/(?:Biaya|Tarif)(?:\s+jasa(?:\s+penanganan)?)?(?:\s+transparan)?\s+mulai(?:\s+dari)?\s+Rp\.?\s?[0-9.,]+(?:\s*(?:rb|ribu))?/iu',
+                            'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan',
+                            $answer
+                        );
+                    }
+
                     return [
                         'question' => $this->sanitizeText($faq['question']),
-                        'answer' => $this->sanitizeText($faq['answer']),
+                        'answer' => $answer,
                     ];
                 }, $filtered);
             }
@@ -401,6 +432,7 @@ class CoverageArea extends Model
 
         $district = ($this->district && $this->district !== '[KOTA]' && $this->district !== '[PROVINSI]') ? $this->district : $this->city;
         $city = $this->city ?: 'sekitarnya';
+        $showPricing = SiteSetting::showPublicPricing();
         $priceFormatted = 'Rp ' . number_format($this->resolved_price, 0, ',', '.');
 
         $cityData = RegionService::findCity($this->city);
@@ -426,7 +458,9 @@ class CoverageArea extends Model
                 ],
                 [
                     'question' => "Berapa biaya jasa pelancaran pipa mampet di {$provName}?",
-                    'answer' => "Biaya jasa penanganan transparan mulai dari {$priceFormatted} dengan sistem No Cure No Pay. Jika saluran air gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan.",
+                    'answer' => $showPricing
+                        ? "Biaya jasa penanganan transparan mulai dari {$priceFormatted} dengan sistem No Cure No Pay. Jika saluran air gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan."
+                        : 'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan berdasarkan jenis saluran dan tingkat sumbatan, dengan sistem No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa).',
                 ],
                 [
                     'question' => "Bagaimana ketentuan garansi pengerjaan pipa di {$provName}?",
@@ -458,7 +492,9 @@ class CoverageArea extends Model
 
             $baseCityFaqs[] = [
                 'question' => "Berapa biaya jasa pelancaran pipa mampet di {$city}?",
-                'answer' => "Biaya jasa penanganan transparan mulai dari {$priceFormatted} dengan komitmen No Cure No Pay (jika saluran gagal mengalir plong, Anda bebas dari biaya jasa pengerjaan).",
+                'answer' => $showPricing
+                    ? "Biaya jasa penanganan transparan mulai dari {$priceFormatted} dengan komitmen No Cure No Pay (jika saluran gagal mengalir plong, Anda bebas dari biaya jasa pengerjaan)."
+                    : 'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan sesuai jenis saluran dan tingkat sumbatan, dengan komitmen No Cure No Pay (jika saluran gagal mengalir plong, Anda bebas dari biaya jasa).',
             ];
             $baseCityFaqs[] = [
                 'question' => "Apakah ada garansi resmi untuk pengerjaan saluran di {$city}?",
@@ -491,7 +527,9 @@ class CoverageArea extends Model
 
         $baseDistrictFaqs[] = [
             'question' => "Berapa biaya jasa pelancaran pipa mampet di {$district}?",
-            'answer' => "Biaya jasa penanganan mulai dari {$priceFormatted} dengan skema No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan).",
+            'answer' => $showPricing
+                ? "Biaya jasa penanganan mulai dari {$priceFormatted} dengan skema No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa pengerjaan)."
+                : 'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan sesuai titik saluran dan tingkat sumbatan, dengan skema No Cure No Pay (jika saluran gagal mengalir lancar, Anda bebas dari biaya jasa).',
         ];
         $baseDistrictFaqs[] = [
             'question' => "Apakah ada garansi resmi untuk pengerjaan di {$district}?",

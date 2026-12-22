@@ -17,7 +17,7 @@ class HyperLocalTaxonomy
             'dominant_buildings' => 'Restoran & Bistro, Kafe Modern, Ruko Kuliner, Warung Makan & Cloud Kitchen',
             'problem_desc' => 'Tingginya aktivitas pengolahan makanan dan pencucian perlengkapan dapur di sentra kuliner [KECAMATAN], [KOTA] memicu penumpukan minyak jenuh dan lemak hewani di dalam pipa wastafel (kitchen sink). Lemak yang mendingin mengeras membentuk kerak lilin padat di sambungan leher angsa sifon dan bak kontrol grease trap.',
             'problem_detail' => 'Upaya pembersihan mandiri menggunakan air panas atau zat kimia kaustik sering kali hanya mendorong gumpalan lemak beku ke pipa utama yang lebih dalam, hingga akhirnya memadat menjadi sumbatan total yang meluap ke lantai dapur operasional.',
-            'dispatch_desc' => 'Posko teknisi siaga di koridor [KOTA] meluncur dalam estimasi 25–40 menit dengan perlengkapan lengkap, siap merespons panggilan darurat sebelum jam operasional atau saat puncak layanan resto.',
+            'dispatch_desc' => 'Posko teknisi siaga di koridor [KOTA] meluncur secepatnya dengan perlengkapan lengkap, siap merespons panggilan darurat sebelum jam operasional atau saat puncak layanan resto.',
             'solution_desc' => 'Unit mesin spiral rooter rotary berkecepatan 400 RPM dengan mata pisau pemotong lemak baja (grease cutter auger) melumat dan mengikis kerak lemak hingga dinding pipa PVC bersih tuntas tanpa zat kimia korosif.',
             'solution_detail' => 'Pengerjaan 100% bebas bongkar ubin/keramik lantai. Disertai uji debit aliran air penuh dan garansi resmi tertulis 30 hari kalender.',
             'faqs' => [
@@ -40,7 +40,7 @@ class HyperLocalTaxonomy
             'dominant_buildings' => 'Rumah Klaster Modern, Townhouse 2-3 Lantai, Residensial Real Estate & Hunian Pribadi',
             'problem_desc' => 'Instalasi pipa air kotor di klaster perumahan modern [KECAMATAN], [KOTA] umumnya memiliki banyak belokan siku (elbow 90 derajat) tertanam di bawah lantai carport beton atau taman depan. Aliran buangan wastafel dan kamar mandi kerap terperangkap oleh gumpalan serat rambut dan residu deterjen/sabun yang mengendap sebelum mencapai bak kontrol.',
             'problem_detail' => 'Banyak penghuni klaster mencoba menuangkan soda api yang justru bereaksi eksotermik membakar sambungan fitting PVC dan mengeras seperti semen cor di dalam pipa bawah carport yang sulit dibongkar.',
-            'dispatch_desc' => 'Armada teknisi bergerak cepat melalui akses jalan utama menuju seluruh perumahan dan klaster di [KECAMATAN] dengan estimasi tiba 30–45 menit pasca pemesanan via WhatsApp.',
+            'dispatch_desc' => 'Armada teknisi bergerak cepat melalui akses jalan utama menuju seluruh perumahan dan klaster di [KECAMATAN], siap meluncur secepatnya pasca pemesanan via WhatsApp.',
             'dispatch_detail' => 'Teknisi bersepatu pelindung (cover shoes) dan menggunakan alas kerja steril agar lantai carport dan interior hunian klaster tetap bersih higienis.',
             'solution_desc' => 'Kabel spiral baja elastis Ridgid USA berkemampuan meliuk melewati 4-5 sambungan siku pipa PVC hingga jarak 30 meter, membebaskan sumbatan tanpa merusak keramik lantai atau membobok carport beton.',
             'solution_detail' => 'Pembersihan mekanis non-destruktif berstandar modern bergaransi 30 hari kalender, memberikan ketenangan jangka panjang bagi keluarga Anda.',
@@ -55,7 +55,7 @@ class HyperLocalTaxonomy
                 ],
                 [
                     'question' => 'Berapa lama teknisi tiba di perumahan area [KECAMATAN], [KOTA]?',
-                    'answer' => 'Teknisi posko armada siaga [KOTA] meluncur ke alamat Anda dengan estimasi tiba 30–45 menit setelah konfirmasi via chat WhatsApp.',
+                    'answer' => 'Teknisi posko armada siaga [KOTA] meluncur secepatnya ke alamat Anda setelah konfirmasi via chat WhatsApp, menyesuaikan jarak dan kondisi lalu lintas.',
                 ],
             ],
         ],
@@ -64,7 +64,7 @@ class HyperLocalTaxonomy
             'dominant_buildings' => 'Rumah Tinggal Perkampungan Kota, Ruko Warung, Rumah Kos & Hunian Tradisional',
             'problem_desc' => 'Jalur pembuangan sanitasi di pemukiman padat [KECAMATAN], [KOTA] sering kali memiliki elevasi kemiringan (slope) pipa yang sangat landai atau menyatu dengan saluran pembuangan bersama. Kondisi ini membuat endapan pasir saluran, kerak sabun kamar mandi, dan kotoran rumah tangga mudah mengendap dan memicu luapan air kotor ke lantai rumah saat debit tinggi.',
             'problem_detail' => 'Ruang gerak yang terbatas di gang pemukiman menyulitkan alat berat konvensional. Penanganan membutuhkan mesin portabel berkecepatan tinggi yang dapat beroperasi fleksibel di ruang sempit.',
-            'dispatch_desc' => 'Teknisi siaga armada roda dua dan unit mobile gesit siap bermanuver ke gang-gang pemukiman di seluruh kelurahan [KECAMATAN] dalam 20–35 menit.',
+            'dispatch_desc' => 'Teknisi siaga armada roda dua dan unit mobile gesit siap meluncur secepatnya bermanuver ke gang-gang pemukiman di seluruh kelurahan [KECAMATAN].',
             'dispatch_detail' => 'Peralatan ringkas namun bertenaga rotary tinggi, mampu menembus titik sumbatan pipa dari lubang kontrol terkecil di teras atau kamar mandi rumah.',
             'solution_desc' => 'Mata spiral rotary baja memutar dan mendorong gumpalan kotoran serta serat kain/rambut keluar ke saluran umum tanpa perlu membongkar lantai teras atau kamar mandi.',
             'solution_detail' => 'Sistem pembiayaan transparan No Cure No Pay: apabila air kotor gagal mengalir plong, pemilik rumah tidak dikenakan biaya jasa.',
@@ -75,7 +75,7 @@ class HyperLocalTaxonomy
                 ],
                 [
                     'question' => 'Bagaimana jika kloset atau saluran pembuangan di [KECAMATAN] sudah mampet berhari-hari?',
-                    'answer' => 'Segera hubungi tim kami. Mesin rotary kami memiliki daya putar 400 RPM berdaya tembus tinggi yang mampu melancarkan sumbatan menahun dalam waktu 30–45 menit pengerjaan.',
+                    'answer' => 'Segera hubungi tim kami. Mesin rotary kami memiliki daya putar 400 RPM berdaya tembus tinggi yang mampu melancarkan sumbatan menahun secepatnya sesuai kondisi di lokasi.',
                 ],
                 [
                     'question' => 'Apakah aman menggunakan soda api untuk saluran mampet di [KECAMATAN]?',
@@ -88,7 +88,7 @@ class HyperLocalTaxonomy
             'dominant_buildings' => 'Gedung Kantor, Co-Working Space, Apartemen Vertikal, Ruko Perbankan & Sentra Niaga',
             'problem_desc' => 'Aktivitas sanitasi dengan volume pemakaian sangat tinggi di kawasan niaga dan perkantoran [KECAMATAN], [KOTA] memicu penumpukan kerak asam urin (uric acid), puntung rokok, dan gumpalan tisu basah di saluran urinoir dan kloset gedung. Pada jalur pipa tegak (stack pipe) vertikal, kerak endapan mempersempit debit buangan antar lantai.',
             'problem_detail' => 'Masalah pipa di properti komersial membutuhkan standar penanganan profesional yang cepat, senyap, higienis, dan tidak mencemari aroma area kerja karyawan maupun lobi gedung.',
-            'dispatch_desc' => 'Armada servis siaga prioritas siap tiba di lobi perkantoran atau ruko bisnis [KECAMATAN] dalam 20–35 menit dengan SOP berpakaian rapi dan mengenakan APD higienis.',
+            'dispatch_desc' => 'Armada servis siaga prioritas siap meluncur secepatnya ke lobi perkantoran atau ruko bisnis [KECAMATAN] dengan SOP berpakaian rapi dan mengenakan APD higienis.',
             'dispatch_detail' => 'Dukungan administrasi korporat lengkap: invoice resmi, faktur pajak PT Jawa Jaya Rooter, dan nota garansi tertulis.',
             'solution_desc' => 'Kombinasi kamera inspeksi CCTV IP68 endoskopi 30 meter untuk memetakan titik sumbatan pipa vertikal dan horizontal, disusul rotasi spiral baja torsi tinggi untuk merontokkan kerak tanpa merusak porselen urinoir.',
             'solution_detail' => 'Penanganan higienis steril tanpa bau bahan kimia menyengat, menjaga kenyamanan operasional bisnis dan citra profesional perusahaan.',
@@ -103,7 +103,7 @@ class HyperLocalTaxonomy
                 ],
                 [
                     'question' => 'Berapa lama pengerjaan pipa urinoir atau kloset kantor yang mampet di [KECAMATAN]?',
-                    'answer' => 'Rata-rata pengerjaan tuntas dalam 30–50 menit menggunakan mesin spiral mekanis modern tanpa membongkar lantai keramik atau dinding shaft pipa.',
+                    'answer' => 'Pengerjaan dilakukan secepatnya hingga tuntas menggunakan mesin spiral mekanis modern tanpa membongkar lantai keramik atau dinding shaft pipa, menyesuaikan kondisi sumbatan.',
                 ],
             ],
         ],
@@ -112,7 +112,7 @@ class HyperLocalTaxonomy
             'dominant_buildings' => 'Pabrik Manufaktur, Kompleks Pergudangan Logistik, Depo Transportasi & Ruko Arteri Pantura',
             'problem_desc' => 'Karakteristik tanah dan lingkungan di koridor industri dan pesisir [KECAMATAN], [KOTA] menghadirkan tantangan intrusi sedimen lumpur pasang rob, endapan pasir dak beton, serta residu minyak/pelumas mesin yang masuk ke saluran pembuangan utama. Sedimen padat ini menumpuk di bak kontrol primer dan memperlambat pembuangan air limbah operasional.',
             'problem_detail' => 'Saluran limbah berdiameter besar (3 hingga 6 inch) memerlukan peralatan heavy-duty bertorsi tinggi yang sanggup mendorong endapan lumpur pekat keluar menuju saluran primer luar kawasan.',
-            'dispatch_desc' => 'Unit armada mobil operasional dengan mesin heavy-duty bergerak langsung melalui akses tol arteri menuju kawasan pergudangan dan pabrik di [KECAMATAN] dalam 30–45 menit.',
+            'dispatch_desc' => 'Unit armada mobil operasional dengan mesin heavy-duty bergerak langsung melalui akses tol arteri menuju kawasan pergudangan dan pabrik di [KECAMATAN] secepatnya.',
             'dispatch_detail' => 'Teknisi tersertifikasi dibekali perlengkapan APD standar K3 industri: helm safety, rompi reflektor, sarung tangan khusus, dan sepatu boot.',
             'solution_desc' => 'Unit mesin spiral rotary heavy-duty Ridgid K-6200 bermata auger cakar baja memecah dan mengeruk sedimentasi lumpur, kerak pasir, dan gumpalan limbah padat tanpa membobok lantai beton pabrik.',
             'solution_detail' => 'Menghindarkan terhentinya operasional produksi pabrik (zero downtime), aman bagi pipa PVC maupun cor bertulang, dan bergaransi resmi 30 hari.',
@@ -356,6 +356,7 @@ class HyperLocalTaxonomy
         $typo = self::TYPOLOGIES[$typologyKey];
 
         $landmarks = self::resolveLandmarks($citySlug, $districtSlug, $district, $cityName);
+        $showPricing = \App\Models\SiteSetting::showPublicPricing();
         $priceFormatted = 'Rp ' . number_format($price, 0, ',', '.');
 
         $replacements = [
@@ -364,7 +365,15 @@ class HyperLocalTaxonomy
             '[HARGA]' => $priceFormatted,
         ];
 
-        $sanitize = static function (string $text) use ($replacements): string {
+        $sanitize = static function (string $text) use ($replacements, $showPricing): string {
+            if (! $showPricing) {
+                $text = str_replace(
+                    'Biaya transparan mulai dari [HARGA]',
+                    'Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan',
+                    $text
+                );
+            }
+
             return str_replace(array_keys($replacements), array_values($replacements), $text);
         };
 

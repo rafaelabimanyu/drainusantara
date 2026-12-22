@@ -35,10 +35,20 @@
                         {{ $service['hero_excerpt'] }}
                     </p>
 
+                    @php
+                        $showPricing = \App\Models\SiteSetting::showPublicPricing();
+                        $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
+                    @endphp
                     <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div>
                             <span class="text-slate-500 font-medium block">Estimasi Tarif Penanganan:</span>
-                            <strong class="text-lg font-extrabold text-slate-900">Mulai Rp {{ number_format($service['price_starting_from'], 0, ',', '.') }}</strong>
+                            @if($showPricing)
+                                <strong class="text-lg font-extrabold text-slate-900">Mulai Rp {{ number_format($service['price_starting_from'], 0, ',', '.') }}</strong>
+                            @else
+                                <a href="{{ $contextualWaUrl }}" target="_blank" rel="noopener noreferrer" class="text-base sm:text-lg font-extrabold text-emerald-800 hover:text-emerald-900 underline">
+                                    {{ $pricingCta }}
+                                </a>
+                            @endif
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
@@ -93,7 +103,7 @@
                             </div>
                         </div>
                         <div class="px-1 flex items-center justify-between text-xs text-slate-600">
-                            <span class="font-medium text-slate-700">Respon Cepat 30-45 Menit</span>
+                            <span class="font-medium text-slate-700">Respon &amp; Meluncur Secepatnya</span>
                             <span class="text-emerald-700 font-bold">100% Bebas Bongkar</span>
                         </div>
                     </div>
@@ -243,7 +253,11 @@
                                 {{ $other['name'] }}
                             </h3>
                             <span class="text-[11px] text-slate-500 font-semibold block mt-2">
-                                Mulai Rp {{ number_format($other['price_starting_from'], 0, ',', '.') }}
+                                @if($showPricing)
+                                    Mulai Rp {{ number_format($other['price_starting_from'], 0, ',', '.') }}
+                                @else
+                                    {{ $pricingCta }}
+                                @endif
                             </span>
                         </a>
                     @endforeach

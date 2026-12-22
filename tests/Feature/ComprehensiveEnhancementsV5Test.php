@@ -196,10 +196,21 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $response->assertRedirect(route('admin.portfolios.index'));
 
         $portfolio = Portfolio::where('client_name', 'PT Boga Rasa')->first();
-        $this->assertNotNull($portfolio);
-        $this->assertIsArray($portfolio->documentation_images);
-        $this->assertCount(2, $portfolio->documentation_images);
-        $this->assertSame('Unit spiral baja Ridgid', $portfolio->documentation_images[0]['caption']);
+        try {
+            $this->assertNotNull($portfolio);
+            $this->assertIsArray($portfolio->documentation_images);
+            $this->assertCount(2, $portfolio->documentation_images);
+            $this->assertSame('Unit spiral baja Ridgid', $portfolio->documentation_images[0]['caption']);
+        } finally {
+            if ($portfolio && is_array($portfolio->documentation_images)) {
+                foreach ($portfolio->documentation_images as $doc) {
+                    $relativePath = ltrim((string) parse_url((string) ($doc['path'] ?? $doc['image'] ?? ''), PHP_URL_PATH), '/');
+                    if ($relativePath !== '' && str_starts_with($relativePath, 'images/portfolio/')) {
+                        @unlink(public_path($relativePath));
+                    }
+                }
+            }
+        }
     }
 
     public function test_about_page_5_steps_responsive_structure(): void

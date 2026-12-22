@@ -107,7 +107,7 @@ return [
                 ],
                 [
                     'question' => 'Berapa lama rata-rata proses pelancaran setelah teknisi tiba seperti di video TikTok?',
-                    'answer' => 'Untuk kasus residensial standar (wastafel, floor drain, atau kloset), pengerjaan umumnya selesai dalam 30 hingga 45 menit, sedangkan sumbatan lemak berat atau akar pohon memakan waktu 1 sampai 2 jam.',
+                    'answer' => 'Proses pelancaran mekanis dikerjakan secepatnya hingga aliran air teruji lancar tuntas, menyesuaikan jenis saluran dan tingkat keparahan sumbatan (lemak beku, rambut, benda asing, atau akar pohon).',
                 ],
                 [
                     'question' => 'Wilayah mana saja yang bisa dilayani dari tautan bio TikTok ini?',

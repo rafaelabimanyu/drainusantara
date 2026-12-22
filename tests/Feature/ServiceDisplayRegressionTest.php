@@ -60,6 +60,8 @@ class ServiceDisplayRegressionTest extends TestCase
     #[DataProvider('routes')]
     public function test_zero_price_is_unset_and_positive_price_is_exact(string $url): void
     {
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
+
         foreach ([0, 765432] as $price) {
             Service::create([
                 'name' => 'Wastafel '.$price, 'slug' => 'wastafel-'.$price,

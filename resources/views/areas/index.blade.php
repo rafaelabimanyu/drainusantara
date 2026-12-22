@@ -142,7 +142,9 @@
                                             <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
                                             Posko Armada Siaga
                                         </span>
-                                        <span class="text-[11px] text-sky-800 font-bold">Mulai Rp 400rb</span>
+                                        <span class="text-[11px] text-sky-800 font-bold">
+                                            {{ \App\Models\SiteSetting::showPublicPricing() ? 'Mulai Rp 400rb' : 'No Cure No Pay' }}
+                                        </span>
                                     </div>
 
                                     <div class="mt-3 pt-3 border-t border-slate-100">

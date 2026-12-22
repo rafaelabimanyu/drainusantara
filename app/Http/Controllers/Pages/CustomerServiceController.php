@@ -40,7 +40,7 @@ class CustomerServiceController extends Controller
         }
 
         $provinces = RegionService::all();
-        $hubFaqs = config('customer_service.hub_faqs', []);
+        $hubFaqs = $this->sanitizePricingInFaqs(config('customer_service.hub_faqs', []));
         $whatsappNumber = (string) (config('app.whatsapp_number') ?: '6285609009009');
         $contextualWaMsg = 'Halo Admin Drainusantara, saya menghubungi dari halaman Pusat Customer Service dan membutuhkan info teknisi terdekat.';
         $contextualWaUrl = "https://wa.me/{$whatsappNumber}?text=".rawurlencode($contextualWaMsg);
@@ -108,6 +108,7 @@ class CustomerServiceController extends Controller
     {
         $channel = config("customer_service.channels.{$socialMedia}");
         abort_if(! is_array($channel), 404);
+        $channel['faqs'] = $this->sanitizePricingInFaqs($channel['faqs'] ?? []);
 
         $whatsappNumber = $this->resolveWhatsappNumber($channel);
         $socialUrl = (string) config("services.social.{$channel['social_config_key']}", '');
@@ -275,6 +276,39 @@ class CustomerServiceController extends Controller
         }
 
         return $result;
+    }
+
+    /**
+     * Remove explicit Rp 400.000 price mentions from CS FAQ answers when public pricing is hidden.
+     *
+     * @param array<int, array<string, mixed>> $faqs
+     * @return array<int, array<string, mixed>>
+     */
+    private function sanitizePricingInFaqs(array $faqs): array
+    {
+        if (\App\Models\SiteSetting::showPublicPricing()) {
+            return $faqs;
+        }
+
+        return array_map(static function (array $faq): array {
+            $answer = (string) ($faq['answer'] ?? '');
+            $answer = str_replace(
+                [
+                    'Rincian tarif dasar mulai Rp 400.000 akan dikonfirmasi sebelum pengerjaan dimulai.',
+                    'Estimasi dasar mulai Rp 400.000 dengan sistem mekanis spiral baja rooter',
+                    'standar estimasi yang sama mulai Rp 400.000 dengan kebijakan No Cure No Pay',
+                ],
+                [
+                    'Rincian estimasi biaya akan dikonfirmasi transparan via WhatsApp sebelum pengerjaan dimulai.',
+                    'Estimasi biaya dikonfirmasi transparan via WhatsApp sebelum pengerjaan dengan sistem mekanis spiral baja rooter',
+                    'standar estimasi transparan yang sama via WhatsApp dengan kebijakan No Cure No Pay',
+                ],
+                $answer
+            );
+            $faq['answer'] = $answer;
+
+            return $faq;
+        }, $faqs);
     }
 
     /**

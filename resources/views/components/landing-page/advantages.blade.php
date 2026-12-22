@@ -60,7 +60,7 @@
                 </div>
             </div>
 
-            <!-- Card 3: Biaya Transparan Mulai Rp 400.000 -->
+            <!-- Card 3: Transparansi Biaya & No Cure No Pay -->
             <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 hover:border-sky-500 card-lift reveal-soft stagger-3 shadow-xs">
                 <div>
                     <div class="mb-4">
@@ -70,7 +70,9 @@
                             </svg>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 tracking-tight">Estimasi Biaya Jelas Mulai Rp 400.000</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 tracking-tight">
+                        {{ \App\Models\SiteSetting::showPublicPricing() ? 'Estimasi Biaya Jelas Mulai Rp 400.000' : 'Estimasi Transparan & No Cure No Pay' }}
+                    </h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
                         Total biaya disepakati bersama sebelum mesin dinyalakan, tanpa sistem hitungan per meter yang menjebak. Anda hanya membayar setelah saluran diuji lancar tuntas (No Cure No Pay).
                     </p>

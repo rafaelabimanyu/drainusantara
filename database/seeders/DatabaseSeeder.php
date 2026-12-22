@@ -29,6 +29,8 @@ class DatabaseSeeder extends Seeder
             ReviewSeeder::class,
             ArticleCategorySeeder::class,
             ArticleSeeder::class,
+            GscIndexingRemediationSeeder::class,
+            PriorityAreaEnrichmentSeeder::class,
         ]);
 
         CacheService::clearPublicCache();

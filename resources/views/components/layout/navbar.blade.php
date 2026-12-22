@@ -14,16 +14,16 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
             <a href="{{ url('/') }}" class="flex min-h-11 shrink-0 items-center px-1 sm:px-2.5 py-1.5 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500">
-                <img src="{{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }}" srcset="{{ asset('images/logo/TEKSBRAND-TAGLINE-224.webp') }} 224w, {{ asset('images/logo/TEKSBRAND-TAGLINE-448.webp') }} 448w, {{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }} 1198w" sizes="(max-width: 640px) 140px, (max-width: 1280px) 170px, 192px" alt="Drainusantara: Jasa Saluran Tanpa Bongkar" class="block h-auto w-36 sm:w-44 xl:w-48 max-w-full object-contain" width="1198" height="208">
+                <img src="{{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }}" srcset="{{ asset('images/logo/TEKSBRAND-TAGLINE-224.webp') }} 224w, {{ asset('images/logo/TEKSBRAND-TAGLINE-448.webp') }} 448w, {{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }} 1198w" sizes="(max-width: 640px) 140px, (max-width: 1280px) 170px, 192px" alt="Drainusantara: Jasa Saluran Tanpa Bongkar" class="block h-auto w-36 sm:w-44 lg:w-40 xl:w-48 max-w-full object-contain" width="1198" height="208">
             </a>
             
 
             <!-- Desktop Navigation Items -->
-            <nav class="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 text-xs xl:text-sm font-semibold text-slate-300" aria-label="Navigasi Utama">
+            <nav class="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 text-xs lg:text-[0.8125rem] xl:text-sm font-semibold text-slate-300 whitespace-nowrap" aria-label="Navigasi Utama">
                 <!-- 1. Beranda -->
                 <a href="{{ route('home') }}" 
                    @click="activeSection = 'home'"
-                   class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isHome ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
+                   class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isHome ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
                    @if($isHome)
                    :class="{
                        'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80': activeSection === 'home',
@@ -37,7 +37,7 @@
                 <div class="relative" @click.outside="activeMenu = (activeMenu === 'tentang' ? null : activeMenu)">
                     <button @click="activeMenu = (activeMenu === 'tentang' ? null : 'tentang')"
                             type="button" 
-                            class="inline-flex items-center gap-1 xl:gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer {{ $isAbout ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
+                            class="inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer {{ $isAbout ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
                             :class="{
                                 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80': activeMenu === 'tentang' || {{ $isAbout ? 'true' : 'false' }},
                                 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent': activeMenu !== 'tentang' && !{{ $isAbout ? 'true' : 'false' }}
@@ -60,7 +60,7 @@
                          x-transition:leave="transition ease-in duration-100"
                          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                          x-transition:leave-end="opacity-0 translate-y-1 scale-98"
-                         class="absolute top-full left-0 mt-2 w-80 bg-slate-900 border border-slate-800 rounded-xl shadow-xl p-2 z-50 text-slate-100">
+                         class="absolute top-full left-0 mt-2 w-88 whitespace-normal bg-slate-900 border border-slate-800 rounded-xl shadow-xl p-2.5 z-50 text-slate-100">
                         
                         <div class="pb-1.5 mb-1 border-b border-slate-800 px-2">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">
@@ -125,7 +125,7 @@
 
                 <!-- 3. Layanan (Dedicated Index Route) -->
                 <a href="{{ route('services.index') }}" 
-                   class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isServices ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
+                   class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isServices ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
                    @if($isHome)
                    :class="{
                        'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80': activeSection === 'layanan',
@@ -136,7 +136,7 @@
                 </a>
                 <!-- 4. Hasil Kerja -->
                 <a href="{{ route('gallery') }}" 
-                   class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isGallery ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
+                   class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isGallery ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
                     Hasil Kerja
                 </a>
 
@@ -144,7 +144,7 @@
                 <div class="relative" @click.outside="activeMenu = (activeMenu === 'wilayah' ? null : activeMenu)">
                     <button @click="activeMenu = (activeMenu === 'wilayah' ? null : 'wilayah')"
                             type="button" 
-                            class="inline-flex items-center gap-1 xl:gap-1.5 px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer {{ $isArea ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
+                            class="inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer {{ $isArea ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent' }}"
                             :class="{
                                 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80': activeMenu === 'wilayah' || {{ $isArea ? 'true' : 'false' }} || ({{ $isHome ? 'true' : 'false' }} && activeSection === 'area'),
                                 'text-slate-300 hover:text-white hover:bg-slate-800/60 border-transparent': activeMenu !== 'wilayah' && !{{ $isArea ? 'true' : 'false' }} && (!{{ $isHome ? 'true' : 'false' }} || activeSection !== 'area')
@@ -168,7 +168,7 @@
                          x-transition:leave="transition ease-in duration-100"
                          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                          x-transition:leave-end="opacity-0 translate-y-1 scale-98"
-                         class="absolute top-full right-0 mt-2 w-195 max-w-[95vw] bg-slate-900 border border-slate-800 rounded-xl shadow-xl p-3 z-50 text-slate-100">
+                         class="absolute top-full right-0 mt-2 w-[52rem] max-w-[95vw] whitespace-normal bg-slate-900 border border-slate-800 rounded-xl shadow-xl p-3.5 z-50 text-slate-100">
                         
                         <!-- Popover Header -->
                         <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
@@ -297,13 +297,13 @@
 
                 <!-- 6. Blog -->
                 <a href="{{ route('articles.index') }}" 
-                   class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isBlog ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
+                   class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ $isBlog ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
                     Blog
                 </a>
 
                 <!-- 7. Kontak -->
                 <a href="{{ route('contact') }}" 
-                   class="px-2.5 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ (request()->routeIs('contact') || request()->routeIs('customer-service.*')) ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
+                   class="px-2 xl:px-3 py-1.5 xl:py-2 rounded-lg border transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500 {{ (request()->routeIs('contact') || request()->routeIs('customer-service.*')) ? 'text-sky-400 font-bold bg-slate-800/90 border-slate-700/80' : 'hover:text-white hover:bg-slate-800/60 text-slate-300 border-transparent' }}">
                     Kontak
                 </a>
             </nav>
@@ -315,7 +315,7 @@
                    target="_blank" 
                    rel="noopener noreferrer" 
                    data-track-location="navbar"
-                   class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg xl:rounded-xl px-3.5 xl:px-4 py-2 shadow-sm hover:shadow transition-all inline-flex items-center gap-1.5 xl:gap-2 active:scale-98 text-xs xl:text-sm shrink-0">
+                   class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-lg xl:rounded-xl px-3 xl:px-4 py-2 shadow-sm hover:shadow transition-all inline-flex items-center gap-1.5 xl:gap-2 active:scale-98 text-xs lg:text-[0.8125rem] xl:text-sm whitespace-nowrap shrink-0">
                     <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                     </svg>
