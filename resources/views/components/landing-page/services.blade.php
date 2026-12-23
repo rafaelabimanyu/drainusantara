@@ -36,7 +36,7 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
+             class="reveal-group flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
             @foreach($itemsLayanan as $catalog)
                 @php
                     $isModel = $catalog instanceof \App\Models\Service;
@@ -79,7 +79,7 @@
                         : ($catalog['wa_text'] ?? "Halo Drainusantara, saya ingin konsultasi penanganan untuk {$title}. Mohon info estimasi biaya.");
                     $specificWaUrl = "https://wa.me/{$whatsappNumber}?text=" . urlencode($waMessage);
                 @endphp
-                <div id="layanan-{{ $slug }}" class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-lg border border-slate-200 shadow-xs hover:border-sky-300 hover:shadow-sm transition-all duration-200 flex flex-col justify-between p-4 sm:p-5 group card-lift reveal-soft stagger-{{ ($loop->iteration % 3) + 1 }}">
+                <div id="layanan-{{ $slug }}" class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between p-4 sm:p-5 group card-lift">
                     <div>
                         <div class="relative w-full aspect-16/10 rounded-md overflow-hidden bg-slate-100 mb-4 border border-slate-100">
                             <img src="{{ $imageSrc }}" 

@@ -126,13 +126,13 @@ export function registerWebMcpTools() {
     try {
         mc.registerTool({
             name: 'cek_jangkauan_area',
-            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.',
+            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di seluruh Pulau Jawa, Sumatera Utara (Medan), Bandar Lampung, dan Bali.',
             inputSchema: {
                 type: 'object',
                 properties: {
                     lokasi: {
                         type: 'string',
-                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Kebayoran Baru, Bandung, Semarang, Bandar Lampung, Denpasar)'
+                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Bandung, Semarang, Yogyakarta, Surabaya, Medan, Bandar Lampung, Denpasar)'
                     }
                 },
                 required: ['lokasi']

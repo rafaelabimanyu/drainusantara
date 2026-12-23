@@ -185,7 +185,7 @@ class AiCatalogController extends Controller
                             ] : null,
                             'pricingPolicy' => $showPricing
                                 ? 'Tarif transparan disepakati di awal, No Cure No Pay'
-                                : "{$pricingCta} — estimasi transparan via WhatsApp sebelum pengerjaan (No Cure No Pay)",
+                                : "{$pricingCta}: estimasi transparan via WhatsApp sebelum pengerjaan (No Cure No Pay)",
                             'guaranteeDays' => 30,
                             'method' => 'Mekanikal spiral baja tanpa bongkar keramik',
                             'calculatorUrl' => url('/#estimasi'),
@@ -216,7 +216,7 @@ class AiCatalogController extends Controller
                         'identifier' => 'urn:air:drainusantara.id:geo:coverage-areas',
                         'displayName' => 'Cakupan Wilayah Operasional & SLA Teknisi',
                         'type' => 'application/json',
-                        'description' => 'Area jangkauan mobilisasi teknisi siaga di seluruh Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.',
+                        'description' => 'Area jangkauan mobilisasi teknisi siaga di 9 Provinsi & 162 Kota/Kabupaten meliputi seluruh Pulau Jawa (Jabodetabek, Banten, Bandung Raya, Jawa Tengah, D.I. Yogyakarta, Jawa Timur), Sumatera Utara (Medan & 33 kota/kabupaten), Lampung, dan Bali.',
                         'data' => [
                             'provinces' => $provinceNames,
                             'cities' => $coverageCities,
@@ -226,10 +226,10 @@ class AiCatalogController extends Controller
                         ],
                         'representativeQueries' => [
                             'Apakah melayani pelancaran pipa di Duren Sawit Jakarta Timur',
-                            'Cakupan teknisi pipa di Semarang Barat dan sekitarnya',
-                            'Wilayah jangkauan pelancar saluran air di Tangerang Selatan',
+                            'Cakupan teknisi pipa di Surabaya, Sidoarjo, dan Malang Jawa Timur',
+                            'Wilayah jangkauan pelancar saluran air di Kota Medan dan Sumatera Utara',
                         ],
-                        'tags' => ['coverage-area', 'geolocation', 'jabodetabek', 'bandung-raya', 'semarang', 'lampung', 'bali'],
+                        'tags' => ['coverage-area', 'geolocation', 'pulau-jawa', 'jabodetabek', 'bandung-raya', 'semarang', 'yogyakarta', 'surabaya', 'malang', 'medan', 'sumatera-utara', 'lampung', 'bali'],
                     ],
                     [
                         'identifier' => 'urn:air:drainusantara.id:fleet:equipment',

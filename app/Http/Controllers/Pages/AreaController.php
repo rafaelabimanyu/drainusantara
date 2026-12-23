@@ -52,21 +52,27 @@ class AreaController extends Controller
             'bekasi' => 'bekasi-cikarang',
             'cikarang' => 'bekasi-cikarang',
             'kota-bekasi' => 'bekasi-cikarang',
-            'kabupaten-bekasi' => 'bekasi-cikarang',
+            'kab-bekasi' => 'kabupaten-bekasi',
             'bogor' => 'bogor',
             'kota-bogor' => 'bogor',
-            'kabupaten-bogor' => 'bogor',
+            'kab-bogor' => 'kabupaten-bogor',
             'bandung' => 'bandung',
             'kota-bandung' => 'bandung',
             'bandung-kota' => 'bandung',
             'cimahi' => 'kota-cimahi',
+            'karawang' => 'kabupaten-karawang',
+            'kota-cirebon' => 'cirebon',
+            'bandung-barat' => 'kabupaten-bandung-barat',
 
             // Banten
             'tangerang' => 'tangerang-kota',
             'kota-tangerang' => 'tangerang-kota',
+            'kab-tangerang' => 'kabupaten-tangerang',
             'tangsel' => 'tangerang-selatan',
             'kota-tangerang-selatan' => 'tangerang-selatan',
             'bsd' => 'tangerang-selatan',
+            'kota-serang' => 'serang',
+            'kota-cilegon' => 'cilegon',
 
             // Jawa Tengah
             'semarang' => 'semarang',
@@ -75,6 +81,47 @@ class AreaController extends Controller
             'demak' => 'demak',
             'kota-demak' => 'demak',
             'kabupaten-demak' => 'demak',
+            'solo' => 'surakarta',
+            'kota-surakarta' => 'surakarta',
+            'kota-magelang' => 'magelang',
+            'purwokerto' => 'kabupaten-banyumas',
+            'banyumas' => 'kabupaten-banyumas',
+            'kudus' => 'kabupaten-kudus',
+            'kota-tegal' => 'tegal',
+            'kota-pekalongan' => 'pekalongan',
+
+            // D.I. Yogyakarta
+            'jogja' => 'yogyakarta',
+            'jogjakarta' => 'yogyakarta',
+            'kota-yogyakarta' => 'yogyakarta',
+            'sleman' => 'kabupaten-sleman',
+            'bantul' => 'kabupaten-bantul',
+
+            // Jawa Timur
+            'kota-surabaya' => 'surabaya',
+            'sidoarjo' => 'kabupaten-sidoarjo',
+            'gresik' => 'kabupaten-gresik',
+            'kota-malang' => 'malang',
+            'kota-batu' => 'batu',
+
+            // Sumatera Utara
+            'kota-medan' => 'medan',
+            'deli-serdang' => 'kabupaten-deli-serdang',
+            'kota-binjai' => 'binjai',
+            'siantar' => 'pematangsiantar',
+            'kota-pematangsiantar' => 'pematangsiantar',
+            'kota-tebing-tinggi' => 'tebing-tinggi',
+            'karo' => 'kabupaten-karo',
+            'serdang-bedagai' => 'kabupaten-serdang-bedagai',
+            'langkat' => 'kabupaten-langkat',
+            'toba' => 'kabupaten-toba',
+            'samosir' => 'kabupaten-samosir',
+            'asahan' => 'kabupaten-asahan',
+            'simalungun' => 'kabupaten-simalungun',
+            'kota-tanjungbalai' => 'tanjungbalai',
+            'kota-sibolga' => 'sibolga',
+            'kota-padangsidimpuan' => 'padangsidimpuan',
+            'kota-gunungsitoli' => 'gunungsitoli',
 
             // Lampung
             'lampung' => 'bandar-lampung',
@@ -99,16 +146,16 @@ class AreaController extends Controller
     public function areasIndex(): View
     {
         PageMetadata::title('Wilayah Jangkauan Teknisi Pipa Mampet');
-        SEOMeta::setDescription('Daftar posko siaga teknisi pipa mampet Drainusantara di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali. Siaga 24 jam & garansi 30 hari.');
+        SEOMeta::setDescription('Daftar posko siaga teknisi pipa mampet Drainusantara di 9 Provinsi & 162 Kota/Kabupaten meliputi seluruh Pulau Jawa, Sumatera Utara (Medan), Bandar Lampung, dan Bali. Siaga 24 jam & garansi 30 hari.');
         SEOMeta::setCanonical(route('area.index'));
 
         $areaImage = AreaImageResolver::resolveUrl(null, 'dki-jakarta');
 
-        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.');
+        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di 9 Provinsi & 162 Kota/Kabupaten (Pulau Jawa, Sumatera Utara, Lampung, dan Bali).');
         OpenGraph::setUrl(route('area.index'));
         OpenGraph::addImage($areaImage);
 
-        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Bandung Raya, Semarang, Bandar Lampung, dan Bali.');
+        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di 9 Provinsi & 162 Kota/Kabupaten (Pulau Jawa, Sumatera Utara, Lampung, dan Bali).');
         TwitterCard::setImage($areaImage);
 
         JsonLdMulti::setTitle('Wilayah Jangkauan Layanan Drainusantara');
@@ -125,7 +172,7 @@ class AreaController extends Controller
             'geo' => $this->getHeadquartersGeo(),
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
             'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'parentOrganization' => $this->getParentOrganizationSchema(),
         ]);
@@ -863,6 +910,13 @@ class AreaController extends Controller
             'depok-cinere' => ['Depok', 'Cinere', 'Kelapa Dua'],
             'bekasi-cikarang' => ['Bekasi', 'Cikarang', 'Jatisampurna'],
             'bogor' => ['Bogor', 'Sentul', 'Gunung Putri'],
+            'yogyakarta' => ['Yogyakarta', 'Jogja', 'Malioboro'],
+            'surakarta' => ['Surakarta', 'Solo'],
+            'kabupaten-banyumas' => ['Banyumas', 'Purwokerto'],
+            'surabaya' => ['Surabaya', 'Gubeng', 'Rungkut'],
+            'malang' => ['Malang', 'Lowokwaru'],
+            'kabupaten-sidoarjo' => ['Sidoarjo', 'Waru'],
+            'kabupaten-tangerang' => ['Tangerang', 'Gading Serpong', 'Cikupa'],
         ];
 
         foreach ($aliasMap[$citySlug] ?? [] as $alias) {
@@ -957,8 +1011,11 @@ class AreaController extends Controller
                 $allCityKeywords = [
                     'jakarta', 'jaksel', 'jaktim', 'jakbar', 'jakpus', 'jakut',
                     'bogor', 'depok', 'tangerang', 'tangsel', 'bekasi', 'cikarang', 'cinere',
+                    'serang', 'cilegon', 'karawang', 'cirebon',
                     'bandung', 'cimahi',
-                    'semarang', 'demak', 'ungaran',
+                    'semarang', 'demak', 'ungaran', 'surakarta', 'solo', 'magelang', 'purwokerto', 'banyumas', 'kudus', 'tegal', 'pekalongan',
+                    'yogyakarta', 'jogja', 'sleman', 'bantul',
+                    'surabaya', 'sidoarjo', 'gresik', 'malang', 'batu',
                     'lampung',
                     'bali', 'denpasar', 'badung', 'gianyar', 'tabanan',
                 ];

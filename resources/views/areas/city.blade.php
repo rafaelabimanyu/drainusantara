@@ -195,7 +195,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-8 space-y-5 sm:space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         <span>POSKO ARMADA SIAGA 24 JAM WILAYAH {{ strtoupper($cityData['name']) }}</span>
                     </div>
 
@@ -396,7 +396,7 @@
                         <div class="absolute inset-0 bg-linear-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4 text-white">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-bold uppercase tracking-wider mb-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
                                 Posko Siaga Aktif
                             </span>
                             <h4 class="text-base font-extrabold text-white">Armada Teknisi Wilayah {{ $cityData['name'] }}</h4>
@@ -901,7 +901,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-300 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         100% Non-Destruktif
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-sky-800 border border-sky-300 shadow-2xs">
@@ -1183,8 +1183,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="city-faq-ans-{{ $idx }}" x-show="active === {{ $idx }}" x-cloak class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
-                            <p>{{ $faq['answer'] }}</p>
+                        <div id="city-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                            <div class="faq-panel-inner">
+                                <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
+                                    <p>{{ $faq['answer'] }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach

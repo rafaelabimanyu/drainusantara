@@ -138,7 +138,7 @@ class Plumber extends Component
                     '@type' => 'AdministrativeArea',
                     'name' => "Kecamatan {$d}",
                 ], $this->cityData['districts'] ?? []) ?: "{$cityName}, {$provinceName}")
-                : ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali']);
+                : ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali']);
 
         $address = [
             '@type' => 'PostalAddress',

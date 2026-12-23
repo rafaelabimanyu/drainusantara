@@ -3,7 +3,11 @@
     'whatsappNumber' => null,
 ])
 
-<section class="relative min-h-[calc(100vh-5rem)] flex items-center bg-white border-b border-slate-200 overflow-hidden py-12 lg:py-20">
+@php
+    $showPricing = \App\Models\SiteSetting::showPublicPricing();
+@endphp
+
+<section class="relative lg:min-h-[calc(100svh-5rem)] flex items-center bg-white border-b border-slate-200 overflow-hidden py-12 lg:py-20">
     <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <picture class="w-full h-full">
             <source media="(max-width: 640px)" srcset="{{ asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional-mobile.webp') }}" type="image/webp">
@@ -29,16 +33,16 @@
             <div class="lg:col-span-7 space-y-6 text-left">
                 
                 <div class="inline-flex items-center px-3 py-1 bg-slate-100 border border-slate-200 rounded-md text-xs font-semibold text-slate-700">
-                    <span>Armada Siaga: Jabodetabek, Bandung Raya, Semarang, Lampung &amp; Bali</span>
+                    <span>Armada Siaga: Seluruh Pulau Jawa (6 Provinsi), Sumatera Utara (Medan), Lampung &amp; Bali</span>
                 </div>
 
                 <h1 class="text-white text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight sm:leading-[1.12]">
-                    Jasa Saluran Mampet & Tukang Pipa Tersumbat <br>    
-                    <span class="text-sky-500">Tanpa Bongkar Keramik & Bergaransi.</span>
+                    Jasa Saluran Mampet &amp; Tukang Pipa Tersumbat <br>    
+                    <span class="text-sky-500">Tanpa Bongkar Keramik &amp; Bergaransi.</span>
                 </h1>
 
                 <p class="text-sm md:text-lg font-semibold text-white leading-relaxed max-w-2xl">
-                    Jasa saluran pipa mampet &amp; tukang pipa tersumbat profesional di Jabodetabek, Bandung Raya, Semarang, Lampung, dan Bali. Ahli melancarkan wastafel dapur berlemak, jasa WC mampet / kloset meluap, saluran kamar mandi (floor drain), talang air, hingga kuras grease trap restoran menggunakan mesin spiral baja Ridgid tanpa bongkar keramik lantai. Garansi tertulis 30 hari (No Cure No Pay).
+                    Jasa saluran pipa mampet &amp; tukang pipa tersumbat profesional di seluruh Pulau Jawa (Jabodetabek, Banten, Bandung Raya, Semarang, Yogyakarta, Surabaya), Medan &amp; Sumatera Utara, Lampung, serta Bali. Ahli melancarkan wastafel dapur berlemak, jasa WC mampet / kloset meluap, saluran kamar mandi (floor drain), talang air, hingga kuras grease trap restoran menggunakan mesin spiral baja Ridgid tanpa bongkar keramik lantai. Garansi tertulis 30 hari (No Cure No Pay).
                 </p>
 
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-white pt-1">
@@ -66,7 +70,7 @@
 
                     <a href="#layanan" 
                        class="btn-press inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-base px-6 py-3.5 rounded-md border border-slate-300 shadow-xs transition-colors focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 min-h-12">
-                        <span>Lihat Biaya Layanan</span>
+                        <span>{{ $showPricing ? 'Lihat Biaya Layanan' : 'Lihat Layanan Kami' }}</span>
                         <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                         </svg>
@@ -76,7 +80,7 @@
             </div>
 
             <div class="hidden lg:block lg:col-span-5">
-                <div class="bg-white rounded-lg p-3 sm:p-4 border border-slate-200 shadow-sm space-y-3 card-lift">
+                <div class="bg-white rounded-lg p-3 sm:p-4 border border-slate-200 shadow-sm space-y-3">
                     <div class="relative rounded-md overflow-hidden aspect-16/11 bg-slate-900 border border-slate-200">
                         <img 
                             src="{{ asset('images/dokumentasi/proses-pelancaran-gutter-restoran-jakarta.webp') }}" 

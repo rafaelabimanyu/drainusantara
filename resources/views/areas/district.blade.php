@@ -774,7 +774,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-300 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         100% Non-Destruktif
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-sky-800 border border-sky-300 shadow-2xs">
@@ -1040,7 +1040,10 @@
                     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs hover:border-sky-300 transition-colors">
                         <button type="button" 
                                 @click="active = (active === {{ $idx }} ? null : {{ $idx }})"
-                                class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-900 hover:text-sky-700 transition-colors cursor-pointer">
+                                aria-expanded="false"
+                                :aria-expanded="active === {{ $idx }} ? 'true' : 'false'"
+                                aria-controls="district-faq-ans-{{ $idx }}"
+                                class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-900 hover:text-sky-700 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 cursor-pointer">
                             <div class="flex items-center gap-3 pr-4">
                                 <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">
                                     {{ $idx + 1 }}
@@ -1049,12 +1052,16 @@
                             </div>
                             <svg class="w-4 h-4 shrink-0 transform transition-transform duration-200 text-slate-400" 
                                  :class="{ 'rotate-180 text-sky-700': active === {{ $idx }} }" 
-                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div x-show="active === {{ $idx }}" x-cloak class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
-                            <p>{{ $faq['answer'] }}</p>
+                        <div id="district-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                            <div class="faq-panel-inner">
+                                <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
+                                    <p>{{ $faq['answer'] }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach

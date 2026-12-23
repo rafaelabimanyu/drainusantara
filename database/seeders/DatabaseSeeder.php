@@ -31,6 +31,8 @@ class DatabaseSeeder extends Seeder
             ArticleSeeder::class,
             GscIndexingRemediationSeeder::class,
             PriorityAreaEnrichmentSeeder::class,
+            JavaExpansionAreaSeeder::class,
+            SumateraUtaraAreaSeeder::class,
         ]);
 
         CacheService::clearPublicCache();

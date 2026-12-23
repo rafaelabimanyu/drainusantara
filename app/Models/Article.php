@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -100,8 +101,8 @@ class Article extends Model
     }
 
     /**
-     * Render Markdown and HTML content to safe HTML with auto-generated IDs on headings for TOC anchors
-     * and auto-embedded optional content images.
+     * Render Markdown and HTML content to sanitized HTML with auto-generated IDs on headings for TOC anchors,
+     * trusted system shortcodes, and auto-embedded optional content images.
      */
     public function getRenderedContentAttribute(): string
     {
@@ -109,10 +110,20 @@ class Article extends Model
             return '';
         }
 
+        // Replace system shortcodes with opaque placeholders before Markdown/Sanitizer so
+        // untrusted author HTML is strictly allowlist-sanitized while trusted system components stay intact.
+        $trustedBlocks = [];
+        $stashTrusted = static function (string $trustedHtml) use (&$trustedBlocks): string {
+            $token = 'DRAINUSANTARA_SHORTCODE_BLOCK_'.count($trustedBlocks).'_END';
+            $trustedBlocks[$token] = $trustedHtml;
+
+            return "\n\n{$token}\n\n";
+        };
+
         $raw = $this->content;
-        $raw = $this->renderVideos($raw);
-        $raw = $this->renderCtas($raw);
-        $raw = $this->renderCallouts($raw);
+        $raw = $this->renderVideos($raw, $stashTrusted);
+        $raw = $this->renderCtas($raw, $stashTrusted);
+        $raw = $this->renderCallouts($raw, $stashTrusted);
 
         try {
             $html = Str::markdown($raw, [
@@ -130,7 +141,9 @@ class Article extends Model
             $html = nl2br(e($raw));
         }
 
-        // Safe regex without catastrophic backtracking, with fallback to original html
+        $html = HtmlSanitizer::sanitize($html);
+
+        // Safe regex without catastrophic backtracking, with fallback to sanitized html
         $withIds = @preg_replace_callback('/<(h[23])(?:\s+[^>]*)?>(.*?)<\/\1>/i', function (array $matches): string {
             $tag = $matches[1];
             $inner = $matches[2];
@@ -142,18 +155,31 @@ class Article extends Model
 
         $rendered = !empty($withIds) ? $withIds : $html;
 
+        foreach ($trustedBlocks as $token => $trustedHtml) {
+            $rendered = str_replace(
+                ["<p>{$token}</p>", $token],
+                $trustedHtml,
+                $rendered
+            );
+        }
+
         return $this->embedContentImages($rendered);
     }
 
     /**
      * Render callout boxes: [Info Penting]...[/Info Penting], [Peringatan Bahaya]...[/Peringatan Bahaya], [Tips Hemat]...[/Tips Hemat]
+     *
+     * @param  (callable(string): string)|null  $stashTrusted
      */
-    public function renderCallouts(string $html): string
+    public function renderCallouts(string $html, ?callable $stashTrusted = null): string
     {
+        $wrap = $stashTrusted ?? static fn (string $block): string => $block;
+
         // Info Penting / Info Box
-        $html = preg_replace_callback('/\[(?:Info Penting|info)\](.*?)\[\/(?:Info Penting|info)\]/si', function (array $m): string {
-            $inner = trim($m[1]);
-            return <<<HTML
+        $html = preg_replace_callback('/\[(?:Info Penting|info)\](.*?)\[\/(?:Info Penting|info)\]/si', function (array $m) use ($wrap): string {
+            $inner = HtmlSanitizer::sanitize(trim($m[1]));
+
+            return $wrap(<<<HTML
 <div class="my-6 p-4 sm:p-5 rounded-lg border-l-4 border-sky-600 bg-sky-50/80 border border-slate-200 not-prose">
     <div class="flex items-start gap-3">
         <div class="w-7 h-7 rounded-md bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -165,13 +191,14 @@ class Article extends Model
         </div>
     </div>
 </div>
-HTML;
-        }, $html);
+HTML);
+        }, $html) ?? $html;
 
         // Peringatan Bahaya / Danger Box
-        $html = preg_replace_callback('/\[(?:Peringatan Bahaya|danger|warning)\](.*?)\[\/(?:Peringatan Bahaya|danger|warning)\]/si', function (array $m): string {
-            $inner = trim($m[1]);
-            return <<<HTML
+        $html = preg_replace_callback('/\[(?:Peringatan Bahaya|danger|warning)\](.*?)\[\/(?:Peringatan Bahaya|danger|warning)\]/si', function (array $m) use ($wrap): string {
+            $inner = HtmlSanitizer::sanitize(trim($m[1]));
+
+            return $wrap(<<<HTML
 <div class="my-6 p-4 sm:p-5 rounded-lg border-l-4 border-rose-600 bg-rose-50/80 border border-slate-200 not-prose">
     <div class="flex items-start gap-3">
         <div class="w-7 h-7 rounded-md bg-rose-100 text-rose-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -183,13 +210,14 @@ HTML;
         </div>
     </div>
 </div>
-HTML;
-        }, $html);
+HTML);
+        }, $html) ?? $html;
 
         // Tips Hemat / Tips Box
-        $html = preg_replace_callback('/\[(?:Tips Hemat|tips|tip)\](.*?)\[\/(?:Tips Hemat|tips|tip)\]/si', function (array $m): string {
-            $inner = trim($m[1]);
-            return <<<HTML
+        $html = preg_replace_callback('/\[(?:Tips Hemat|tips|tip)\](.*?)\[\/(?:Tips Hemat|tips|tip)\]/si', function (array $m) use ($wrap): string {
+            $inner = HtmlSanitizer::sanitize(trim($m[1]));
+
+            return $wrap(<<<HTML
 <div class="my-6 p-4 sm:p-5 rounded-lg border-l-4 border-emerald-600 bg-emerald-50/80 border border-slate-200 not-prose">
     <div class="flex items-start gap-3">
         <div class="w-7 h-7 rounded-md bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -201,17 +229,20 @@ HTML;
         </div>
     </div>
 </div>
-HTML;
-        }, $html);
+HTML);
+        }, $html) ?? $html;
 
         return $html;
     }
 
     /**
      * Render inline CTA shortcodes: [cta-konsultasi], [cta-kalkulator]
+     *
+     * @param  (callable(string): string)|null  $stashTrusted
      */
-    public function renderCtas(string $html): string
+    public function renderCtas(string $html, ?callable $stashTrusted = null): string
     {
+        $wrap = $stashTrusted ?? static fn (string $block): string => $block;
         $waNum = config('app.whatsapp_number') ?: '6285609009009';
         $waUrl = "https://wa.me/{$waNum}?text=" . urlencode("Halo Tim Drainusantara, saya membaca artikel '{$this->title}' dan ingin konsultasi mengenai penanganan saluran pipa mampet di lokasi saya.");
 
@@ -220,7 +251,7 @@ HTML;
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 Siaga 24 Jam Nonstop
             </div>
             <h4 class="text-base sm:text-lg font-bold text-white tracking-tight">Saluran Pipa Anda Mengalami Masalah Serupa?</h4>
@@ -253,45 +284,59 @@ HTML;
 </div>
 HTML;
 
-        $html = str_ireplace('[cta-konsultasi]', $ctaConsultHtml, $html);
-        $html = str_ireplace('[cta-kalkulator]', $ctaCalcHtml, $html);
+        if (stripos($html, '[cta-konsultasi]') !== false) {
+            $html = str_ireplace('[cta-konsultasi]', $wrap($ctaConsultHtml), $html);
+        }
+        if (stripos($html, '[cta-kalkulator]') !== false) {
+            $html = str_ireplace('[cta-kalkulator]', $wrap($ctaCalcHtml), $html);
+        }
 
         return $html;
     }
 
     /**
      * Render responsive video embeds: [video: URL]
+     *
+     * @param  (callable(string): string)|null  $stashTrusted
      */
-    public function renderVideos(string $html): string
+    public function renderVideos(string $html, ?callable $stashTrusted = null): string
     {
-        return preg_replace_callback('/\[video:\s*(?:<a[^>]*href=["\']([^"\']+)["\'][^>]*>.*?<\/a>|(https?:\/\/[^\s\]]+))\]/i', function (array $m): string {
+        $wrap = $stashTrusted ?? static fn (string $block): string => $block;
+
+        return preg_replace_callback('/\[video:\s*(?:<a[^>]*href=["\']([^"\']+)["\'][^>]*>.*?<\/a>|(https?:\/\/[^\s\]]+))\]/i', function (array $m) use ($wrap): string {
             $url = trim(!empty($m[1]) ? $m[1] : ($m[2] ?? ''));
             $url = rtrim($url, ']');
-            
+            $safeUrl = e($url);
+
             // YouTube detection
             if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $yt)) {
                 $ytId = $yt[1];
-                return <<<HTML
+
+                return $wrap(<<<HTML
 <div class="my-8 aspect-video rounded-xl overflow-hidden border border-slate-200 shadow-2xs not-prose bg-slate-900">
     <iframe class="w-full h-full" src="https://www.youtube.com/embed/{$ytId}" title="Video Penjelasan Drainusantara" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 </div>
-HTML;
+HTML);
             }
 
-            // Direct mp4 video detection
-            if (preg_match('/\.mp4(\?.*)?$/i', $url)) {
-                return <<<HTML
+            // Direct mp4 video detection (HTTP/HTTPS only)
+            if (preg_match('/^https?:\/\/.+\.mp4(\?.*)?$/i', $url)) {
+                return $wrap(<<<HTML
 <div class="my-8 aspect-video rounded-xl overflow-hidden border border-slate-200 shadow-2xs not-prose bg-slate-900">
     <video controls class="w-full h-full" preload="metadata">
-        <source src="{$url}" type="video/mp4">
+        <source src="{$safeUrl}" type="video/mp4">
         Browser Anda tidak mendukung tag video.
     </video>
 </div>
-HTML;
+HTML);
             }
 
-            return "<a href=\"{$url}\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 font-semibold underline\">Tonton Video Panduan: {$url}</a>";
-        }, $html);
+            if (preg_match('/^https?:\/\//i', $url)) {
+                return $wrap("<a href=\"{$safeUrl}\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-sky-700 font-semibold underline\">Tonton Video Panduan: {$safeUrl}</a>");
+            }
+
+            return '';
+        }, $html) ?? $html;
     }
 
     /**
@@ -370,16 +415,18 @@ HTML;
         }
 
         $url = (filter_var($path, FILTER_VALIDATE_URL) || str_starts_with($path, '/')) ? $path : asset(ltrim($path, '/'));
+        $safeUrl = e($url);
         $safeCaption = !empty($caption) ? e($caption) : e("Dokumentasi Pelaksanaan & Standar Teknis Saluran Pipa (Foto {$slot})");
-        $escapedJsUrl = addslashes($url);
-        $escapedJsCaption = addslashes($safeCaption);
 
         return <<<HTML
 <figure class="my-8 rounded-xl overflow-hidden border border-slate-200 bg-white shadow-2xs max-w-2xl mx-auto group">
     <div class="relative cursor-zoom-in overflow-hidden group/img"
-         onclick="if(window.__openLightbox){window.__openLightbox('{$escapedJsUrl}', '{$escapedJsCaption}');}"
+         data-lightbox-src="{$safeUrl}"
+         data-lightbox-caption="{$safeCaption}"
+         role="button"
+         tabindex="0"
          title="Klik untuk melihat foto lebih besar">
-        <img src="{$url}" alt="{$safeCaption}" width="800" height="450" loading="lazy" decoding="async" class="w-full max-h-[360px] object-cover group-hover/img:scale-[1.02] transition-transform duration-300">
+        <img src="{$safeUrl}" alt="{$safeCaption}" width="800" height="450" loading="lazy" decoding="async" class="w-full max-h-[360px] object-cover group-hover/img:scale-[1.02] transition-transform duration-300">
         <div class="absolute bottom-3 right-3 bg-slate-900/80 hover:bg-slate-900 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1.5 shadow-md transition-colors pointer-events-none">
             <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
             <span>Lihat Gambar Penuh</span>

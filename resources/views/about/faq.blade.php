@@ -64,22 +64,24 @@
                     $cat = $item['category'] ?? 'umum';
                 @endphp
                 <div x-show="activeCategory === 'all' || activeCategory === '{{ $cat }}'"
-                     class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs transition-all card-lift reveal-soft stagger-{{ ($loop->iteration % 4) + 1 }}">
+                     class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs hover:border-sky-300 transition-colors">
                     <button type="button" 
                             @click="openFaq = (openFaq === {{ $itemId }} ? null : {{ $itemId }})"
                             aria-expanded="{{ $loop->first ? 'true' : 'false' }}"
-                            :aria-expanded="openFaq === {{ $itemId }}" aria-controls="faq-answer-{{ $itemId }}"
-                            class="w-full flex items-center justify-between p-4 sm:p-5 text-left text-xs sm:text-sm font-bold text-slate-900 hover:text-sky-700 transition-colors cursor-pointer min-h-[48px]">
+                            :aria-expanded="openFaq === {{ $itemId }} ? 'true' : 'false'" aria-controls="faq-answer-{{ $itemId }}"
+                            class="w-full flex items-center justify-between p-4 sm:p-5 text-left text-xs sm:text-sm font-bold text-slate-900 hover:text-sky-700 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 cursor-pointer min-h-[48px]">
                         <span class="pr-4 leading-snug">{{ $q }}</span>
                         <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" 
                              :class="{ 'rotate-180 text-sky-700': openFaq === {{ $itemId }} }" 
-                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
-                    <div id="faq-answer-{{ $itemId }}" x-show="openFaq === {{ $itemId }}" x-cloak>
-                        <div class="px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            {{ $a }}
+                    <div id="faq-answer-{{ $itemId }}" class="faq-panel" :data-open="openFaq === {{ $itemId }} ? 'true' : 'false'" :aria-hidden="openFaq === {{ $itemId }} ? 'false' : 'true'">
+                        <div class="faq-panel-inner">
+                            <div class="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                {{ $a }}
+                            </div>
                         </div>
                     </div>
                 </div>

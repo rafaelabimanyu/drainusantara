@@ -212,16 +212,32 @@
                     </h2>
                 </div>
 
-                <div class="space-y-4">
-                    @foreach($service['faqs'] as $faq)
-                        <div class="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-2.5">
-                                <span class="text-sky-700 font-extrabold shrink-0">Q:</span>
-                                <span>{{ $faq['question'] }}</span>
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 pl-6 leading-relaxed">
-                                {{ $faq['answer'] }}
-                            </p>
+                <div x-data="{ active: 0 }" class="space-y-3">
+                    @foreach($service['faqs'] as $idx => $faq)
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 overflow-hidden hover:border-sky-300 transition-colors">
+                            <button type="button"
+                                    @click="active = (active === {{ $idx }} ? null : {{ $idx }})"
+                                    aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                                    :aria-expanded="active === {{ $idx }} ? 'true' : 'false'"
+                                    aria-controls="service-faq-ans-{{ $idx }}"
+                                    class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600">
+                                <span class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-2.5">
+                                    <span class="text-sky-700 font-extrabold shrink-0">Q:</span>
+                                    <span>{{ $faq['question'] }}</span>
+                                </span>
+                                <svg class="w-4 h-4 shrink-0 transform transition-transform duration-200 text-slate-400"
+                                     :class="{ 'rotate-180 text-sky-700': active === {{ $idx }} }"
+                                     fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="service-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                                <div class="faq-panel-inner">
+                                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-200/80 text-xs sm:text-sm text-slate-600 pl-10 leading-relaxed">
+                                        {{ $faq['answer'] }}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 </div>

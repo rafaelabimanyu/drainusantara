@@ -37,10 +37,10 @@
 
     <!-- Backdrop -->
     <div x-show="quickQuoteOpen" 
-         x-transition:enter="transition-opacity ease-linear duration-200"
+         x-transition:enter="transition-opacity ease-out duration-200"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-linear duration-150"
+         x-transition:leave="transition-opacity ease-in duration-120"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          @click="quickQuoteOpen = false" 
@@ -52,10 +52,10 @@
          x-transition:enter="transition ease-out duration-200 transform"
          x-transition:enter-start="opacity-0 scale-95"
          x-transition:enter-end="opacity-100 scale-100"
-         x-transition:leave="transition ease-in duration-150 transform"
+         x-transition:leave="transition ease-in duration-120 transform"
          x-transition:leave-start="opacity-100 scale-100"
          x-transition:leave-end="opacity-0 scale-95"
-         class="relative z-10 w-full max-w-xl mx-4 my-6 bg-white rounded-xl shadow-xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+         class="relative z-10 w-full max-w-xl mx-4 my-6 bg-white rounded-xl shadow-xl border border-slate-200 max-h-[90svh] flex flex-col overflow-hidden">
         
         <!-- Header with Close Button -->
         <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 bg-slate-900 text-white shrink-0">

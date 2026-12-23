@@ -6,23 +6,23 @@
         @keydown.tab="trapSearchFocus($event)"
         @resize.window="if (window.innerWidth >= 1024) mobileSearchOpen = false">
     <div x-show="mobileSearchOpen"
-         x-transition:enter="transition-opacity ease-linear duration-200"
+         x-transition:enter="transition-opacity ease-out duration-200"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-linear duration-150"
+         x-transition:leave="transition-opacity ease-in duration-120"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          @click="mobileSearchOpen = false"
          class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"></div>
 
     <div x-show="mobileSearchOpen"
-         x-transition:enter="transition ease-out duration-300 transform"
+         x-transition:enter="transition ease-out duration-250 transform"
          x-transition:enter-start="translate-y-full"
          x-transition:enter-end="translate-y-0"
-         x-transition:leave="transition ease-in duration-200 transform"
+         x-transition:leave="transition ease-in duration-150 transform"
          x-transition:leave-start="translate-y-0"
          x-transition:leave-end="translate-y-full"
-         class="fixed inset-x-0 bottom-0 max-h-[85vh] bg-white rounded-t-2xl border-t border-slate-200 p-5 shadow-xl flex flex-col overflow-hidden pb-4">
+         class="fixed inset-x-0 bottom-0 max-h-[85svh] bg-white rounded-t-2xl border-t border-slate-200 p-5 shadow-xl flex flex-col overflow-hidden pb-4">
             <div class="flex flex-col flex-1 overflow-hidden"
                  x-data="{
                      areas: [],
@@ -117,7 +117,7 @@
                             Coba Lagi
                         </button>
                     </div>
-                    <template x-for="area in (mobileSearchOpen && areasLoaded ? areas.filter(a => filterArea(a)) : [])" :key="area.url">
+                    <template x-for="area in (mobileSearchOpen && areasLoaded ? areas.filter(a => filterArea(a)) : [])" :key="area.type + '|' + area.name + '|' + area.url">
                         <a :href="area.url" 
                            @click="mobileSearchOpen = false" 
                            class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200/90 hover:border-sky-400 hover:bg-white transition-all btn-press">

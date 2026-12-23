@@ -108,7 +108,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Category Filter Tabs -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center mb-4 sm:mb-6 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 reveal-soft">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center mb-4 sm:mb-6 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
                 <button type="button"
                         @click="activeCategory = 'all'; activeSubCategory = 'all'"
                         :class="activeCategory === 'all' ? 'bg-sky-700 text-white font-bold shadow-xs' : 'bg-white hover:bg-slate-100 text-slate-700 font-semibold border border-slate-200'"
@@ -162,7 +162,7 @@
                      x-transition:enter="transition ease-out duration-200"
                      x-transition:enter-start="opacity-0 scale-98"
                      x-transition:enter-end="opacity-100 scale-100"
-                     class="mb-10 sm:mb-14 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:border-slate-300 transition-all reveal-soft">
+                     class="mb-10 sm:mb-14 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs hover:border-slate-300 transition-colors">
                     <div class="flex flex-col-reverse lg:grid lg:grid-cols-12 items-stretch">
                         <!-- Content Side -->
                         <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
@@ -245,7 +245,7 @@
             @endif
 
             <!-- Articles Grid: 2 kolom di mobile, 2 kolom di tablet, 3 kolom di desktop -->
-            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+            <div class="reveal-group grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
                 @forelse($articles as $article)
                     @php
                         $catSlug = $article->category_slug;
@@ -268,7 +268,7 @@
                              x-transition:enter="transition ease-out duration-200"
                              x-transition:enter-start="opacity-0 scale-98"
                              x-transition:enter-end="opacity-100 scale-100"
-                             class="bg-white rounded-xl border border-slate-200 shadow-2xs hover:border-sky-300 hover:shadow-md transition-all flex flex-col group card-lift reveal-soft overflow-hidden">
+                             class="bg-white rounded-xl border border-slate-200 shadow-2xs flex flex-col group card-lift overflow-hidden">
                         
                         <!-- Thumbnail Cover Image -->
                         <a href="{{ $article->silo_url }}" class="block relative overflow-hidden aspect-16/10 bg-slate-100 border-b border-slate-100">
@@ -354,7 +354,7 @@
             @endif
 
             <!-- YouTube Video Showcase Section (Sebelum CTA Konsultasi Bawah) -->
-            <section class="mt-16 sm:mt-20 pt-12 border-t border-slate-200 reveal-soft">
+            <section class="mt-16 sm:mt-20 pt-12 border-t border-slate-200">
                 <div class="mb-8">
                     <span class="text-xs font-bold uppercase tracking-wider text-sky-700 block mb-1">
                         DOKUMENTASI TINDAKAN LAPANGAN
@@ -418,7 +418,7 @@
             </section>
 
             <!-- Help Consultation Box at Bottom -->
-            <div class="mt-16 p-6 sm:p-8 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6 reveal-soft">
+            <div class="mt-16 p-6 sm:p-8 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="flex items-start gap-4">
                     <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0 border border-sky-100">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

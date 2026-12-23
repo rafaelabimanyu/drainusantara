@@ -197,7 +197,7 @@ class ServicePageController extends Controller
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
             'address' => $this->getHeadquartersAddress(),
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
         ]);
 
         // Schema JSON-LD Service
@@ -211,7 +211,7 @@ class ServicePageController extends Controller
             'provider' => [
                 '@id' => url('/#organization'),
             ],
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
             'offers' => \App\Models\SiteSetting::schemaOffer((int) $service['price_starting_from']),
         ]);
 

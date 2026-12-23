@@ -334,45 +334,52 @@
                 </div>
 
                 <div class="space-y-2.5">
-                    <!-- Posko Jabodetabek -->
+                    <!-- Posko Jabodetabek & Banten -->
                     <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
                         <div class="font-bold text-white text-[11px] mb-1.5 flex items-center justify-between">
-                            <span>Posko Jabodetabek:</span>
+                            <span>Posko Jabodetabek &amp; Banten:</span>
                             <span class="text-[9px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">Siaga 24 Jam</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
                             <a href="{{ route('area.city', ['city' => 'jakarta-pusat']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Jakarta</a>
                             <a href="{{ route('area.city', ['city' => 'bogor']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Bogor</a>
                             <a href="{{ route('area.city', ['city' => 'depok-cinere']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Depok</a>
-                            <a href="{{ route('area.city', ['city' => 'tangerang-kota']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Tangerang</a>
                             <a href="{{ route('area.city', ['city' => 'tangerang-selatan']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Tangsel</a>
-                            <a href="{{ route('area.city', ['city' => 'bekasi-cikarang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Bekasi &amp; Cikarang</a>
+                            <a href="{{ route('area.city', ['city' => 'bekasi-cikarang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Bekasi</a>
+                            <a href="{{ route('area.city', ['city' => 'serang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Serang</a>
+                            <a href="{{ route('area.city', ['city' => 'cilegon']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Cilegon</a>
                         </div>
                     </div>
 
-                    <!-- Posko Bandung Raya -->
+                    <!-- Posko Jabar, Jateng & DIY -->
                     <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
                         <div class="font-bold text-white text-[11px] mb-1.5 flex items-center justify-between">
-                            <span>Posko Bandung Raya:</span>
+                            <span>Posko Jabar, Jateng &amp; DIY:</span>
                             <span class="text-[9px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">Siaga 24 Jam</span>
                         </div>
                         <div class="flex flex-wrap gap-1.5">
-                            <a href="{{ route('area.city', ['city' => 'bandung']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Kota Bandung</a>
-                            <a href="{{ route('area.city', ['city' => 'kabupaten-bandung']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Kab. Bandung</a>
-                            <a href="{{ route('area.city', ['city' => 'kota-cimahi']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Kota Cimahi</a>
-                        </div>
-                    </div>
-
-                    <!-- Posko Semarang, Lampung & Bali -->
-                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
-                        <div class="font-bold text-white text-[11px] mb-1.5 flex items-center justify-between">
-                            <span>Posko Semarang, Lampung &amp; Bali:</span>
-                            <span class="text-[9px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">Siaga 24 Jam</span>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
+                            <a href="{{ route('area.city', ['city' => 'bandung']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Bandung</a>
+                            <a href="{{ route('area.city', ['city' => 'kabupaten-karawang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Karawang</a>
+                            <a href="{{ route('area.city', ['city' => 'cirebon']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Cirebon</a>
                             <a href="{{ route('area.city', ['city' => 'semarang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Semarang</a>
-                            <a href="{{ route('area.city', ['city' => 'kabupaten-semarang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Kab. Semarang</a>
-                            <a href="{{ route('area.city', ['city' => 'demak']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Demak</a>
+                            <a href="{{ route('area.city', ['city' => 'surakarta']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Solo</a>
+                            <a href="{{ route('area.city', ['city' => 'yogyakarta']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Yogyakarta</a>
+                            <a href="{{ route('area.city', ['city' => 'kabupaten-sleman']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Sleman</a>
+                        </div>
+                    </div>
+
+                    <!-- Posko Jatim, Sumatera & Bali -->
+                    <div class="p-2.5 rounded-lg bg-slate-800/80 border border-slate-700/80">
+                        <div class="font-bold text-white text-[11px] mb-1.5 flex items-center justify-between">
+                            <span>Posko Jatim, Sumatera &amp; Bali:</span>
+                            <span class="text-[9px] font-semibold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">Siaga 24 Jam</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <a href="{{ route('area.city', ['city' => 'surabaya']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Surabaya</a>
+                            <a href="{{ route('area.city', ['city' => 'kabupaten-sidoarjo']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Sidoarjo</a>
+                            <a href="{{ route('area.city', ['city' => 'malang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Malang</a>
+                            <a href="{{ route('area.city', ['city' => 'medan']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Medan</a>
+                            <a href="{{ route('area.city', ['city' => 'kabupaten-deli-serdang']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Deli Serdang</a>
                             <a href="{{ route('area.city', ['city' => 'bandar-lampung']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Lampung</a>
                             <a href="{{ route('area.city', ['city' => 'kota-denpasar']) }}" class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 border border-slate-700/60 text-[11px] text-slate-300 transition-colors">Bali</a>
                         </div>
@@ -382,7 +389,7 @@
                 <!-- Links & Call-To-Action -->
                 <div class="pt-1 space-y-2.5">
                     <a href="{{ route('area.index') }}" class="text-[11px] font-semibold text-sky-400 hover:text-sky-300 flex items-center justify-between group">
-                        <span>Lihat Semua 114+ Wilayah &amp; Posko Layanan</span>
+                        <span>Lihat Semua 9 Provinsi &amp; 162 Wilayah Layanan</span>
                         <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
                     </a>
                     <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . ($whatsappNumber ?? '6285609009009') . '?text=' . rawurlencode($contextualWaMsg ?? 'Halo Admin Drainusantara, saya membutuhkan info teknisi terdekat ke alamat saya.')) }}"

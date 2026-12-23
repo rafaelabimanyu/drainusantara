@@ -39,7 +39,7 @@
                 Galeri Hasil Pengerjaan <span class="text-sky-700">Saluran Pipa Mampet</span>
             </h1>
             <p class="mt-3.5 text-slate-600 text-sm sm:text-base max-w-3xl mx-auto leading-relaxed">
-                Dokumentasi autentik pekerjaan pelancaran saluran pipa tersumbat di berbagai sektor properti—mulai dari residensial hunian, restoran &amp; kafe (FnB), perkantoran, hingga ruko dan fasilitas industri. Ditangani langsung menggunakan mesin spiral baja rotary Ridgid mekanis dan kamera endoskopi digital IP68 tanpa merusak lantai keramik serta bebas bahan kimia korosif.
+                Dokumentasi autentik pekerjaan pelancaran saluran pipa tersumbat di berbagai sektor properti, mulai dari residensial hunian, restoran &amp; kafe (FnB), perkantoran, hingga ruko dan fasilitas industri. Ditangani langsung menggunakan mesin spiral baja rotary Ridgid mekanis dan kamera endoskopi digital IP68 tanpa merusak lantai keramik serta bebas bahan kimia korosif.
             </p>
 
             <!-- 4 Keunggulan Teknis Nyata -->
@@ -87,6 +87,7 @@
                  currentPage: 1,
                  perPageMobile: 10,
                  isMobile: typeof window !== 'undefined' ? window.innerWidth < 768 : false,
+                 tabPill: { x: 0, w: 0, ready: false },
                  items: [
                      @foreach($galleries as $item)
                      {
@@ -105,9 +106,25 @@
                      this.isMobile = window.innerWidth < 768;
                      window.addEventListener('resize', () => {
                          this.isMobile = window.innerWidth < 768;
+                         this.updateTabIndicator();
+                     }, { passive: true });
+                     this.$watch('activeFilter', () => {
+                         this.currentPage = 1;
+                         this.$nextTick(() => this.updateTabIndicator());
                      });
-                     this.$watch('activeFilter', () => { this.currentPage = 1; });
                      this.$watch('searchQuery', () => { this.currentPage = 1; });
+                     this.$nextTick(() => this.updateTabIndicator());
+                 },
+                 updateTabIndicator() {
+                     const rail = this.$refs.galleryTabRail;
+                     if (!rail) return;
+                     const activeBtn = rail.querySelector('[data-tab-key="' + this.activeFilter + '"]');
+                     if (!activeBtn) return;
+                     this.tabPill = {
+                         x: activeBtn.offsetLeft,
+                         w: activeBtn.offsetWidth,
+                         ready: true,
+                     };
                  },
                  matches(id) {
                      const item = this.items.find(i => i.id === id);
@@ -215,22 +232,33 @@
                     </div>
                 </div>
 
-                <!-- Category Filter Pills -->
+                <!-- Category Filter Pills with Sliding Active Indicator -->
                 <div class="flex justify-center">
-                    <div class="inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200/80 max-w-full overflow-x-auto no-scrollbar shadow-2xs gap-1">
+                    <div x-ref="galleryTabRail"
+                         role="tablist"
+                         aria-label="Filter kategori dokumentasi"
+                         class="relative inline-flex p-1 bg-slate-100 rounded-lg border border-slate-200/80 max-w-full overflow-x-auto no-scrollbar shadow-2xs gap-1">
+                        <span x-show="tabPill.ready"
+                              aria-hidden="true"
+                              class="tab-sliding-pill pointer-events-none absolute top-1 bottom-1 left-0 rounded-md bg-white border border-slate-200 shadow-xs"
+                              :style="'transform: translateX(' + tabPill.x + 'px); width: ' + tabPill.w + 'px;'"></span>
                         @foreach($categoriesList as $catKey => $catLabel)
-                            <button type="button" @click="activeFilter = '{{ $catKey }}'"
-                                    :class="activeFilter === '{{ $catKey }}' ? 'bg-white text-sky-800 font-bold shadow-xs border border-slate-200' : 'text-slate-600 hover:text-slate-900 font-medium'"
-                                    class="px-3.5 py-1.5 rounded-md text-xs transition-all cursor-pointer whitespace-nowrap min-h-[38px] flex items-center gap-1.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
+                            <button type="button"
+                                    role="tab"
+                                    data-tab-key="{{ $catKey }}"
+                                    :aria-selected="activeFilter === '{{ $catKey }}' ? 'true' : 'false'"
+                                    @click="activeFilter = '{{ $catKey }}'"
+                                    :class="activeFilter === '{{ $catKey }}' ? 'text-sky-800 font-bold' : 'text-slate-600 hover:text-slate-900 font-medium'"
+                                    class="relative z-10 px-3.5 py-1.5 rounded-md text-xs transition-colors cursor-pointer whitespace-nowrap min-h-[38px] flex items-center gap-1.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
                                 <span>{{ $catLabel }}</span>
                                 @if($catKey === 'all')
-                                    <span class="text-[10px] py-0.5 px-1.5 rounded-sm bg-slate-200/60 text-slate-700 font-semibold">{{ count($galleries) }}</span>
+                                    <span class="text-[10px] py-0.5 px-1.5 rounded-sm bg-slate-200/70 text-slate-700 font-semibold">{{ count($galleries) }}</span>
                                 @else
                                     @php
                                         $catCount = $galleries->where('category', $catKey)->count();
                                     @endphp
                                     @if($catCount > 0)
-                                        <span class="text-[10px] py-0.5 px-1.5 rounded-sm bg-slate-200/60 text-slate-700 font-semibold">{{ $catCount }}</span>
+                                        <span class="text-[10px] py-0.5 px-1.5 rounded-sm bg-slate-200/70 text-slate-700 font-semibold">{{ $catCount }}</span>
                                     @endif
                                 @endif
                             </button>
@@ -251,7 +279,7 @@
             </div>
 
             <!-- GALLERY CARDS GRID -->
-            <div id="gallery-cards-grid" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 scroll-mt-24">
+            <div id="gallery-cards-grid" class="reveal-group grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 scroll-mt-24">
                 @forelse($galleries as $item)
                     @php
                         $photoUrl = $item->image ?: ($item->after_image ?: $item->before_image);

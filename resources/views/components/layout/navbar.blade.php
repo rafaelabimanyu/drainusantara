@@ -10,7 +10,8 @@
 @endphp
 
 <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur-md sticky top-0 z-40 transition-all shadow-md text-slate-100"
-        @click.outside="activeMenu = null">
+        @click.outside="activeMenu = null"
+        @keydown.escape.window="activeMenu = null">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
             <a href="{{ url('/') }}" class="flex min-h-11 shrink-0 items-center px-1 sm:px-2.5 py-1.5 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-500">
@@ -159,8 +160,38 @@
                     </button>
                         
 
-                    <!-- Compact Popover Menu -->
-                    <div x-cloak 
+                    <!-- Mega-Dropdown Popover: Hub 6 Provinsi Jawa + Hub Sumatera & Bali + Kota Jangkar Utama -->
+                    @php
+                        $navTotalCities = array_sum(array_map(static fn (array $p): int => count($p['cities']), $navRegions));
+                        $navJavaProvinceSlugs = ['dki-jakarta', 'banten', 'jawa-barat', 'jawa-tengah', 'di-yogyakarta', 'jawa-timur'];
+                        $navOutsideProvinceSlugs = ['sumatera-utara', 'lampung', 'bali'];
+                        $navAnchorCities = [
+                            'jakarta-selatan' => 'Jakarta Selatan',
+                            'jakarta-timur' => 'Jakarta Timur',
+                            'bogor' => 'Bogor',
+                            'depok-cinere' => 'Depok & Cinere',
+                            'tangerang-selatan' => 'Tangsel',
+                            'bekasi-cikarang' => 'Bekasi & Cikarang',
+                            'bandung' => 'Kota Bandung',
+                            'kabupaten-karawang' => 'Karawang',
+                            'cirebon' => 'Cirebon',
+                            'semarang' => 'Kota Semarang',
+                            'kabupaten-semarang' => 'Kab. Semarang',
+                            'demak' => 'Demak',
+                            'surakarta' => 'Surakarta (Solo)',
+                            'yogyakarta' => 'Yogyakarta',
+                            'kabupaten-sleman' => 'Sleman',
+                            'surabaya' => 'Surabaya',
+                            'kabupaten-sidoarjo' => 'Sidoarjo',
+                            'malang' => 'Malang',
+                            'medan' => 'Kota Medan',
+                            'kabupaten-deli-serdang' => 'Deli Serdang',
+                            'bandar-lampung' => 'Bandar Lampung',
+                            'kota-denpasar' => 'Denpasar',
+                            'kabupaten-badung' => 'Badung',
+                        ];
+                    @endphp
+                    <div x-cloak
                          x-show="activeMenu === 'wilayah'"
                          x-transition:enter="transition ease-out duration-150"
                          x-transition:enter-start="opacity-0 translate-y-1 scale-98"
@@ -168,128 +199,91 @@
                          x-transition:leave="transition ease-in duration-100"
                          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                          x-transition:leave-end="opacity-0 translate-y-1 scale-98"
-                         class="absolute top-full right-0 mt-2 w-[52rem] max-w-[95vw] whitespace-normal bg-slate-900 border border-slate-800 rounded-xl shadow-xl p-3.5 z-50 text-slate-100">
-                        
+                         class="absolute top-full right-0 mt-2 w-[50rem] max-w-[95vw] whitespace-normal bg-slate-900 border border-slate-800 rounded-lg shadow-lg p-4 z-50 text-slate-100">
+
                         <!-- Popover Header -->
-                        <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-800">
+                        <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-800">
                             <span class="text-xs font-bold text-sky-400 uppercase tracking-wider">
-                                Wilayah Jangkauan Armada
+                                {{ count($navRegions) }} Provinsi &bull; {{ $navTotalCities }} Wilayah Jangkauan Armada
                             </span>
-                            <a href="{{ route('area.index') }}" @click="activeMenu = null" class="text-[11px] text-sky-400 hover:text-sky-300 font-semibold transition-colors">
-                                Lihat Semua Area &rarr;
+                            <a href="{{ route('area.index') }}" @click="activeMenu = null" class="text-xs text-sky-400 hover:text-sky-300 font-semibold transition-colors">
+                                Direktori {{ $navTotalCities }} Wilayah &rarr;
                             </a>
                         </div>
 
-                        <!-- 5 Clean Columns -->
-                        <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 text-xs">
-                            <!-- Col 1: DKI Jakarta -->
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1 px-2">
-                                    DKI Jakarta
+                        <!-- Hub Provinsi: Pulau Jawa (6) + Sumatera & Bali (2) -->
+                        <div class="grid grid-cols-12 gap-3 pb-3.5 mb-3.5 border-b border-slate-800">
+                            <div class="col-span-8">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                    Hub 6 Provinsi Pulau Jawa (119 Wilayah)
                                 </div>
-                                <div class="space-y-0.5">
-                                    @foreach ($navRegions['dki-jakarta']['cities'] as $city)
-                                        @php
-                                            $isCityActive = request()->is('area/' . $city['slug'] . '*');
-                                        @endphp
-                                        <a href="{{ route('area.city', ['city' => $city['slug']]) }}" @click="activeMenu = null" class="block px-2 py-1.5 rounded-md transition-colors font-medium {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                                            {{ $city['name'] }}
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <!-- Col 2: Bodetabek -->
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1 px-2">
-                                    BODETABEK
-                                </div>
-                                <div class="space-y-0.5">
-                                    @foreach (['bogor', 'depok-cinere', 'tangerang-kota', 'tangerang-selatan', 'bekasi-cikarang'] as $slug)
-                                        @php
-                                            $city = $navRegions[$slug === 'tangerang-kota' || $slug === 'tangerang-selatan' ? 'banten' : 'jawa-barat']['cities'][$slug];
-                                            $isCityActive = request()->is('area/' . $city['slug'] . '*');
-                                        @endphp
-                                        <a href="{{ route('area.city', ['city' => $city['slug']]) }}" @click="activeMenu = null" class="block px-2 py-1.5 rounded-md transition-colors font-medium {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                                            {{ $city['name'] }}
-                                        </a>
-                                    @endforeach
-                                </div>
-                            </div>
-
-                            <!-- Col 3: Bandung Raya -->
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1 px-2">
-                                    Bandung Raya
-                                </div>
-                                <div class="space-y-0.5">
-                                    @foreach (['bandung', 'kabupaten-bandung', 'kota-cimahi'] as $slug)
-                                        @if(isset($navRegions['jawa-barat']['cities'][$slug]))
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    @foreach ($navJavaProvinceSlugs as $provSlug)
+                                        @if (isset($navRegions[$provSlug]))
                                             @php
-                                                $city = $navRegions['jawa-barat']['cities'][$slug];
-                                                $isCityActive = request()->is('area/' . $city['slug'] . '*');
+                                                $prov = $navRegions[$provSlug];
+                                                $isProvActive = request()->is('area/provinsi/' . $provSlug);
                                             @endphp
-                                            <a href="{{ route('area.city', ['city' => $city['slug']]) }}" @click="activeMenu = null" class="block px-2 py-1.5 rounded-md transition-colors font-medium {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                                                {{ $city['name'] }}
+                                            <a href="{{ route('area.province', ['province' => $provSlug]) }}"
+                                               @click="activeMenu = null"
+                                               class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-md border transition-colors text-xs {{ $isProvActive ? 'bg-slate-800 text-sky-400 font-bold border-slate-700' : 'bg-slate-800/40 border-slate-800 text-slate-200 hover:text-white hover:bg-slate-800 hover:border-slate-700' }}">
+                                                <span class="font-semibold truncate">{{ $prov['name'] }}</span>
+                                                <span class="text-[11px] text-sky-300 font-bold shrink-0">{{ count($prov['cities']) }}</span>
                                             </a>
                                         @endif
                                     @endforeach
                                 </div>
                             </div>
 
-                            <!-- Col 4: Semarang & Lampung -->
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1 px-2">
-                                    Jateng &amp; Lampung
+                            <div class="col-span-4 border-l border-slate-800 pl-3">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                    Hub Sumatera &amp; Bali
                                 </div>
-                                <div class="space-y-0.5 mb-2">
-                                    @foreach (['semarang' => 'jawa-tengah', 'kabupaten-semarang' => 'jawa-tengah', 'demak' => 'jawa-tengah', 'bandar-lampung' => 'lampung'] as $slug => $province)
-                                        @if(isset($navRegions[$province]['cities'][$slug]))
+                                <div class="space-y-1.5">
+                                    @foreach ($navOutsideProvinceSlugs as $provSlug)
+                                        @if (isset($navRegions[$provSlug]))
                                             @php
-                                                $city = $navRegions[$province]['cities'][$slug];
-                                                $isCityActive = request()->is('area/' . $city['slug'] . '*');
+                                                $prov = $navRegions[$provSlug];
+                                                $isProvActive = request()->is('area/provinsi/' . $provSlug);
                                             @endphp
-                                            <a href="{{ route('area.city', ['city' => $city['slug']]) }}" @click="activeMenu = null" class="block px-2 py-1.5 rounded-md transition-colors font-medium {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                                                {{ $city['name'] }}
+                                            <a href="{{ route('area.province', ['province' => $provSlug]) }}"
+                                               @click="activeMenu = null"
+                                               class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-md border transition-colors text-xs {{ $isProvActive ? 'bg-slate-800 text-sky-400 font-bold border-slate-700' : 'bg-slate-800/40 border-slate-800 text-slate-200 hover:text-white hover:bg-slate-800 hover:border-slate-700' }}">
+                                                <span class="font-semibold truncate">{{ $prov['name'] }}</span>
+                                                <span class="text-[11px] text-sky-300 font-bold shrink-0">{{ count($prov['cities']) }}</span>
                                             </a>
                                         @endif
                                     @endforeach
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Col 5: Bali -->
-                            <div>
-                                <div class="text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1 px-2">
-                                    BALI
-                                </div>
-                                <div class="space-y-0.5">
-                                    @if(isset($navRegions['bali']['cities']))
-                                        @foreach (['kota-denpasar', 'kabupaten-badung', 'kabupaten-gianyar', 'kabupaten-tabanan'] as $bCitySlug)
-                                            @if(isset($navRegions['bali']['cities'][$bCitySlug]))
-                                                @php
-                                                    $bCity = $navRegions['bali']['cities'][$bCitySlug];
-                                                    $isCityActive = request()->is('area/' . $bCity['slug'] . '*');
-                                                @endphp
-                                                <a href="{{ route('area.city', ['city' => $bCity['slug']]) }}" @click="activeMenu = null" class="block px-2 py-1.5 rounded-md transition-colors font-medium {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700/80' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
-                                                    {{ $bCity['name'] }}
-                                                </a>
-                                            @endif
-                                        @endforeach
-                                        <a href="{{ route('area.province', ['province' => 'bali']) }}" @click="activeMenu = null" class="block px-2 py-1 rounded-md text-[11px] text-sky-400 hover:text-sky-300 font-semibold">
-                                            + Seluruh Bali &rarr;
-                                        </a>
-                                    @endif
-                                </div>
+                        <!-- Kota Jangkar Utama -->
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                Kota Jangkar Utama
+                            </div>
+                            <div class="grid grid-cols-3 gap-1 text-xs">
+                                @foreach ($navAnchorCities as $citySlug => $cityLabel)
+                                    @php
+                                        $isCityActive = request()->is('area/' . $citySlug . '*');
+                                    @endphp
+                                    <a href="{{ route('area.city', ['city' => $citySlug]) }}"
+                                       @click="activeMenu = null"
+                                       class="px-2 py-1.5 rounded-md transition-colors truncate {{ $isCityActive ? 'bg-slate-800 text-sky-400 font-bold border border-slate-700' : 'text-slate-300 hover:text-white hover:bg-slate-800/80' }}">
+                                        {{ $cityLabel }}
+                                    </a>
+                                @endforeach
                             </div>
                         </div>
 
                         <!-- Footer Bar -->
-                        <div class="pt-2 mt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                            <a href="{{ route('area.index') }}" @click="activeMenu = null" class="text-slate-400 hover:text-white px-2 py-1 rounded-md hover:bg-slate-800/60 transition-colors">
-                                Semua Wilayah Layanan
+                        <div class="pt-3 mt-3 border-t border-slate-800 flex items-center justify-between text-xs">
+                            <a href="{{ route('area.index') }}" @click="activeMenu = null" class="text-slate-300 hover:text-white px-2 py-1 rounded-md hover:bg-slate-800 transition-colors font-semibold">
+                                Cari dari {{ $navTotalCities }} Kota &amp; Kabupaten
                             </a>
-                            <a href="{{ url('/#area') }}" @click="activeSection = 'area'; activeMenu = null" class="text-sky-400 hover:text-sky-300 font-bold px-2 py-1 rounded-md hover:bg-slate-800/60 transition-colors">
-                                Lihat Posko &amp; Peta Armada
+                            <a href="{{ url('/#area') }}" @click="activeSection = 'area'; activeMenu = null" class="text-sky-400 hover:text-sky-300 font-bold px-2 py-1 rounded-md hover:bg-slate-800 transition-colors">
+                                Lihat Hub Provinsi di Beranda
                             </a>
                         </div>
                     </div>

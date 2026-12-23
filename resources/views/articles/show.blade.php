@@ -11,11 +11,35 @@
 
 <div class="bg-slate-50 min-h-screen py-6 sm:py-10 lg:py-12 border-b border-slate-200"
      x-data="{
-        scrollProgress: 0,
+        scrollScale: 0,
+        rafId: null,
         copied: false,
+        init() {
+            this.updateScroll();
+        },
+        scheduleScroll() {
+            if (this.rafId) return;
+            this.rafId = window.requestAnimationFrame(() => {
+                this.rafId = null;
+                this.updateScroll();
+            });
+        },
         updateScroll() {
+            const target = this.$refs.articleBody;
+            if (target) {
+                const rect = target.getBoundingClientRect();
+                const readable = Math.max(1, target.offsetHeight - window.innerHeight * 0.55);
+                const passed = Math.max(0, window.innerHeight * 0.25 - rect.top);
+                this.scrollScale = Math.min(1, Math.max(0, passed / readable));
+                return;
+            }
             const h = document.documentElement.scrollHeight - window.innerHeight;
-            this.scrollProgress = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+            this.scrollScale = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+        },
+        handleBodyLightbox(event) {
+            const trigger = event.target.closest('[data-lightbox-src]');
+            if (!trigger || !window.__openLightbox) return;
+            window.__openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption || '');
         },
         copyLink() {
             navigator.clipboard.writeText('{{ $currentUrl }}');
@@ -23,11 +47,13 @@
             setTimeout(() => this.copied = false, 2500);
         }
      }"
-     @scroll.window="updateScroll()">
+     @scroll.window.passive="scheduleScroll()"
+     @resize.window.passive="scheduleScroll()">
 
-    <!-- Fixed Top Reading Progress Bar -->
-    <div class="fixed top-0 left-0 h-1 bg-sky-600 z-50 transition-all duration-75 ease-out shadow-xs"
-         :style="'width: ' + scrollProgress + '%'"></div>
+    <!-- Fixed 2px GPU-Composited Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" :style="'transform: scaleX(' + scrollScale + ')'"></div>
+    </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -242,7 +268,11 @@
                         $rawRenderedContent
                     ) ?? $rawRenderedContent;
                 @endphp
-                <div class="article-content prose prose-slate max-w-none text-slate-700 leading-relaxed">
+                <div x-ref="articleBody"
+                     @click="handleBodyLightbox($event)"
+                     @keydown.enter="handleBodyLightbox($event)"
+                     @keydown.space.prevent="if ($event.target.closest('[data-lightbox-src]')) handleBodyLightbox($event)"
+                     class="article-content prose prose-slate max-w-none text-slate-700 leading-relaxed">
                     {!! $articleBodyContent !!}
                 </div>
 
@@ -421,7 +451,7 @@
                 <!-- 24-Hour Emergency Help Widget -->
                 <div class="bg-slate-900 text-white rounded-xl p-6 border border-slate-800 shadow-xs space-y-4">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                         Armada Teknisi Siaga 24 Jam
                     </div>
 
@@ -430,7 +460,7 @@
                     </h3>
 
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Layanan darurat pelancaran wastafel, kloset, talang, dan pipa pembuangan untuk Jabodetabek, Bandung, Semarang, Demak, Bali, dan Lampung.
+                        Layanan darurat pelancaran wastafel, kloset, talang, dan pipa pembuangan untuk seluruh Pulau Jawa (Jabodetabek, Banten, Bandung, Semarang, Yogyakarta, Surabaya), Medan (Sumatera Utara), Lampung, dan Bali.
                     </p>
 
                     <div class="pt-2">

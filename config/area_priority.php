@@ -39,6 +39,141 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Tiered Secondary Cities (83 New Java Kota/Kab)
+    |--------------------------------------------------------------------------
+    |
+    | Kota/kabupaten ekspansi Jawa tahap sekunder: halaman hub kota (/area/{kota})
+    | langsung 200 OK & masuk sitemap.xml, sementara halaman kecamatan detailnya
+    | dikonsolidasi via 301 ke /area/{kota} (tidak masuk sitemap.xml) sampai
+    | dipromosikan secara eksplisit di CMS Admin (is_priority = true).
+    |
+    */
+    'tiered_secondary_cities' => [
+        // DKI Jakarta (1)
+        'kepulauan-seribu',
+
+        // Banten (3)
+        'kabupaten-serang',
+        'kabupaten-lebak',
+        'kabupaten-pandeglang',
+
+        // Jawa Barat (18)
+        'kabupaten-bogor',
+        'kabupaten-bekasi',
+        'sukabumi',
+        'kabupaten-sukabumi',
+        'kabupaten-cianjur',
+        'kabupaten-garut',
+        'tasikmalaya',
+        'kabupaten-tasikmalaya',
+        'kabupaten-ciamis',
+        'kabupaten-pangandaran',
+        'banjar',
+        'kabupaten-kuningan',
+        'kabupaten-cirebon',
+        'kabupaten-majalengka',
+        'kabupaten-sumedang',
+        'kabupaten-indramayu',
+        'kabupaten-subang',
+        'kabupaten-purwakarta',
+
+        // Jawa Tengah (26)
+        'salatiga',
+        'kabupaten-cilacap',
+        'kabupaten-purbalingga',
+        'kabupaten-banjarnegara',
+        'kabupaten-kebumen',
+        'kabupaten-purworejo',
+        'kabupaten-wonosobo',
+        'kabupaten-magelang',
+        'kabupaten-boyolali',
+        'kabupaten-klaten',
+        'kabupaten-sukoharjo',
+        'kabupaten-wonogiri',
+        'kabupaten-karanganyar',
+        'kabupaten-sragen',
+        'kabupaten-grobogan',
+        'kabupaten-blora',
+        'kabupaten-rembang',
+        'kabupaten-pati',
+        'kabupaten-jepara',
+        'kabupaten-temanggung',
+        'kabupaten-kendal',
+        'kabupaten-batang',
+        'kabupaten-pekalongan',
+        'kabupaten-pemalang',
+        'kabupaten-tegal',
+        'kabupaten-brebes',
+
+        // D.I. Yogyakarta (2)
+        'kabupaten-kulon-progo',
+        'kabupaten-gunungkidul',
+
+        // Jawa Timur (33)
+        'kediri',
+        'blitar',
+        'mojokerto',
+        'madiun',
+        'pasuruan',
+        'probolinggo',
+        'kabupaten-malang',
+        'kabupaten-pacitan',
+        'kabupaten-ponorogo',
+        'kabupaten-trenggalek',
+        'kabupaten-tulungagung',
+        'kabupaten-blitar',
+        'kabupaten-kediri',
+        'kabupaten-lumajang',
+        'kabupaten-jember',
+        'kabupaten-banyuwangi',
+        'kabupaten-bondowoso',
+        'kabupaten-situbondo',
+        'kabupaten-probolinggo',
+        'kabupaten-pasuruan',
+        'kabupaten-mojokerto',
+        'kabupaten-jombang',
+        'kabupaten-nganjuk',
+        'kabupaten-madiun',
+        'kabupaten-magetan',
+        'kabupaten-ngawi',
+        'kabupaten-bojonegoro',
+        'kabupaten-tuban',
+        'kabupaten-lamongan',
+        'kabupaten-bangkalan',
+        'kabupaten-sampang',
+        'kabupaten-pamekasan',
+        'kabupaten-sumenep',
+
+        // Sumatera Utara (25 Secondary Cities/Regencies — 8 Anchor Hubs Remain Direct Index)
+        'tanjungbalai',
+        'sibolga',
+        'padangsidimpuan',
+        'gunungsitoli',
+        'kabupaten-simalungun',
+        'kabupaten-asahan',
+        'kabupaten-batu-bara',
+        'kabupaten-labuhanbatu',
+        'kabupaten-labuhanbatu-utara',
+        'kabupaten-labuhanbatu-selatan',
+        'kabupaten-dairi',
+        'kabupaten-pakpak-bharat',
+        'kabupaten-toba',
+        'kabupaten-samosir',
+        'kabupaten-tapanuli-utara',
+        'kabupaten-humbang-hasundutan',
+        'kabupaten-tapanuli-tengah',
+        'kabupaten-tapanuli-selatan',
+        'kabupaten-padang-lawas',
+        'kabupaten-padang-lawas-utara',
+        'kabupaten-mandailing-natal',
+        'kabupaten-nias',
+        'kabupaten-nias-selatan',
+        'kabupaten-nias-utara',
+        'kabupaten-nias-barat',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Recommended Priority Districts (53 Verified GSC / Case-Study Slugs)
     |--------------------------------------------------------------------------
     |

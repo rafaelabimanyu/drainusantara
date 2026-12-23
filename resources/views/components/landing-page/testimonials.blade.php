@@ -29,9 +29,9 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0 items-stretch">
+             class="reveal-group flex md:grid md:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0 items-stretch">
             @foreach($displayStories as $story)
-                <div class="w-[85vw] sm:w-[350px] md:w-auto shrink-0 snap-center bg-slate-50/70 hover:bg-white rounded-xl p-6 sm:p-7 border border-slate-200/90 hover:border-slate-300 transition-all flex flex-col justify-between shadow-2xs card-lift reveal-soft stagger-{{ ($loop->iteration % 3) + 1 }}">
+                <div class="w-[85vw] sm:w-[350px] md:w-auto shrink-0 snap-center bg-slate-50/70 hover:bg-white rounded-xl p-6 sm:p-7 border border-slate-200/90 flex flex-col justify-between shadow-2xs card-lift">
                     <div>
                         <div role="img" class="flex items-center gap-1 mb-4 text-amber-400" aria-label="Rating {{ $story->rating ?? 5 }} Bintang">
                             @for($s = 1; $s <= 5; $s++)

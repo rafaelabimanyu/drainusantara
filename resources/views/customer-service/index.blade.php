@@ -36,7 +36,7 @@
                     0856-0900-9009
                 </a>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    Siaga Senin hingga Minggu di Jabodetabek, Bandung Raya, Semarang, Demak, Bandar Lampung, dan Bali.
+                    Siaga Senin hingga Minggu di seluruh Pulau Jawa, Sumatera Utara (Medan), Bandar Lampung, dan Bali.
                 </p>
             </div>
         </div>

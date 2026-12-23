@@ -11,7 +11,6 @@ use App\Http\Controllers\CoverageAreaController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\Pages;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ReviewController;

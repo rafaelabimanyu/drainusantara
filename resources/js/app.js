@@ -83,31 +83,16 @@ Alpine.data('layoutData', () => ({
     whatsappNumber: window.__DRAINUSANTARA_WA__ || '6285609009009',
     contextualWaMsg: window.__DRAINUSANTARA_CONTEXTUAL_WA_MSG__ || 'Halo Admin Drainusantara, saluran air di rumah saya sedang mampet. Mohon info teknisi terdekat.',
     contextualWaUrl: window.__DRAINUSANTARA_DYNAMIC_WA_URL__ || 'https://wa.me/6285609009009',
-    _cachedAreas: null,
-    get areas() {
-        if (!this._cachedAreas) {
-            const el = document.getElementById('drainusantara-areas-data');
-            if (el && el.textContent) {
-                try {
-                    this._cachedAreas = JSON.parse(el.textContent);
-                } catch (e) {
-                    this._cachedAreas = [];
-                }
-            } else {
-                this._cachedAreas = window.__DRAINUSANTARA_AREAS__ || [];
-            }
-        }
-        return this._cachedAreas;
-    },
     filterArea(area) {
         const q = this.areaSearch.trim().toLowerCase();
         if (!q) {
-            return area.type === 'Provinsi' || area.type === 'Kota';
+            return ['Provinsi', 'Kota', 'Kota Administrasi', 'Kota & Kabupaten', 'Kabupaten'].includes(area.type);
         }
-        if (area.search && area.search.includes(q)) {
+        const haystack = `${area.search || ''} ${area.name || ''} ${area.subtitle || ''}`.toLowerCase();
+        if (haystack.includes(q)) {
             return true;
         }
-        if (area.type === 'Kecamatan' && q.length >= 3 && q.includes(area.search)) {
+        if (area.type === 'Kecamatan' && q.length >= 3 && area.search && q.includes(area.search)) {
             return true;
         }
         return false;

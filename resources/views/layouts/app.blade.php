@@ -112,9 +112,16 @@
 
     <noscript>
         <style>
-            .reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in {
+            .reveal-soft, .reveal-fade, .reveal-scale, .reveal-group > *, .fade-up, .fade-in, .zoom-in {
                 opacity: 1 !important;
                 transform: none !important;
+            }
+            .faq-panel {
+                grid-template-rows: 1fr !important;
+                opacity: 1 !important;
+            }
+            .faq-panel-inner {
+                visibility: visible !important;
             }
         </style>
     </noscript>
@@ -122,14 +129,9 @@
     <style>
         [x-cloak] { display: none !important; }
         dialog:not([open]) { display: none !important; }
-
         @media (prefers-reduced-motion: reduce) {
-            .reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in, .card-lift, .btn-press, .mobile-nav-dock {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-                animation: none !important;
-            }
+            html { scroll-behavior: auto; }
+            .reveal-soft, .reveal-fade, .reveal-scale, .reveal-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
     </style>
 
@@ -168,10 +170,12 @@
 
     @stack('scripts')
 
-    <!-- Scroll Visibility Observer (Progressive Enhancement & Safe Fallback) -->
+    <!-- Scroll Visibility Observer (Progressive Enhancement, No Premature Timer) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const animatedElements = document.querySelectorAll('.reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in');
+            const animatedElements = Array.from(
+                document.querySelectorAll('.reveal-soft, .reveal-fade, .reveal-scale, .reveal-group, .fade-up, .fade-in, .zoom-in')
+            );
             const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             if (prefersReduced || !('IntersectionObserver' in window) || animatedElements.length === 0) {
@@ -179,26 +183,30 @@
                 return;
             }
 
-            const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
-            animatedElements.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < viewportHeight * 0.95) {
-                    el.classList.add('is-visible');
-                }
-            });
+            const revealInOrAboveViewport = () => {
+                const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
+                animatedElements.forEach(el => {
+                    if (el.classList.contains('is-visible')) return;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < viewportHeight * 0.92) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            };
 
+            revealInOrAboveViewport();
             document.documentElement.classList.add('js-reveal-ready');
 
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
                         entry.target.classList.add('is-visible');
                         obs.unobserve(entry.target);
                     }
                 });
             }, {
                 root: null,
-                rootMargin: '0px 0px -20px 0px',
+                rootMargin: '0px 0px -48px 0px',
                 threshold: 0.01
             });
 
@@ -208,10 +216,8 @@
                 }
             });
 
-            // Safety fallback so automated crawlers and fast scrollers never get stuck invisible
-            setTimeout(() => {
-                animatedElements.forEach(el => el.classList.add('is-visible'));
-            }, 1500);
+            window.addEventListener('hashchange', revealInOrAboveViewport, { passive: true });
+            window.addEventListener('pageshow', revealInOrAboveViewport, { passive: true });
         });
     </script>
 </body>

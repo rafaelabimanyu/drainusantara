@@ -96,59 +96,17 @@
         </div>
     </header>
 
-    <!-- 2. FOTO DOKUMENTASI (BEFORE-AFTER ATAU SINGLE FOTO CMS) -->
+    <!-- 2. FOTO DOKUMENTASI (BEFORE-AFTER INTERAKTIF ATAU SINGLE FOTO CMS) -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10" aria-label="Foto Dokumentasi Pengerjaan">
         @if($caseStudy->hasBeforeAfter())
-            <!-- JIKA ADA FOTO BEFORE & AFTER: TAMPILKAN KOMPARASI 2 KOLOM -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Kiri: Foto Sebelum -->
-                <div class="relative rounded-lg border border-slate-200 overflow-hidden bg-slate-900 shadow-2xs group cursor-zoom-in"
-                     onclick="if(window.__openLightbox){window.__openLightbox('{{ $caseStudy->before_image }}', 'Kondisi Awal (Tersumbat) - {{ addslashes($caseStudy->title) }}');}"
-                     title="Klik untuk memperbesar foto kondisi awal">
-                    <span class="absolute top-3 left-3 z-10 text-[11px] font-bold uppercase tracking-wider bg-rose-900/90 text-white px-2.5 py-1 rounded-sm shadow-xs">
-                        Kondisi Awal (Tersumbat)
-                    </span>
-                    <img src="{{ $caseStudy->before_image }}" 
-                         alt="Foto sebelum pengerjaan: {{ !empty($problemTypes) ? implode(', ', $problemTypes) : 'kendala saluran pipa mampet' }} di {{ $caseStudy->location ?: 'lokasi kerja' }}"
-                         width="800" 
-                         height="600" 
-                         loading="eager" 
-                         decoding="async" 
-                         class="object-cover w-full aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-300">
-                    <div class="absolute bottom-12 right-3 z-10 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-semibold px-2.5 py-1 rounded-md border border-white/20 flex items-center gap-1 shadow-xs pointer-events-none">
-                        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
-                        <span>Perbesar</span>
-                    </div>
-                    <div class="bg-white px-3.5 py-2.5 border-t border-slate-200 text-xs text-slate-700 flex items-center justify-between">
-                        <span class="font-medium text-slate-800">Titik Masalah: {{ $caseStudy->drain_type ?: (!empty($problemTypes) ? implode(', ', $problemTypes) : 'Saluran Pipa') }}</span>
-                        <span class="text-rose-700 font-bold">Mampet Total</span>
-                    </div>
-                </div>
-
-                <!-- Kanan: Foto Sesudah -->
-                <div class="relative rounded-lg border border-slate-200 overflow-hidden bg-slate-900 shadow-2xs group cursor-zoom-in"
-                     onclick="if(window.__openLightbox){window.__openLightbox('{{ $caseStudy->after_image }}', 'Hasil Akhir (Lancar) - {{ addslashes($caseStudy->title) }}');}"
-                     title="Klik untuk memperbesar foto hasil akhir">
-                    <span class="absolute top-3 left-3 z-10 text-[11px] font-bold uppercase tracking-wider bg-emerald-900/90 text-white px-2.5 py-1 rounded-sm shadow-xs">
-                        Hasil Akhir (Lancar)
-                    </span>
-                    <img src="{{ $caseStudy->after_image }}" 
-                         alt="Foto sesudah pengerjaan: saluran lancar tuntas di {{ $caseStudy->location ?: 'lokasi kerja' }}"
-                         width="800" 
-                         height="600" 
-                         loading="lazy" 
-                         decoding="async" 
-                         class="object-cover w-full aspect-[4/3] group-hover:scale-[1.02] transition-transform duration-300">
-                    <div class="absolute bottom-12 right-3 z-10 bg-slate-900/80 backdrop-blur-xs text-white text-[10px] font-semibold px-2.5 py-1 rounded-md border border-white/20 flex items-center gap-1 shadow-xs pointer-events-none">
-                        <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
-                        <span>Perbesar</span>
-                    </div>
-                    <div class="bg-white px-3.5 py-2.5 border-t border-slate-200 text-xs text-slate-700 flex items-center justify-between">
-                        <span class="font-medium text-slate-800">Metode: {{ $caseStudy->method ?: 'Spiral Rotary Ridgid' }}</span>
-                        <span class="text-emerald-700 font-bold">Aliran Air Lancar 100%</span>
-                    </div>
-                </div>
-            </div>
+            <x-media.before-after-slider
+                :before-image="$caseStudy->before_image"
+                :after-image="$caseStudy->after_image"
+                :title="$caseStudy->title"
+                :drain-type="$caseStudy->drain_type ?: (!empty($problemTypes) ? implode(', ', $problemTypes) : 'Saluran Pipa')"
+                :method="$caseStudy->method ?: 'Spiral Rotary Ridgid'"
+                :location="$caseStudy->location ?: 'lokasi kerja'"
+            />
         @elseif($caseStudy->main_image)
             <!-- JIKA TIDAK ADA BEFORE-AFTER: TAMPILKAN 1 FOTO UTAMA CMS SECARA TERPUSAT -->
             <div class="max-w-4xl mx-auto">

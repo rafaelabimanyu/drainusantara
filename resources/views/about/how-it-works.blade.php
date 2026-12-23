@@ -31,13 +31,77 @@
             </p>
         </div>
 
-        <!-- 5 Steps List (Fully Responsive Vertical Stack & Step Flow) -->
-        <div class="relative max-w-4xl mx-auto">
-            <div class="space-y-4 sm:space-y-6">
+        <!-- 5 Steps List with Scroll-Progress Water-Flow Pipeline -->
+        <div class="relative max-w-4xl mx-auto"
+             x-data="{
+                progress: 0.2,
+                activeStep: 1,
+                rafId: null,
+                reducedMotion: false,
+                init() {
+                    this.reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (this.reducedMotion) {
+                        this.progress = 1;
+                        this.activeStep = 5;
+                        return;
+                    }
+                    this.updateFlow();
+                },
+                scheduleUpdate() {
+                    if (this.reducedMotion || this.rafId) return;
+                    this.rafId = window.requestAnimationFrame(() => {
+                        this.rafId = null;
+                        this.updateFlow();
+                    });
+                },
+                updateFlow() {
+                    const container = this.$refs.pipelineContainer;
+                    if (!container) return;
+                    const rect = container.getBoundingClientRect();
+                    const anchor = window.innerHeight * 0.62;
+                    const raw = (anchor - rect.top) / Math.max(1, rect.height);
+                    this.progress = Math.max(0.08, Math.min(1, raw));
+
+                    const steps = container.querySelectorAll('[data-pipeline-step]');
+                    let current = 1;
+                    steps.forEach((stepEl) => {
+                        const sRect = stepEl.getBoundingClientRect();
+                        if (sRect.top <= anchor) {
+                            current = Number(stepEl.dataset.pipelineStep) || current;
+                        }
+                    });
+                    this.activeStep = current;
+                }
+             }"
+             x-ref="pipelineContainer"
+             @scroll.window.passive="scheduleUpdate()"
+             @resize.window.passive="scheduleUpdate()">
+
+            <!-- Mobile Pipeline Progress Header -->
+            <div class="sm:hidden mb-4 p-3 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-3">
+                <span class="text-xs font-bold text-slate-700 shrink-0">Alur Tahapan: <span class="text-sky-800" x-text="'0' + activeStep">01</span> / 05</span>
+                <div class="flex-1 h-1.5 rounded-full pipeline-rail overflow-hidden" aria-hidden="true">
+                    <div class="h-full w-full pipeline-fill-x" :style="'transform: scaleX(' + progress + ')'"></div>
+                </div>
+            </div>
+
+            <!-- Desktop Vertical Pipeline Track -->
+            <div class="hidden sm:block absolute left-6 top-8 bottom-8 w-1 rounded-full pipeline-rail overflow-hidden pointer-events-none" aria-hidden="true">
+                <div class="w-full h-full pipeline-fill" :style="'transform: scaleY(' + progress + ')'"></div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6 sm:pl-14">
                 
                 <!-- Step 1 -->
-                <div id="langkah-1" class="scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start hover:border-sky-300 transition-colors">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-900 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                <div id="langkah-1"
+                     data-pipeline-step="1"
+                     :class="activeStep >= 1 ? 'border-sky-300' : 'border-slate-200'"
+                     class="relative scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start transition-colors">
+                    <span class="hidden sm:block absolute -left-9 top-9 w-3.5 h-3.5 rounded-full border-2 border-white transition-colors"
+                          :class="activeStep >= 1 ? 'bg-sky-600' : 'bg-slate-300'"
+                          aria-hidden="true"></span>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs transition-colors"
+                         :class="activeStep >= 1 ? 'bg-sky-700' : 'bg-slate-900'">
                         01
                     </div>
                     <div class="flex-1 space-y-2">
@@ -54,8 +118,15 @@
                 </div>
 
                 <!-- Step 2 -->
-                <div id="langkah-2" class="scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start hover:border-sky-300 transition-colors">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-900 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                <div id="langkah-2"
+                     data-pipeline-step="2"
+                     :class="activeStep >= 2 ? 'border-sky-300' : 'border-slate-200'"
+                     class="relative scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start transition-colors">
+                    <span class="hidden sm:block absolute -left-9 top-9 w-3.5 h-3.5 rounded-full border-2 border-white transition-colors"
+                          :class="activeStep >= 2 ? 'bg-sky-600' : 'bg-slate-300'"
+                          aria-hidden="true"></span>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs transition-colors"
+                         :class="activeStep >= 2 ? 'bg-sky-700' : 'bg-slate-900'">
                         02
                     </div>
                     <div class="flex-1 space-y-2">
@@ -72,8 +143,15 @@
                 </div>
 
                 <!-- Step 3 -->
-                <div id="langkah-3" class="scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start hover:border-sky-300 transition-colors">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-900 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                <div id="langkah-3"
+                     data-pipeline-step="3"
+                     :class="activeStep >= 3 ? 'border-sky-300' : 'border-slate-200'"
+                     class="relative scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start transition-colors">
+                    <span class="hidden sm:block absolute -left-9 top-9 w-3.5 h-3.5 rounded-full border-2 border-white transition-colors"
+                          :class="activeStep >= 3 ? 'bg-sky-600' : 'bg-slate-300'"
+                          aria-hidden="true"></span>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs transition-colors"
+                         :class="activeStep >= 3 ? 'bg-sky-700' : 'bg-slate-900'">
                         03
                     </div>
                     <div class="flex-1 space-y-2">
@@ -90,8 +168,15 @@
                 </div>
 
                 <!-- Step 4 -->
-                <div id="langkah-4" class="scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start hover:border-sky-300 transition-colors">
-                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-slate-900 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
+                <div id="langkah-4"
+                     data-pipeline-step="4"
+                     :class="activeStep >= 4 ? 'border-emerald-300' : 'border-slate-200'"
+                     class="relative scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start transition-colors">
+                    <span class="hidden sm:block absolute -left-9 top-9 w-3.5 h-3.5 rounded-full border-2 border-white transition-colors"
+                          :class="activeStep >= 4 ? 'bg-emerald-600' : 'bg-slate-300'"
+                          aria-hidden="true"></span>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs transition-colors"
+                         :class="activeStep >= 4 ? 'bg-emerald-700' : 'bg-slate-900'">
                         04
                     </div>
                     <div class="flex-1 space-y-2">
@@ -108,7 +193,13 @@
                 </div>
 
                 <!-- Step 5 -->
-                <div id="langkah-5" class="scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border border-slate-200 shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start hover:border-emerald-300 transition-colors">
+                <div id="langkah-5"
+                     data-pipeline-step="5"
+                     :class="activeStep >= 5 ? 'border-emerald-300' : 'border-slate-200'"
+                     class="relative scroll-mt-24 bg-white p-5 sm:p-7 rounded-xl border shadow-2xs flex flex-col sm:flex-row gap-4 sm:gap-6 items-start transition-colors">
+                    <span class="hidden sm:block absolute -left-9 top-9 w-3.5 h-3.5 rounded-full border-2 border-white transition-colors"
+                          :class="activeStep >= 5 ? 'bg-emerald-600' : 'bg-slate-300'"
+                          aria-hidden="true"></span>
                     <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-lg bg-emerald-700 text-white font-extrabold text-base sm:text-lg flex items-center justify-center shrink-0 shadow-2xs">
                         05
                     </div>

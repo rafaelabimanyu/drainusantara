@@ -1033,6 +1033,7 @@ class CoverageArea extends Model
                         'meta_description' => "Jasa pipa mampet wastafel, toilet, & talang air di {$district}, {$cityName}. Tanpa bongkar keramik pakai spiral baja, respons chat via WhatsApp & garansi 30 hari.",
                         'content' => "Layanan penanganan saluran pipa mampet berstandar profesional di area {$district}, {$cityName} dan sekitarnya. Teknisi siaga berbekal mesin rotary spiral elektrik tanpa bongkar ubin.",
                         'is_active' => true,
+                        'is_priority' => ! RegionService::isTieredSecondaryCity($citySlug),
                     ]);
 
                     $created++;

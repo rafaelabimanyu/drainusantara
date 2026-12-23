@@ -31,12 +31,16 @@ Drainusantara (beroperasi di bawah badan hukum resmi PT Jawa Jaya Rooter) adalah
 - **Batas Bahan:** 100% bebas bahan kimia korosif / soda api (aman untuk instalasi pipa PVC jangka panjang).
 
 ## Area Jangkauan Resmi (Geotargeting)
-Melayani cakupan rumah tinggal (residensial), ruko, restoran komersial, gedung perkantoran, dan industri di wilayah:
-- **Jabodetabek:** DKI Jakarta (Jakarta Selatan, Timur, Barat, Pusat, Utara), Bogor, Depok & Cinere, Tangerang Kota, Tangerang Selatan / BSD, Bekasi & Cikarang.
-- **Bandung Raya:** Kota Bandung, Kota Cimahi, dan sekitarnya.
-- **Jawa Tengah:** Kota Semarang, Kabupaten Demak, dan koridor pesisir Pantura.
-- **Lampung:** Kota Bandar Lampung dan sekitarnya.
-- **Bali:** Kota Denpasar, Kabupaten Badung (Kuta, Seminyak, Canggu), Gianyar (Ubud), Tabanan, dan sekitarnya.
+Melayani cakupan rumah tinggal (residensial), ruko, restoran komersial, gedung perkantoran, dan industri di 9 Provinsi & 162 Kota/Kabupaten (6 Provinsi Pulau Jawa penuh, Sumatera Utara penuh, Lampung, dan Bali):
+- **DKI Jakarta (6 wilayah):** Jakarta Selatan, Jakarta Timur, Jakarta Barat, Jakarta Pusat, Jakarta Utara, dan Kepulauan Seribu.
+- **Banten (8 wilayah):** Tangerang Kota (13 kecamatan penuh), Tangerang Selatan (BSD & Bintaro), Kabupaten Tangerang, Kota & Kabupaten Serang, Cilegon, Lebak, dan Pandeglang.
+- **Jawa Barat (27 wilayah):** Bogor (6 kecamatan Kota Bogor + Cibinong/Sentul), Kabupaten Bogor, Depok & Cinere (11 kecamatan penuh), Bekasi & Cikarang (12 kecamatan Kota Bekasi + koridor Cikarang), Kabupaten Bekasi, Kota & Kabupaten Bandung, Cimahi, Bandung Barat, Karawang, Cirebon, dan seluruh kota/kabupaten Jawa Barat.
+- **Jawa Tengah (35 wilayah):** Kota & Kabupaten Semarang, Demak, Surakarta (Solo), Magelang, Banyumas (Purwokerto), Kudus, Tegal, Pekalongan, Salatiga, dan seluruh kota/kabupaten Jawa Tengah.
+- **D.I. Yogyakarta (5 wilayah):** Kota Yogyakarta (14 kemantren penuh), Sleman, Bantul, Kulon Progo, dan Gunungkidul.
+- **Jawa Timur (38 wilayah):** Surabaya (31 kecamatan penuh), Sidoarjo, Gresik, Kota & Kabupaten Malang, Batu, Kediri, Mojokerto, Madiun, Pasuruan, Probolinggo, Jember, Banyuwangi, hingga 4 kabupaten Madura.
+- **Sumatera Utara (33 wilayah):** Kota Medan (21 kecamatan penuh), Kabupaten Deli Serdang, Kota Binjai, Kota Pematangsiantar, Kota Tebing Tinggi, Karo (Kabanjahe/Berastagi), Serdang Bedagai, Langkat, Asahan, Simalungun, Toba, Samosir, Tapanuli, Labuhanbatu, hingga Kepulauan Nias.
+- **Lampung (1 wilayah):** Kota Bandar Lampung dan sekitarnya.
+- **Bali (9 wilayah):** Kota Denpasar, Kabupaten Badung (Kuta, Seminyak, Canggu), Gianyar (Ubud), Tabanan, Buleleng, Bangli, Klungkung, Karangasem, dan Jembrana.
 
 ## Kontak Darurat & Lokasi
 - **Reservasi WhatsApp (24/7):** https://wa.me/{{ $whatsappNumber }}

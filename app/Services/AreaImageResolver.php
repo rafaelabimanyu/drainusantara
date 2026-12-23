@@ -251,6 +251,9 @@ class AreaImageResolver
             'jakarta', 'dki' => 'dki-jakarta',
             'jabar' => 'jawa-barat',
             'jateng' => 'jawa-tengah',
+            'diy', 'jogja' => 'di-yogyakarta',
+            'jatim' => 'jawa-timur',
+            'sumut' => 'sumatera-utara',
             default => $slug,
         };
     }
