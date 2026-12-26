@@ -152,7 +152,7 @@
                         <div class="relative aspect-[16/10] bg-slate-900 rounded-lg overflow-hidden border border-slate-200 mb-6 group">
                             <a href="{{ route('equipment.show', 'mesin-rooter-ridgid-k-50-cable-spiral') }}" class="block w-full h-full">
                                 <img 
-                                    src="{{ asset('assets/TOOLKIT/mesin-spiral-rotary.webp') }}" 
+                                    src="{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}" 
                                     alt="Mesin Drain Rooter Spiral Baja Rotary Ridgid K-50 &amp; K-60" 
                                     width="800" 
                                     height="500" 
@@ -210,7 +210,7 @@
                         <div class="relative aspect-[16/10] bg-slate-900 rounded-lg overflow-hidden border border-slate-200 mb-6 group">
                             <a href="{{ route('equipment.show', 'inspeksi-kamera-cctv-pipa-saluran') }}" class="block w-full h-full">
                                 <img 
-                                    src="{{ asset('assets/TOOLKIT/kamera-cctv-pipa.webp') }}" 
+                                    src="{{ asset('assets/TOOLKIT/inspeksi-cctv-set-lengkap-drainusantara.webp') }}" 
                                     alt="Kamera Inspeksi Endoskopi CCTV Pipa IP68 30 Meter" 
                                     width="800" 
                                     height="500" 
@@ -268,7 +268,7 @@
                         <div class="relative aspect-[16/10] bg-slate-900 rounded-lg overflow-hidden border border-slate-200 mb-6 group">
                             <a href="{{ route('equipment.show', 'high-pressure-hydro-jetting-unit') }}" class="block w-full h-full">
                                 <img 
-                                    src="{{ asset('assets/TOOLKIT/hydro-jetting.webp') }}" 
+                                    src="{{ asset('assets/TOOLKIT/hydro-jetting-high-pressure-hose.webp') }}" 
                                     alt="Unit High Pressure Hydro Jetting Drainusantara" 
                                     width="800" 
                                     height="500" 

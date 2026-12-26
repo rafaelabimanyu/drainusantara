@@ -52,6 +52,10 @@ final class MediaLifecycle
         'assets/TOOLKIT/kamera-cctv-pipa.webp',
         'assets/TOOLKIT/hydro-jetting.webp',
         'assets/TOOLKIT/cutter-mata-spiral.webp',
+        'assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp',
+        'assets/TOOLKIT/inspeksi-cctv-set-lengkap-drainusantara.webp',
+        'assets/TOOLKIT/hydro-jetting-high-pressure-hose.webp',
+        'assets/TOOLKIT/mata-pisau-cutter-head-spiral-baja.webp',
     ];
 
     private array $uploads = [];

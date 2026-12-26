@@ -20,7 +20,7 @@ class EquipmentSeeder extends Seeder
                 'slug' => 'mesin-drain-rooter-spiral-baja-rotary-ridgid-k-50-k-60',
                 'category' => 'Mesin Utama',
                 'badge' => '100% Mekanis',
-                'image' => '/assets/TOOLKIT/mesin-spiral-rotary.webp',
+                'image' => '/assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp',
                 'short_description' => 'Kabel spiral lentur berinti baja karbon berputar 400 RPM untuk meluncur di leher angsa dan mengikis endapan tanpa merusak pipa.',
                 'description' => "Mesin drain cleaner Ridgid K-50 & K-60 merupakan tulang punggung armada Drainusantara untuk penanganan saluran pipa mampet residensial dan komersial. Beroperasi secara mekanis murni tanpa bahan kimia soda api, mesin ini memutar kabel spiral baja karbon berkecepatan 400 RPM dengan torsi adaptif.\n\nKabel spiral lentur mampu meluncur mulus melewati sambungan belokan leher angsa (sifon P-trap) dan elbow 90 derajat tanpa mengikis atau melubangi dinding pipa PVC. Putaran spiral efektif mengikis kerak lemak beku, merajut dan menarik keluar gumpalan rambut, serta menghancurkan endapan sisa makanan hingga diameter pipa kembali ke kapasitas aliran optimal 100%.",
                 'specs' => [
@@ -52,7 +52,7 @@ class EquipmentSeeder extends Seeder
                 'slug' => 'kamera-cctv-endoskopi-pipa-ip68-30-meter',
                 'category' => 'Diagnosis Visual',
                 'badge' => 'Diagnosis Visual',
-                'image' => '/assets/TOOLKIT/kamera-cctv-pipa.webp',
+                'image' => '/assets/TOOLKIT/inspeksi-cctv-set-lengkap-drainusantara.webp',
                 'short_description' => 'Unit kamera industri tahan air beresolusi tinggi dengan lampu LED sorot adjustable dan kabel dorong fleksibel kaku untuk melihat langsung kondisi dalam pipa.',
                 'description' => "Kamera Endoskopi CCTV Pipa IP68 30M adalah instrumen diagnostik visual presisi tinggi milik Drainusantara untuk menginvestigasi saluran pipa air kotor yang sering mampet berulang tanpa harus menebak titik kerusakan.\n\nKepala kamera berukuran ringkas dilengkapi sensor HD 1080P, lensa safir anti-gores, dan 12 titik LED sorot tahan air. Terhubung ke kabel dorong fiberglass 30 meter yang kaku namun lentur, kamera ini mampu masuk ke dalam pipa diameter 2 hingga 8 inci dan menampilkan rekaman realtime pada monitor kontrol LCD.",
                 'specs' => [
@@ -83,7 +83,7 @@ class EquipmentSeeder extends Seeder
                 'slug' => 'unit-pembersih-saluran-high-pressure-hydro-jetting',
                 'category' => 'Hydro Jetting',
                 'badge' => 'Tekanan Tinggi',
-                'image' => '/assets/TOOLKIT/hydro-jetting.webp',
+                'image' => '/assets/TOOLKIT/hydro-jetting-high-pressure-hose.webp',
                 'short_description' => 'Semburan air bertekanan tinggi 100-200 bar untuk mengikis dan membilas tumpukan minyak beku, kerak lumpur, dan lemak pada restoran dan industri.',
                 'description' => "Unit High-Pressure Hydro Jetting Drainusantara dirancang khusus untuk pencucian saluran pipa berskala berat pada restoran, food court, ruko, dan pabrik pengolahan makanan. Menggunakan prinsip semburan air mikro bertekanan variabel 100 hingga 200 bar.\n\nNozel jetting khusus memiliki semburan maju untuk menembus sumbatan dan semburan mundur berkecepatan tinggi yang mendorong selang maju sekaligus membilas bersih kerak lemak padat, lumpur semen, dan residu kimiawi hingga ke dinding pipa PVC.",
                 'specs' => [
@@ -114,7 +114,7 @@ class EquipmentSeeder extends Seeder
                 'slug' => 'set-4-jenis-mata-pemotong-spiral-baja-modular',
                 'category' => 'Mata Cutter',
                 'badge' => '4 Tipe Cutter',
-                'image' => '/assets/TOOLKIT/cutter-mata-spiral.webp',
+                'image' => '/assets/TOOLKIT/mata-pisau-cutter-head-spiral-baja.webp',
                 'short_description' => '4 mata cutter baja karbon tempa khusus: Bulb Auger (rambut/tisu), Grease Cutter (lemak), Spade Cutter (kerak lumpur), dan Sawtooth Root Cutter (akar).',
                 'description' => "Set Mata Pemotong Spiral Baja Modular Drainusantara terdiri dari 4 varian kepala cutter baja karbon tempa berdesain khusus. Setiap kepala pisau memiliki geometri unik untuk menghadapi jenis sumbatan spesifik tanpa risiko merusak dinding bagian dalam pipa paralon.\n\nDipasang pada ujung kabel spiral Ridgid dengan sistem pengunci quick-connect berpegas ganda, mata pisau berputar dengan kecepatan tinggi untuk melilit rambut, mengikis lemak membandel, meratakan semen lunak, hingga memotong akar pohon yang menerobos ke dalam pipa.",
                 'specs' => [

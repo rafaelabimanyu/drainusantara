@@ -199,7 +199,7 @@
                         <div class="border border-slate-200 rounded-lg p-3 bg-slate-50 flex flex-col justify-between">
                             <div>
                                 <div class="aspect-16/10 rounded overflow-hidden bg-slate-900 mb-2.5">
-                                    <img src="{{ $case->after_image ?: ($case->image ?: asset('assets/TOOLKIT/mesin-spiral-rotary.webp')) }}" 
+                                    <img src="{{ $case->after_image ?: ($case->image ?: asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp')) }}" 
                                          alt="{{ $case->title }}" 
                                          width="400" 
                                          height="250" 

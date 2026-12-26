@@ -60,6 +60,9 @@ return new class extends Migration
             if (Schema::hasIndex('coverage_areas', ['is_active'])) {
                 $table->dropIndex(['is_active']);
             }
+            if (Schema::hasIndex('coverage_areas', ['type'])) {
+                $table->dropIndex(['type']);
+            }
         });
 
         Schema::table('portfolios', function (Blueprint $table) {
