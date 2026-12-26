@@ -155,7 +155,7 @@
 
     <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
         <p>
-            Biaya final disepakati di awal sebelum tindakan sesuai panjang jalur &amp; tingkat sumbatan. Untuk korporat/B2B tersedia jadwal <em>after-hours</em>, SPK, BAPP, serta e-Faktur PPN 11% (PT Jawa Jaya Rooter).
+            Biaya final disepakati di awal sebelum tindakan sesuai panjang jalur &amp; tingkat sumbatan. Untuk korporat/B2B tersedia jadwal <em>after-hours</em>, SPK, BAPP, serta e-Faktur PPN 11% (PT Jawa Jaya Group).
         </p>
         <a href="{{ route('about.warranty') }}" class="font-bold text-sky-700 hover:text-sky-900 shrink-0 underline">
             Baca Ketentuan Garansi 30 Hari

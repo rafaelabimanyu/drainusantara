@@ -235,7 +235,7 @@
                         Uji Alir Debit Air Penuh (Full Flow Test)
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                        Pengujian penggelontoran air volume tinggi selama 5 hingga 10 menit secara terus menerus disaksikan langsung oleh pelanggan untuk memastikan tidak ada backflow (air meluap balik) dan vortex pusaran air di mulut pipa berjalan lancar.
+                        Pengujian penggelontoran air volume tinggi secara terus menerus hingga air terbukti mengalir tuntas, disaksikan langsung oleh pelanggan untuk memastikan tidak ada backflow (air meluap balik) dan vortex pusaran air di mulut pipa berjalan lancar.
                     </p>
                 </div>
               

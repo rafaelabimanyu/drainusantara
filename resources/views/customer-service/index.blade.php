@@ -4,7 +4,7 @@
 <section class="relative bg-slate-900 text-white border-b border-slate-800 overflow-hidden pt-7 pb-16 sm:pt-14 sm:pb-24">
     <div class="absolute inset-0 z-0 pointer-events-none">
         <img src="{{ asset('assets/banner/hero-profil-perusahaan-drainusantara.webp') }}"
-             alt="Tim teknisi resmi Drainusantara PT Jawa Jaya Rooter"
+             alt="Tim teknisi resmi Drainusantara PT Jawa Jaya Group"
              width="1920"
              height="960"
              loading="eager"
@@ -26,7 +26,7 @@
                     Pusat Customer Service Resmi Drainusantara
                 </h1>
                 <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-                    Pilih meja layanan sesuai kanal media sosial yang Anda kunjungi. Seluruh jalur terhubung ke operator resmi PT Jawa Jaya Rooter dengan nomor tunggal 0856-0900-9009, kebijakan No Cure No Pay, dan garansi tertulis 30 hari kalender.
+                    Pilih meja layanan sesuai kanal media sosial yang Anda kunjungi. Seluruh jalur terhubung ke operator resmi PT Jawa Jaya Group dengan nomor tunggal 0856-0900-9009, kebijakan No Cure No Pay, dan garansi tertulis 30 hari kalender.
                 </p>
             </div>
 
@@ -182,7 +182,7 @@
         <div class="lg:col-span-5">
             <div class="rounded-lg overflow-hidden border border-slate-700 bg-slate-950 aspect-[16/10]">
                 <img src="{{ asset('assets/banner/hero-k3-drainusantara.webp') }}"
-                     alt="Standar SOP K3 teknisi berseragam resmi PT Jawa Jaya Rooter"
+                     alt="Standar SOP K3 teknisi berseragam resmi PT Jawa Jaya Group"
                      width="800"
                      height="500"
                      loading="lazy"
@@ -197,7 +197,7 @@
                     Standar Verifikasi Akun &amp; Teknisi Resmi
                 </h2>
                 <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Pastikan Anda hanya bertransaksi dengan saluran komunikasi resmi PT Jawa Jaya Rooter sebelum teknisi berangkat ke lokasi.
+                    Pastikan Anda hanya bertransaksi dengan saluran komunikasi resmi PT Jawa Jaya Group sebelum teknisi berangkat ke lokasi.
                 </p>
             </div>
 
@@ -229,7 +229,7 @@
                         <span class="w-8 h-8 rounded-md bg-sky-950 border border-sky-700 text-sky-300 font-bold text-xs flex items-center justify-center shrink-0">03</span>
                         <div class="min-w-0">
                             <h3 class="text-sm sm:text-base font-bold text-white">Lancar Baru Bayar &amp; Nota Garansi 30 Hari</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Pembayaran dilakukan setelah aliran pipa teruji lancar bersama pelanggan, lengkap dengan bukti nota garansi PT Jawa Jaya Rooter.</p>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">Pembayaran dilakukan setelah aliran pipa teruji lancar bersama pelanggan, lengkap dengan bukti nota garansi PT Jawa Jaya Group.</p>
                         </div>
                     </div>
                 </div>

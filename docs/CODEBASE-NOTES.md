@@ -8,7 +8,7 @@ Hasil pembacaan dan pembaruan arsitektur kode (branch `ilham-dev`, update per No
 
 Bukan sekadar company profile biasa: mesin akuisisi lead lewat SEO lokal terstruktur + integrasi WhatsApp dinamis + Form Permohonan Kunjungan, dengan CMS buatan sendiri sebagai backend konten.
 
-- **Audiens:** Rumah tangga (darurat kloset, wastafel, pipa talang mampet) dan B2B (restoran, ruko, hotel, sentra kuliner, grease trap, butuh legalitas resmi & faktur pajak PT Jawa Jaya Rooter).
+- **Audiens:** Rumah tangga (darurat kloset, wastafel, pipa talang mampet) dan B2B (restoran, ruko, hotel, sentra kuliner, grease trap, butuh legalitas resmi & faktur pajak PT Jawa Jaya Group).
 - **Positioning:** Non-destructive engineering (tanpa bongkar keramik lantai), tanpa zat kimia/soda api korosif, mesin spiral rotary Ridgid baja lentur, inspeksi visual kamera endoskopi CCTV IP68 30 meter, garansi tertulis 30 hari kalender, no cure no pay.
 - **Konteks produk lengkap:** `PRODUCT.md`; sistem visual & standard UI: `DESIGN.md`; aturan anti-slop: `AGENTS.md`.
 
@@ -21,7 +21,7 @@ Bukan sekadar company profile biasa: mesin akuisisi lead lewat SEO lokal terstru
 Controller publik telah dipecah modular ke dalam namespace `App\Http\Controllers\Pages\*` (menggantikan monolitik `PageController` lama):
 - `HomeController`: Landing page beranda (`/`).
 - `AreaController`: Direktori hierarki wilayah (`/area`, `/area/provinsi/{province}`, `/area/{city}`, `/area/{city}/{district}`).
-- `AboutController`: Sub-page perusahaan (`/tentang-kami/*`: profil, holding PT Jawa Jaya Rooter, SOP K3, peralatan, garansi, FAQ).
+- `AboutController`: Sub-page perusahaan (`/tentang-kami/*`: profil, holding PT Jawa Jaya Group, SOP K3, peralatan, garansi, FAQ).
 - `ShowcaseController`: Dokumentasi hasil pengerjaan, studi kasus lapangan, dan kemitraan (`/galeri`, `/studi-kasus/{slug}`, `/kemitraan/{slug}`).
 - `ArticleController`: Pusat pengetahuan & edukasi pipa sanitasi (`/pengetahuan`, `/artikel/{slug}`).
 - `ContactController`: Halaman kontak resmi & submit form reservasi teknisi (`/kontak`).
@@ -80,7 +80,7 @@ Sumber data master: `App\Services\RegionService` mencakup **6 provinsi, 19 kota/
 
 ### B. Schema.org Rich Results
 - **Schema `Plumber` (LocalBusiness):**
-  - Memuat `name`, `url` kanonikal, `image` teknisi profesional, `telephone` E.164 (`+6285609009009`), `priceRange`, `openingHours` 24/7, `address` (`PostalAddress`), `geo` (`GeoCoordinates`), dan `parentOrganization` (PT JAWA JAYA ROOTER).
+  - Memuat `name`, `url` kanonikal, `image` teknisi profesional, `telephone` E.164 (`+6285609009009`), `priceRange`, `openingHours` 24/7, `address` (`PostalAddress`), `geo` (`GeoCoordinates`), dan `parentOrganization` (PT JAWA JAYA GROUP).
   - Dilengkapi **`aggregateRating`** (rating 4.9 dari ulasan riil) untuk memicu Google Rich Snippets (bintang emas ⭐⭐⭐⭐⭐ di SERP).
   - Dilengkapi `hasOfferCatalog` yang memetakan katalog spesialis pipa mampet.
 - **Schema Tambahan:** `BreadcrumbList` terstruktur di setiap halaman via `HasPageSeo::addBreadcrumb`, `Article` pada halaman edukasi sanitasi, `FAQPage` pada accordion tanya jawab, dan `WebSite` pada beranda.

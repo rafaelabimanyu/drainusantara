@@ -235,7 +235,7 @@ class ArticleController extends Controller
             'worksFor' => [
                 '@type' => 'Organization',
                 '@id' => url('/#organization'),
-                'name' => 'PT Jawa Jaya Rooter',
+                'name' => 'PT Jawa Jaya Group',
                 'url' => config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/',
             ],
         ], fn ($v) => $v !== null && $v !== '');
@@ -249,13 +249,13 @@ class ArticleController extends Controller
             'reviewedBy' => [
                 '@type' => 'Organization',
                 '@id' => url('/#organization'),
-                'name' => 'Tim Ahli Teknis Drainusantara (PT Jawa Jaya Rooter)',
+                'name' => 'Tim Ahli Teknis Drainusantara (PT Jawa Jaya Group)',
                 'url' => route('about.profile'),
             ],
             'publisher' => [
                 '@type' => 'Organization',
                 '@id' => url('/#organization'),
-                'name' => 'PT Jawa Jaya Rooter',
+                'name' => 'PT Jawa Jaya Group',
                 'url' => url('/'),
                 'logo' => [
                     '@type' => 'ImageObject',
@@ -394,7 +394,7 @@ class ArticleController extends Controller
 
         return [
             'name' => 'Wibowo Pratikno',
-            'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Rooter)',
+            'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Group)',
             'initials' => 'WP',
             'photo_url' => null,
             'profile_url' => route('about.profile'),

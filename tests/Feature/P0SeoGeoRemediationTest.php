@@ -124,8 +124,13 @@ class P0SeoGeoRemediationTest extends TestCase
 
     public function test_schema_excludes_fake_google_maps_cid_and_uses_holding_url_on_parent_organization(): void
     {
-        // Default config must not contain fake maps.google.com/?cid=drainusantara
-        $this->assertNull(config('services.company.google_maps_url'));
+        // Config (and its fallback in config/services.php) must never use fake maps.google.com/?cid=drainusantara
+        $mapsUrl = config('services.company.google_maps_url');
+        $this->assertStringNotContainsString('cid=drainusantara', (string) $mapsUrl);
+        $this->assertStringNotContainsString('cid=drainusantara', (string) file_get_contents(config_path('services.php')));
+        if ($mapsUrl !== null) {
+            $this->assertNotFalse(filter_var($mapsUrl, FILTER_VALIDATE_URL));
+        }
         $this->assertStringContainsString('jawajayagroup.co.id', (string) config('services.company.holding_url'));
 
         // HomeController renders sameAs without fake ?cid=drainusantara

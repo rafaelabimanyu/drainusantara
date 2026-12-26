@@ -189,7 +189,7 @@
                                     <span>Edit</span>
                                 </a>
 
-                                <form action="{{ route('admin.coverage-areas.destroy', $area) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus area {{ $displayName }}?');">
+                                <form action="{{ route('admin.coverage-areas.destroy', $area) }}" method="POST" class="inline-block" onsubmit="return confirm({{ \Illuminate\Support\Js::from("Apakah Anda yakin ingin menghapus area {$displayName}?") }});">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="inline-flex items-center gap-1 text-rose-700 hover:bg-rose-50 border border-rose-200 px-2 py-1 rounded-md transition-colors cursor-pointer">

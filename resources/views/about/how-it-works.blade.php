@@ -3,7 +3,7 @@
 @section('content')
 @php
     $whatsappNumber = config('app.whatsapp_number') ?: '6285609009009';
-    $howItWorksWaText = urlencode("Halo Admin PT JAWA JAYA ROOTER (Drainusantara), saya ingin menanyakan proses kerja dan pemesanan teknisi pelancar saluran tanpa bongkar.");
+    $howItWorksWaText = urlencode("Halo Admin PT JAWA JAYA GROUP (Drainusantara), saya ingin menanyakan proses kerja dan pemesanan teknisi pelancar saluran tanpa bongkar.");
     $howItWorksWaUrl = "https://wa.me/{$whatsappNumber}?text={$howItWorksWaText}";
 @endphp
 
@@ -11,7 +11,7 @@
     active-title="Cara Kerja & Proses"
     eyebrow="STANDAR OPERASIONAL NON-DESTRUKTIF"
     heading="Proses Kerja Pelancaran Pipa Tanpa Bongkar"
-    subheading="Drainusantara menerapkan metode rekayasa sanitasi mekanis modern di bawah PT JAWA JAYA ROOTER. Melalui 5 tahapan kerja sistematis, seluruh penyumbatan pipa dituntaskan langsung dari lubang saringan atau leher angsa eksisting tanpa membongkar keramik lantai dan 100% bebas dari bahan kimia korosif seperti soda api."
+    subheading="Drainusantara menerapkan metode rekayasa sanitasi mekanis modern di bawah PT JAWA JAYA GROUP. Melalui 5 tahapan kerja sistematis, seluruh penyumbatan pipa dituntaskan langsung dari lubang saringan atau leher angsa eksisting tanpa membongkar keramik lantai dan 100% bebas dari bahan kimia korosif seperti soda api."
     :bg-image="asset('assets/banner/hero-peralatan-drainusantara.webp')"
 />
 
@@ -211,7 +211,7 @@
                             <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md">Garansi Resmi</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Teknisi membersihkan dan mendisinfeksi area kerja pasca operasional sehingga ruangan kembali higienis dan rapi. Selanjutnya, tim menerbitkan dokumen Berita Acara Serah Terima (BAST) pekerjaan serta Surat Garansi Tertulis 30 Hari Kalender resmi dari PT JAWA JAYA ROOTER yang terdata di sistem pusat.
+                            Teknisi membersihkan dan mendisinfeksi area kerja pasca operasional sehingga ruangan kembali higienis dan rapi. Selanjutnya, tim menerbitkan dokumen Berita Acara Serah Terima (BAST) pekerjaan serta Surat Garansi Tertulis 30 Hari Kalender resmi dari PT JAWA JAYA GROUP yang terdata di sistem pusat.
                         </p>
                     </div>
                 </div>
@@ -288,19 +288,19 @@
 
 
 
-<!-- Section: CTA Dispatch PT JAWA JAYA ROOTER -->
+<!-- Section: CTA Dispatch PT JAWA JAYA GROUP -->
 <section id="cta-cara-kerja" class="py-14 lg:py-16 bg-slate-900 text-white relative overflow-hidden reveal-soft">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-2xl">
                 <p class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
-                    KONSULTASI &amp; DISPATCH RESMI PT JAWA JAYA ROOTER
+                    KONSULTASI &amp; DISPATCH RESMI PT JAWA JAYA GROUP
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                     Saluran Pipa Mampet? Panggil Teknisi Kami Sekarang
                 </h2>
                 <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-                    Jangan tunggu pipa meluap atau terlanjur rusak karena soda api. Tim teknisi Drainusantara dari PT JAWA JAYA ROOTER siap meluncur dari posko siaga terdekat ke lokasi Anda.
+                    Jangan tunggu pipa meluap atau terlanjur rusak karena soda api. Tim teknisi Drainusantara dari PT JAWA JAYA GROUP siap meluncur dari posko siaga terdekat ke lokasi Anda.
                 </p>
             </div>
             

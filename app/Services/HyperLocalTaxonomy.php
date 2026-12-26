@@ -89,7 +89,7 @@ class HyperLocalTaxonomy
             'problem_desc' => 'Aktivitas sanitasi dengan volume pemakaian sangat tinggi di kawasan niaga dan perkantoran [KECAMATAN], [KOTA] memicu penumpukan kerak asam urin (uric acid), puntung rokok, dan gumpalan tisu basah di saluran urinoir dan kloset gedung. Pada jalur pipa tegak (stack pipe) vertikal, kerak endapan mempersempit debit buangan antar lantai.',
             'problem_detail' => 'Masalah pipa di properti komersial membutuhkan standar penanganan profesional yang cepat, senyap, higienis, dan tidak mencemari aroma area kerja karyawan maupun lobi gedung.',
             'dispatch_desc' => 'Armada servis siaga prioritas siap meluncur secepatnya ke lobi perkantoran atau ruko bisnis [KECAMATAN] dengan SOP berpakaian rapi dan mengenakan APD higienis.',
-            'dispatch_detail' => 'Dukungan administrasi korporat lengkap: invoice resmi, faktur pajak PT Jawa Jaya Rooter, dan nota garansi tertulis.',
+            'dispatch_detail' => 'Dukungan administrasi korporat lengkap: invoice resmi, faktur pajak PT Jawa Jaya Group, dan nota garansi tertulis.',
             'solution_desc' => 'Kombinasi kamera inspeksi CCTV IP68 endoskopi 30 meter untuk memetakan titik sumbatan pipa vertikal dan horizontal, disusul rotasi spiral baja torsi tinggi untuk merontokkan kerak tanpa merusak porselen urinoir.',
             'solution_detail' => 'Penanganan higienis steril tanpa bau bahan kimia menyengat, menjaga kenyamanan operasional bisnis dan citra profesional perusahaan.',
             'faqs' => [
@@ -99,7 +99,7 @@ class HyperLocalTaxonomy
                 ],
                 [
                     'question' => 'Apakah pengerjaan di kawasan perkantoran [KECAMATAN] dilengkapi invoice dan dokumen legalitas resmi?',
-                    'answer' => 'Pasti. Setiap order komersial didukung invoice resmi, kwitansi perusahaan, dan laporan teknis berbadan hukum resmi PT Jawa Jaya Rooter.',
+                    'answer' => 'Pasti. Setiap order komersial didukung invoice resmi, kwitansi perusahaan, dan laporan teknis berbadan hukum resmi PT Jawa Jaya Group.',
                 ],
                 [
                     'question' => 'Berapa lama pengerjaan pipa urinoir atau kloset kantor yang mampet di [KECAMATAN]?',

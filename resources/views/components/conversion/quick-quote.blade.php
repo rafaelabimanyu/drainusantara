@@ -371,11 +371,11 @@
                 ];
             @endphp
             <div>
-                <label for="quote-city-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label for="quote-{{ $isModal ? 'modal' : 'page' }}-city-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     1. Wilayah / Kota Lokasi Anda:
                 </label>
                 <x-ui.compact-select
-                    id="quote-city-select"
+                    id="quote-{{ $isModal ? 'modal' : 'page' }}-city-select"
                     x-model="city"
                     :groups="$quoteCityGroups"
                     placeholder="Pilih kota lokasi Anda"
@@ -499,10 +499,10 @@
             <!-- Optional Customer Name & Short Address -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label for="quote-name-input" class="block text-xs font-bold text-slate-700 mb-1">
+                    <label for="quote-{{ $isModal ? 'modal' : 'page' }}-name-input" class="block text-xs font-bold text-slate-700 mb-1">
                         Nama Pemesan (Opsional):
                     </label>
-                    <input id="quote-name-input" 
+                    <input id="quote-{{ $isModal ? 'modal' : 'page' }}-name-input" 
                            type="text" 
                            x-model="customerName" 
                            placeholder="Contoh: Pak Budi / Ibu Siti"
@@ -510,10 +510,10 @@
                 </div>
 
                 <div>
-                    <label for="quote-address-input" class="block text-xs font-bold text-slate-700 mb-1">
+                    <label for="quote-{{ $isModal ? 'modal' : 'page' }}-address-input" class="block text-xs font-bold text-slate-700 mb-1">
                         Kecamatan / Patokan Alamat:
                     </label>
-                    <input id="quote-address-input" 
+                    <input id="quote-{{ $isModal ? 'modal' : 'page' }}-address-input" 
                            type="text" 
                            x-model="addressNotes" 
                            placeholder="Contoh: Tebet, dkt stasiun"

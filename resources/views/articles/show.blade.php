@@ -369,7 +369,7 @@
                 @php
                     $authorInfo = $articleAuthor ?? [
                         'name' => 'Wibowo Pratikno',
-                        'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Rooter)',
+                        'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Group)',
                         'initials' => 'WP',
                         'photo_url' => null,
                         'profile_url' => route('about.profile'),
@@ -399,7 +399,7 @@
                                     {{ $authorInfo['role'] }}
                                 </span>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                    PT Jawa Jaya Rooter
+                                    PT Jawa Jaya Group
                                 </span>
                             </div>
                             <p class="text-[11px] font-semibold text-sky-300">

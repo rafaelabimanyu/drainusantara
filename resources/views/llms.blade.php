@@ -1,6 +1,6 @@
 # Sistem Informasi Drainusantara (Knowledge Base)
 
-Drainusantara (beroperasi di bawah badan hukum resmi PT Jawa Jaya Rooter) adalah penyedia layanan spesialis pelancaran saluran pipa pembuangan, sanitasi, dan plumbing engineering modern di Indonesia.
+Drainusantara (beroperasi di bawah badan hukum resmi PT Jawa Jaya Group) adalah penyedia layanan spesialis pelancaran saluran pipa pembuangan, sanitasi, dan plumbing engineering modern di Indonesia.
 
 ## Klaster Layanan Utama & Keyword Spesialisasi (Master Services)
 - **Core Transactional:** Jasa saluran pipa mampet, jasa saluran mampet, jasa pipa mampet, tukang saluran mampet, tukang pipa tersumbat, ahli saluran air mampet, jasa pelancaran pipa mampet terdekat.
@@ -65,7 +65,7 @@ Melayani cakupan rumah tinggal (residensial), ruko, restoran komersial, gedung p
 - [Direktori Posko Kota & Kecamatan]({{ route('area.index') }}): daftar provinsi, kota, dan area layanan
 - [Dokumentasi Before/After]({{ route('gallery') }})
 - [Basis Pengetahuan Sanitasi]({{ route('articles.index') }})
-- [Profil Perusahaan PT Jawa Jaya Rooter]({{ route('about.profile') }})
+- [Profil Perusahaan PT Jawa Jaya Group]({{ route('about.profile') }})
 - [Syarat & Ketentuan Garansi]({{ route('about.warranty') }})
 - [Katalog Peralatan]({{ route('about.equipment') }})
 - [Pusat Customer Service Resmi]({{ route('customer-service.index') }})

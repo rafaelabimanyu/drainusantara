@@ -28,7 +28,7 @@
                 Kebijakan Privasi (Privacy Policy)
             </h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-2">
-                Terakhir Diperbarui: {{ date('d F Y') }} &bull; PT JAWA JAYA ROOTER (Drainusantara)
+                Terakhir Diperbarui: {{ date('d F Y') }} &bull; PT JAWA JAYA GROUP (Drainusantara)
             </p>
         </header>
 
@@ -41,7 +41,7 @@
                     <span>Pendahuluan &amp; Komitmen Kami</span>
                 </h2>
                 <p>
-                    PT JAWA JAYA ROOTER selaku pengelola resmi situs web <strong>Drainusantara</strong> (www.drainusantara.id) berkomitmen penuh melindungi hak privasi setiap pengunjung, pelanggan residensial, dan mitra korporat B2B. Dokumen Kebijakan Privasi ini menjelaskan bagaimana data dan informasi pribadi Anda dikumpulkan, digunakan, dilindungi, dan tidak pernah diperjualbelikan kepada pihak ketiga manapun.
+                    PT JAWA JAYA GROUP selaku pengelola resmi situs web <strong>Drainusantara</strong> (www.drainusantara.id) berkomitmen penuh melindungi hak privasi setiap pengunjung, pelanggan residensial, dan mitra korporat B2B. Dokumen Kebijakan Privasi ini menjelaskan bagaimana data dan informasi pribadi Anda dikumpulkan, digunakan, dilindungi, dan tidak pernah diperjualbelikan kepada pihak ketiga manapun.
                 </p>
             </section>
 
@@ -104,7 +104,7 @@
                     Apabila Anda memiliki pertanyaan, permintaan penghapusan data kontak, atau klarifikasi terkait kebijakan privasi ini, silakan hubungi tim kami:
                 </p>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
-                    <p class="font-bold text-slate-900">PT JAWA JAYA ROOTER &bull; Drainusantara Support</p>
+                    <p class="font-bold text-slate-900">PT JAWA JAYA GROUP &bull; Drainusantara Support</p>
                     <p>Alamat Pusat: <strong>{{ config('services.company.address.full', 'Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13810') }}</strong></p>
                     <p>Hotline &amp; Dispatch 24 Jam: <strong>0856-0900-9009</strong></p>
                     <p>Surel Resmi: <strong>{{ config('services.company.email', 'drainusantara@gmail.com') }}</strong></p>

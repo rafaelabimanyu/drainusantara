@@ -67,7 +67,7 @@ class ServicePageController extends Controller
         JsonLdMulti::addValues([
             '@id' => route('services.index') . '#localbusiness',
             'name' => 'Drainusantara - Layanan Jasa Saluran Pipa Mampet',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('services.index'),
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
@@ -191,7 +191,7 @@ class ServicePageController extends Controller
         JsonLdMulti::addValues([
             '@id' => url('/#organization'),
             'name' => 'Drainusantara',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => url('/'),
             'image' => $serviceImageUrl,
             'telephone' => $this->formatInternationalPhone(),

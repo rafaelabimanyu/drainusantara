@@ -8,10 +8,10 @@
             <div class="space-y-4">
                 <div>
                     <a href="{{ url('/') }}" class="inline-block max-w-full rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400">
-                        <img src="{{ asset('images/logo/LOGOFULL.webp') }}" alt="Drainusantara - PT Jawa Jaya Rooter" class="block h-10 sm:h-11 w-auto max-w-[190px] object-contain" width="687" height="363" loading="lazy" decoding="async">
+                        <img src="{{ asset('images/logo/LOGOFULL.webp') }}" alt="Drainusantara - PT Jawa Jaya Group" class="block h-10 sm:h-11 w-auto max-w-[190px] object-contain" width="687" height="363" loading="lazy" decoding="async">
                     </a>
                     <div class="mt-2 text-xs font-bold text-white tracking-wide">
-                        PT JAWA JAYA ROOTER
+                        PT JAWA JAYA GROUP
                     </div>
                     <p class="mt-1 text-xs text-slate-400 leading-relaxed">
                         Spesialis pelancaran saluran pipa mampet mekanis profesional 100% tanpa bongkar keramik lantai &amp; bebas bahan kimia berbahaya soda api.
@@ -50,7 +50,7 @@
                         </div>
                     </div>
 
-                    <!-- Alamat Kantor & Workshop PT JAWA JAYA ROOTER -->
+                    <!-- Alamat Kantor & Workshop PT JAWA JAYA GROUP -->
                     @php
                         $rawAddress = config('services.company.address');
                         $officeAddress = is_array($rawAddress) ? ($rawAddress['full'] ?? null) : $rawAddress;
@@ -134,7 +134,7 @@
                         <!-- LinkedIn -->
                         <a href="{{ config('services.social.linkedin', 'https://linkedin.com/company/drainusantara') }}" 
                            target="_blank" rel="noopener noreferrer" 
-                           title="LinkedIn PT Jawa Jaya Rooter" aria-label="LinkedIn Drainusantara"
+                           title="LinkedIn PT Jawa Jaya Group" aria-label="LinkedIn Drainusantara"
                            class="w-7 h-7 rounded-md bg-slate-800 hover:bg-sky-700 border border-slate-700 hover:border-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-all shadow-xs">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -262,7 +262,7 @@
                                 <svg class="w-3.5 h-3.5 text-sky-400 shrink-0 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                 </svg>
-                                <span>Induk PT Jawa Jaya Rooter</span>
+                                <span>Induk PT Jawa Jaya Group</span>
                             </a>
                         </li>
                         <li>
@@ -410,7 +410,7 @@
 
         <!-- Footer Bottom Bar (Single Clean Row) -->
         <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-slate-400">
-            <p>&copy; {{ date('Y') }} PT JAWA JAYA ROOTER &bull; Drainusantara. Non-Destructive Plumbing &amp; Drain Rooter Engineering.</p>
+            <p>&copy; {{ date('Y') }} PT JAWA JAYA GROUP &bull; Drainusantara. Non-Destructive Plumbing &amp; Drain Rooter Engineering.</p>
             <div class="flex items-center gap-3 sm:gap-4 text-slate-400 text-xs flex-wrap justify-center sm:justify-end">
                 <a href="{{ route('contact') }}" class="hover:text-white transition-colors font-semibold text-sky-400">Kontak Kami</a>
                 <span class="text-slate-600">&bull;</span>

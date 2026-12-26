@@ -11,7 +11,7 @@
     active-title="Profil Perusahaan"
     eyebrow="Profil Entitas Legal"
     heading="Profil Resmi Drainusantara"
-    subheading="Drainusantara merupakan entitas bisnis spesialis pelancaran dan pemeliharaan saluran pipa pembuangan modern yang beroperasi secara sah di bawah naungan PT JAWA JAYA ROOTER. Didukung legalitas perseroan resmi, NIB OSS, dan tertib administrasi e-Faktur PPN, kami menghadirkan standar penanganan mekanis berstandar industri tanpa bongkar keramik lantai dan bebas zat kimia berbahaya, siap melayani sektor properti residensial maupun fasilitas komersial B2B dengan jaminan garansi tertulis 30 hari kalender."
+    subheading="Drainusantara merupakan entitas bisnis spesialis pelancaran dan pemeliharaan saluran pipa pembuangan modern yang beroperasi secara sah di bawah naungan PT JAWA JAYA GROUP. Didukung legalitas perseroan resmi, NIB OSS, dan tertib administrasi e-Faktur PPN, kami menghadirkan standar penanganan mekanis berstandar industri tanpa bongkar keramik lantai dan bebas zat kimia berbahaya, siap melayani sektor properti residensial maupun fasilitas komersial B2B dengan jaminan garansi tertulis 30 hari kalender."
     :bg-image="asset('assets/banner/hero-profil-perusahaan-drainusantara.webp')"
 />
 
@@ -22,7 +22,7 @@
             
             <div class="lg:col-span-7 reveal-soft">
                 <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
-                    PROFIL RESMI DRAINUSANTARA &bull; PT JAWA JAYA ROOTER
+                    PROFIL RESMI DRAINUSANTARA &bull; PT JAWA JAYA GROUP
                 </p>
                 
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
@@ -31,10 +31,10 @@
                 
                 <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
                     <p>
-                        Sejak awal beroperasi, Drainusantara menerapkan metode perbaikan pipa mekanis tanpa pembongkaran struktur di bawah badan hukum resmi <strong>PT JAWA JAYA ROOTER</strong>. Sebagai entitas induk perseroan, <strong>PT JAWA JAYA ROOTER</strong> menaungi divisi teknologi perpipaan, rantai pasok mesin rotary berstandar internasional, serta armada penanganan cepat. Seluruh operasional kami didukung legalitas usaha yang sah, siap melayani pengadaan B2B, penerbitan SPK, BAST, serta Faktur PPN resmi untuk kualifikasi SLA gedung dan fasilitas industri.
+                        Sejak awal beroperasi, Drainusantara menerapkan metode perbaikan pipa mekanis tanpa pembongkaran struktur di bawah badan hukum resmi <strong>PT JAWA JAYA GROUP</strong>. Sebagai entitas induk perseroan, <strong>PT JAWA JAYA GROUP</strong> menaungi divisi teknologi perpipaan, rantai pasok mesin rotary berstandar internasional, serta armada penanganan cepat. Seluruh operasional kami didukung legalitas usaha yang sah, siap melayani pengadaan B2B, penerbitan SPK, BAST, serta Faktur PPN resmi untuk kualifikasi SLA gedung dan fasilitas industri.
                     </p>
                     <p>
-                        Sebagai pilar operasional dari <strong>PT JAWA JAYA ROOTER</strong>, kami hadir menyelesaikan keresahan pemilik properti terhadap metode konvensional yang merusak instalasi, mulai dari pembongkaran keramik lantai berbiaya tinggi hingga bahaya penggunaan soda api yang merusak pipa PVC akibat reaksi eksotermik. Mengandalkan unit mesin spiral rotary berstandar industri dan kamera endoskopi pipa CCTV IP68 jangkauan 30 meter, setiap penanganan diselesaikan secara presisi, higienis, dan terukur.
+                        Sebagai pilar operasional dari <strong>PT JAWA JAYA GROUP</strong>, kami hadir menyelesaikan keresahan pemilik properti terhadap metode konvensional yang merusak instalasi, mulai dari pembongkaran keramik lantai berbiaya tinggi hingga bahaya penggunaan soda api yang merusak pipa PVC akibat reaksi eksotermik. Mengandalkan unit mesin spiral rotary berstandar industri dan kamera endoskopi pipa CCTV IP68 jangkauan 30 meter, setiap penanganan diselesaikan secara presisi, higienis, dan terukur.
                     </p>
                 </div>
 
@@ -116,11 +116,11 @@
                     </div>
                     <div class="pb-2.5 border-b border-slate-100 flex justify-between items-center">
                         <span class="text-slate-500 font-medium">Badan Hukum (PT)</span>
-                        <span class="font-bold text-sky-800">PT JAWA JAYA ROOTER</span>
+                        <span class="font-bold text-sky-800">PT JAWA JAYA GROUP</span>
                     </div>
                     <div class="pb-2.5 border-b border-slate-100 flex justify-between items-center">
                         <span class="text-slate-500 font-medium">Induk Perusahaan</span>
-                        <span class="font-bold text-slate-800">PT JAWA JAYA ROOTER</span>
+                        <span class="font-bold text-slate-800">PT JAWA JAYA GROUP</span>
                     </div>
                     <div class="pb-2.5 border-b border-slate-100 flex justify-between items-center">
                         <span class="text-slate-500 font-medium">Legalitas &amp; Pajak</span>
@@ -159,7 +159,7 @@
                 <div class="mt-6 pt-4 border-t border-slate-100 space-y-2.5">
                     <a href="{{ route('about.holding') }}" 
                        class="btn-press w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors min-h-[44px] shadow-2xs">
-                        <span>Legalitas PT JAWA JAYA ROOTER &amp; Holding</span>
+                        <span>Legalitas PT JAWA JAYA GROUP &amp; Holding</span>
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
                         </svg>
@@ -171,7 +171,7 @@
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                         </svg>
-                        <span>Konsultasi Hotline PT JAWA JAYA ROOTER</span>
+                        <span>Konsultasi Hotline PT JAWA JAYA GROUP</span>
                     </a>
                 </div>
             </div>
@@ -315,7 +315,7 @@
         
         <div class="max-w-3xl mb-8 reveal-soft">
             <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
-                STAFF &amp; TEKNISI DRAINUSANTARA PT JAWA JAYA ROOTER
+                STAFF &amp; TEKNISI DRAINUSANTARA PT JAWA JAYA GROUP
             </p>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Staff &amp; Teknisi Lapangan Siaga
@@ -513,25 +513,25 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="max-w-2xl">
                 <p class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-2">
-                    BADAN HUKUM RESMI: PT JAWA JAYA ROOTER
+                    BADAN HUKUM RESMI: PT JAWA JAYA GROUP
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                     Solusi Sanitasi Pipa Bergaransi &amp; Kemitraan Korporat B2B
                 </h2>
                 <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-                    Dikelola secara profesional oleh <strong>PT JAWA JAYA ROOTER</strong>. Kami melayani proyek tender, SPK berkala pengelola gedung perkantoran, hotel, restoran, hingga panggilan darurat saluran perumahan dengan standar mekanis tanpa bongkar.
+                    Dikelola secara profesional oleh <strong>PT JAWA JAYA GROUP</strong>. Kami melayani proyek tender, SPK berkala pengelola gedung perkantoran, hotel, restoran, hingga panggilan darurat saluran perumahan dengan standar mekanis tanpa bongkar.
                 </p>
             </div>
             
             <div class="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <a href="https://wa.me/{{ $whatsappNumber }}?text={{ rawurlencode('Halo Tim Legal & Operasional PT JAWA JAYA ROOTER, kami bermaksud mendiskusikan pengadaan jasa pemeliharaan pipa / kerja sama B2B.') }}" 
+                <a href="https://wa.me/{{ $whatsappNumber }}?text={{ rawurlencode('Halo Tim Legal & Operasional PT JAWA JAYA GROUP, kami bermaksud mendiskusikan pengadaan jasa pemeliharaan pipa / kerja sama B2B.') }}" 
                    target="_blank"
                    rel="noopener noreferrer"
                    class="min-h-[44px] inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-lg shadow-sm transition-all btn-press focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-500">
                     <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                         <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
                     </svg>
-                    <span>Kerja Sama B2B PT JAWA JAYA ROOTER</span>
+                    <span>Kerja Sama B2B PT JAWA JAYA GROUP</span>
                 </a>
                 <a href="{{ route('about.holding') }}" 
                    class="min-h-[44px] inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm px-5 py-3 rounded-lg border border-slate-700 transition-colors btn-press focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">

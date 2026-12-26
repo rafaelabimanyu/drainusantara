@@ -36,7 +36,7 @@ class Plumber extends Component
         public ?array $cityData = null,
         public ?string $citySlug = null,
         public ?string $district = null,
-        public string $name = 'PT JAWA JAYA ROOTER',
+        public string $name = 'PT JAWA JAYA GROUP',
         public string $telephone = '+6285609009009',
         public ?string $url = null,
         public ?string $image = null,
@@ -156,7 +156,7 @@ class Plumber extends Component
             '@context' => 'https://schema.org',
             '@type' => 'Plumber',
             'name' => $this->name,
-            'legalName' => 'PT JAWA JAYA ROOTER',
+            'legalName' => 'PT JAWA JAYA GROUP',
             'url' => $canonicalUrl,
             'image' => $imageUrl,
             'telephone' => $this->telephone,
@@ -185,8 +185,8 @@ class Plumber extends Component
             'parentOrganization' => [
                 '@type' => 'Organization',
                 '@id' => url('/#organization'),
-                'name' => 'PT Jawa Jaya Rooter',
-                'legalName' => 'PT Jawa Jaya Rooter',
+                'name' => 'PT Jawa Jaya Group',
+                'legalName' => 'PT Jawa Jaya Group',
                 'url' => (string) (config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/'),
             ],
         ];

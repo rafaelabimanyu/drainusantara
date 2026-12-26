@@ -83,7 +83,7 @@ class HomeController extends Controller
         JsonLdMulti::addValues([
             '@id' => url('/#organization'),
             'name' => 'Drainusantara - Jasa Saluran Pipa Mampet',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => url('/'),
             'logo' => asset('images/logo/WebIcon.webp'),
             'image' => asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'),

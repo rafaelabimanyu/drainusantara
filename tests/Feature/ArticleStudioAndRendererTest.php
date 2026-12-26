@@ -45,7 +45,7 @@ class ArticleStudioAndRendererTest extends TestCase
         $response->assertSee('Kalkulator Biaya Transparan', false);
         $response->assertSee('https://www.youtube.com/embed/uE_yM6aK1S0', false);
         $response->assertSee('Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara', false);
-        $response->assertSee('PT Jawa Jaya Rooter', false);
+        $response->assertSee('PT Jawa Jaya Group', false);
         $response->assertSee('Bagikan Panduan Bermanfaat Ini:', false);
     }
 

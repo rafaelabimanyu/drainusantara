@@ -16,7 +16,7 @@ class BreadcrumbSchemaTest extends TestCase
             'gallery' => [['Beranda', url('/')], ['Galeri', route('gallery')]],
             'articles.index' => [['Beranda', url('/')], ['Blog', route('articles.index')]],
             'about.profile' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['Profil Perusahaan', route('about.profile')]],
-            'about.holding' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['Induk PT Jawa Jaya Rooter', route('about.holding')]],
+            'about.holding' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['Induk PT Jawa Jaya Group', route('about.holding')]],
             'about.k3' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['SOP K3', route('about.k3')]],
             'about.equipment' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['Peralatan & Teknologi', route('about.equipment')]],
             'about.portfolio' => [['Beranda', url('/')], ['Tentang Kami', route('about.profile')], ['Klien & Portofolio', route('about.portfolio')]],

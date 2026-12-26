@@ -73,7 +73,7 @@ return [
                     'answer' => 'Benar. Seluruh dokumentasi before-after kami memakai metode mekanis spiral baja rotary dan inspeksi kamera endoskopi sehingga lantai keramik dan nat tetap utuh.',
                 ],
                 [
-                    'question' => 'Bagaimana cara memastikan akun Instagram yang saya hubungi benar milik PT Jawa Jaya Rooter?',
+                    'question' => 'Bagaimana cara memastikan akun Instagram yang saya hubungi benar milik PT Jawa Jaya Group?',
                     'answer' => 'Akun Instagram resmi kami hanya @drainusantara yang terhubung dengan nomor hotline tunggal 0856-0900-9009 dan situs resmi drainusantara.id.',
                 ],
             ],
@@ -147,7 +147,7 @@ return [
                     'answer' => 'Setiap pengerjaan mendapat nota garansi resmi berlaku 30 hari kalender. Jika titik yang sama tersumbat kembali dalam masa garansi, teknisi datang melakukan perbaikan ulang tanpa biaya tambahan.',
                 ],
                 [
-                    'question' => 'Di mana alamat kantor pusat resmi PT Jawa Jaya Rooter (Drainusantara)?',
+                    'question' => 'Di mana alamat kantor pusat resmi PT Jawa Jaya Group (Drainusantara)?',
                     'answer' => 'Kantor pusat dan workshop kami berlokasi di Jl. Manunggal XVII No. 104, Lubang Buaya, Cipayung, Kota Jakarta Timur 13810, dengan jaringan posko siaga di kota-kota layanan.',
                 ],
             ],
@@ -194,15 +194,15 @@ return [
             'admin_code' => 'linkedin',
             'name' => 'LinkedIn',
             'breadcrumb_label' => 'Customer Service Korporat LinkedIn',
-            'handle' => 'PT Jawa Jaya Rooter (Drainusantara)',
+            'handle' => 'PT Jawa Jaya Group (Drainusantara)',
             'social_config_key' => 'linkedin',
             'whatsapp_number' => env('WHATSAPP_NUMBER_LINKEDIN'),
-            'summary' => 'Meja layanan B2B dan pengadaan korporat PT Jawa Jaya Rooter untuk restoran, hotel, perkantoran, dan pabrik.',
-            'seo_title' => 'Customer Service Korporat & B2B LinkedIn | PT Jawa Jaya Rooter',
-            'seo_description' => 'Layanan pelanggan B2B resmi PT Jawa Jaya Rooter dari LinkedIn. Dukungan pemeliharaan grease trap, pipa induk gedung, pengerjaan after-hours, kelengkapan SPK, BAPP, NPWP/SPPKP, dan e-Faktur PPN.',
+            'summary' => 'Meja layanan B2B dan pengadaan korporat PT Jawa Jaya Group untuk restoran, hotel, perkantoran, dan pabrik.',
+            'seo_title' => 'Customer Service Korporat & B2B LinkedIn | PT Jawa Jaya Group',
+            'seo_description' => 'Layanan pelanggan B2B resmi PT Jawa Jaya Group dari LinkedIn. Dukungan pemeliharaan grease trap, pipa induk gedung, pengerjaan after-hours, kelengkapan SPK, BAPP, NPWP/SPPKP, dan e-Faktur PPN.',
             'seo_keywords' => [
                 'customer service linkedin drainusantara',
-                'admin linkedin pt jawa jaya rooter',
+                'admin linkedin pt jawa jaya group',
                 'jasa pipa mampet b2b korporat',
                 'maintenance grease trap restoran hotel',
                 'kontraktor drainase faktur pajak spk',
@@ -210,7 +210,7 @@ return [
             'faqs' => [
                 [
                     'question' => 'Dokumen legalitas dan administrasi pengadaan apa yang tersedia untuk vendor korporat?',
-                    'answer' => 'Di bawah badan hukum PT Jawa Jaya Rooter, kami menyediakan NIB OSS, NPWP dan SPPKP resmi, penerbitan e-Faktur PPN 11%, Surat Perintah Kerja (SPK), Berita Acara Penyelesaian Pekerjaan (BAPP), serta invoice berstempel.',
+                    'answer' => 'Di bawah badan hukum PT Jawa Jaya Group, kami menyediakan NIB OSS, NPWP dan SPPKP resmi, penerbitan e-Faktur PPN 11%, Surat Perintah Kerja (SPK), Berita Acara Penyelesaian Pekerjaan (BAPP), serta invoice berstempel.',
                 ],
                 [
                     'question' => 'Apakah pengerjaan pembersihan grease trap restoran atau pipa gedung bisa dijadwalkan di luar jam operasional?',
@@ -268,7 +268,7 @@ return [
     'hub_faqs' => [
         [
             'question' => 'Bagaimana cara memastikan link atau admin customer service Drainusantara yang saya hubungi adalah resmi?',
-            'answer' => 'Seluruh halaman /customer-service/{media-sosial} berada di domain resmi drainusantara.id dan terhubung ke nomor layanan utama 0856-0900-9009 di bawah naungan PT Jawa Jaya Rooter.',
+            'answer' => 'Seluruh halaman /customer-service/{media-sosial} berada di domain resmi drainusantara.id dan terhubung ke nomor layanan utama 0856-0900-9009 di bawah naungan PT Jawa Jaya Group.',
         ],
         [
             'question' => 'Apakah ada perbedaan tarif layanan antara memesan lewat WhatsApp, Instagram, TikTok, Facebook, YouTube, LinkedIn, atau X (Twitter)?',

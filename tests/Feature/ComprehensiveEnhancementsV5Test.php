@@ -36,7 +36,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $privacy = $this->get(route('legal.privacy'));
         $privacy->assertStatus(200);
         $privacy->assertSee('Kebijakan Privasi', false);
-        $privacy->assertSee('PT JAWA JAYA ROOTER', false);
+        $privacy->assertSee('PT JAWA JAYA GROUP', false);
 
         $terms = $this->get(route('legal.terms'));
         $terms->assertStatus(200);

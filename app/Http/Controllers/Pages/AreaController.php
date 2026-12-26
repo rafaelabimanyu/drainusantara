@@ -163,7 +163,7 @@ class AreaController extends Controller
         JsonLdMulti::addValues([
             '@id' => route('area.index') . '#localbusiness',
             'name' => 'Drainusantara - Wilayah Jangkauan Layanan',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('area.index'),
             'image' => $areaImage,
             'telephone' => $this->formatInternationalPhone(),
@@ -265,7 +265,7 @@ class AreaController extends Controller
         JsonLdMulti::addValues([
             '@id' => $canonicalProvinceUrl . '#localbusiness',
             'name' => "Drainusantara Provinsi {$provinceData['name']} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => $canonicalProvinceUrl,
             'image' => $resolvedAreaImage,
             'areaServed' => $provinceData['name'],
@@ -458,7 +458,7 @@ class AreaController extends Controller
         $jsonLdValues = [
             '@id' => route('area.city', ['city' => $cityData['slug']]) . '#localbusiness',
             'name' => "Drainusantara {$cityData['name']} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('area.city', ['city' => $cityData['slug']]),
             'image' => $resolvedAreaImage,
             'areaServed' => ! empty($districtsServed) ? $districtsServed : "{$cityData['name']}, {$cityData['province_name']}",
@@ -701,7 +701,7 @@ class AreaController extends Controller
         $jsonLdValues = [
             '@id' => $canonicalDistrictUrl . '#localbusiness',
             'name' => "Drainusantara {$area->district} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => $canonicalDistrictUrl,
             'image' => $resolvedAreaImage,
             'telephone' => $this->formatInternationalPhone(),

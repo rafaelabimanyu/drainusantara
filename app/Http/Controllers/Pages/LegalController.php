@@ -17,7 +17,7 @@ class LegalController extends Controller
      */
     public function privacy(): View
     {
-        $description = 'Kebijakan privasi resmi Drainusantara PT JAWA JAYA ROOTER. Komitmen perlindungan data pelanggan, kerahasiaan informasi kontak, dan keamanan privasi layanan.';
+        $description = 'Kebijakan privasi resmi Drainusantara PT JAWA JAYA GROUP. Komitmen perlindungan data pelanggan, kerahasiaan informasi kontak, dan keamanan privasi layanan.';
 
         PageMetadata::title('Kebijakan Privasi (Privacy Policy)');
         SEOMeta::setDescription($description);
@@ -35,7 +35,7 @@ class LegalController extends Controller
      */
     public function terms(): View
     {
-        $description = 'Syarat dan ketentuan resmi pengerjaan saluran pipa mampet Drainusantara PT JAWA JAYA ROOTER. Standar mekanis tanpa bongkar, ketentuan garansi 30 hari, dan transparansi biaya.';
+        $description = 'Syarat dan ketentuan resmi pengerjaan saluran pipa mampet Drainusantara PT JAWA JAYA GROUP. Standar mekanis tanpa bongkar, ketentuan garansi 30 hari, dan transparansi biaya.';
 
         PageMetadata::title('Syarat & Ketentuan Layanan (Terms of Service)');
         SEOMeta::setDescription($description);

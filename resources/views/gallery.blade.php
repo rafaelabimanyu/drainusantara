@@ -118,7 +118,7 @@
                  updateTabIndicator() {
                      const rail = this.$refs.galleryTabRail;
                      if (!rail) return;
-                     const activeBtn = rail.querySelector('[data-tab-key="' + this.activeFilter + '"]');
+                     const activeBtn = Array.from(rail.querySelectorAll('[data-tab-key]')).find(b => b.dataset.tabKey === this.activeFilter);
                      if (!activeBtn) return;
                      this.tabPill = {
                          x: activeBtn.offsetLeft,

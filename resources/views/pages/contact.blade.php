@@ -119,7 +119,7 @@
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Kantor Pusat &amp; Workshop (HQ)</span>
                                 <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                                    PT JAWA JAYA ROOTER &bull; Drainusantara
+                                    PT JAWA JAYA GROUP &bull; Drainusantara
                                 </p>
                                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                                     {{ config('services.company.address.full', 'Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13810') }}

@@ -96,7 +96,7 @@
                     Hotline Teknisi Siaga: <strong class="text-slate-800">0856-0900-9009</strong>
                 </span>
                 <span class="text-slate-300">&bull;</span>
-                <span class="text-slate-600">Unit Operasional <strong>PT JAWA JAYA ROOTER</strong></span>
+                <span class="text-slate-600">Unit Operasional <strong>PT JAWA JAYA GROUP</strong></span>
             </div>
         </div>
 

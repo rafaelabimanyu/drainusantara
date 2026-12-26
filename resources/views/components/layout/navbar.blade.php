@@ -92,7 +92,7 @@
                             </a>
                             
                             <a href="{{ route('about.holding') }}" @click="activeMenu = null" class="block p-2 rounded-lg transition-colors group {{ $isHolding ? 'bg-slate-800 text-sky-400 border border-slate-700/80' : 'hover:bg-slate-800/80 text-slate-100 border border-transparent' }}">
-                                <div class="text-xs font-bold {{ $isHolding ? 'text-sky-400' : 'text-slate-100 group-hover:text-sky-400' }} mb-0.5">Induk PT Jawa Jaya Rooter</div>
+                                <div class="text-xs font-bold {{ $isHolding ? 'text-sky-400' : 'text-slate-100 group-hover:text-sky-400' }} mb-0.5">Induk PT Jawa Jaya Group</div>
                                 <p class="text-[11px] {{ $isHolding ? 'text-slate-300' : 'text-slate-400' }} leading-snug">Induk perusahaan &amp; jaringan operasional sanitasi.</p>
                             </a>
 

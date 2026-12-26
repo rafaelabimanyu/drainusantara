@@ -28,7 +28,7 @@
                 Syarat &amp; Ketentuan Layanan (Terms of Service)
             </h1>
             <p class="text-xs sm:text-sm text-slate-500 mt-2">
-                Berlaku untuk seluruh penanganan teknis &bull; PT JAWA JAYA ROOTER (Drainusantara)
+                Berlaku untuk seluruh penanganan teknis &bull; PT JAWA JAYA GROUP (Drainusantara)
             </p>
         </header>
 
@@ -41,7 +41,7 @@
                     <span>Ketentuan Umum &amp; Definisi Layanan</span>
                 </h2>
                 <p>
-                    Syarat dan Ketentuan ini mengikat antara pelanggan (pemilik hunian, pengelola ruko, manajemen restoran/gedung) dengan <strong>PT JAWA JAYA ROOTER</strong> yang beroperasi dengan merek dagang <strong>Drainusantara</strong>. Dengan memesan layanan kedatangan teknisi melalui sambungan telepon, formulir situs web, atau obrolan resmi WhatsApp, Anda dianggap telah membaca, memahami, dan menyetujui seluruh butir ketentuan di bawah ini.
+                    Syarat dan Ketentuan ini mengikat antara pelanggan (pemilik hunian, pengelola ruko, manajemen restoran/gedung) dengan <strong>PT JAWA JAYA GROUP</strong> yang beroperasi dengan merek dagang <strong>Drainusantara</strong>. Dengan memesan layanan kedatangan teknisi melalui sambungan telepon, formulir situs web, atau obrolan resmi WhatsApp, Anda dianggap telah membaca, memahami, dan menyetujui seluruh butir ketentuan di bawah ini.
                 </p>
             </section>
 
@@ -81,7 +81,7 @@
                     <span>Ketentuan Garansi 30 Hari Kalender</span>
                 </h2>
                 <p>
-                    Setiap pengerjaan pelancaran pipa yang telah selesai dilindungi Garansi Tertulis 30 Hari Kalender resmi dari PT JAWA JAYA ROOTER:
+                    Setiap pengerjaan pelancaran pipa yang telah selesai dilindungi Garansi Tertulis 30 Hari Kalender resmi dari PT JAWA JAYA GROUP:
                 </p>
                 <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
                     <li>Klaim garansi berlaku jika titik pipa yang sama mengalami sumbatan kembali dalam masa garansi tanpa adanya benda asing baru yang sengaja dimasukkan (seperti kain lap, semen cor, atau sampah padat baru pasca pekerjaan).</li>
@@ -105,7 +105,7 @@
                     <span>Pusat Informasi &amp; Kontak Resmi</span>
                 </h2>
                 <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm space-y-1">
-                    <p class="font-bold text-slate-900">PT JAWA JAYA ROOTER &bull; Divisi Legal &amp; Kemitraan</p>
+                    <p class="font-bold text-slate-900">PT JAWA JAYA GROUP &bull; Divisi Legal &amp; Kemitraan</p>
                     <p>Hotline 24 Jam: <strong>0856-0900-9009 / (021) 8560-9009</strong></p>
                     <p>Alamat Kantor: Sesuai posko dispatch regional yang tercantum pada nota layanan resmi.</p>
                 </div>

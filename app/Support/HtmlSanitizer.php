@@ -326,6 +326,10 @@ final class HtmlSanitizer
             $element->setAttribute('rel', implode(' ', $relTokens));
         }
 
+        if ($tag === 'img' && ! $element->hasAttribute('alt')) {
+            $element->setAttribute('alt', '');
+        }
+
         if ($tag === 'iframe' && ! $element->hasAttribute('loading')) {
             $element->setAttribute('loading', 'lazy');
         }

@@ -109,7 +109,7 @@
                     <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-slate-900 text-white text-xs font-extrabold">03</span>
                     <h3 class="text-base font-extrabold text-slate-900">Uji Alir &amp; Nota Garansi 30 Hari</h3>
                     <p class="text-sm text-slate-700 leading-relaxed">
-                        Setelah spiral baja membersihkan kerak hingga aliran bak kontrol kembali lancar, Anda menerima nota garansi resmi 30 hari dari PT Jawa Jaya Rooter.
+                        Setelah spiral baja membersihkan kerak hingga aliran bak kontrol kembali lancar, Anda menerima nota garansi resmi 30 hari dari PT Jawa Jaya Group.
                     </p>
                 </article>
             </div>

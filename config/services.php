@@ -48,7 +48,7 @@ return [
         'whatsapp' => env('SOCIAL_WHATSAPP', 'https://wa.me/6285609009009'),
     ],
     'company' => [
-        'legal_name' => 'PT Jawa Jaya Rooter',
+        'legal_name' => 'PT Jawa Jaya Group',
         'trade_name' => 'Drainusantara',
         'full_name' => 'Drainusantara - Jasa Saluran Pipa Mampet',
         'phone' => env('COMPANY_PHONE', '+6285609009009'),

@@ -553,7 +553,7 @@ class RegionalTaxonomy
                 ],
                 [
                     'question' => "Apakah tersedia invoice resmi untuk pengelola villa, hotel, dan restoran di {$loc}?",
-                    'answer' => "Ya, kami menyediakan nota digital resmi bergaransi 30 hari serta invoice korporat di bawah PT Jawa Jaya Rooter untuk keperluan pembukuan manajemen properti.",
+                    'answer' => "Ya, kami menyediakan nota digital resmi bergaransi 30 hari serta invoice korporat di bawah PT Jawa Jaya Group untuk keperluan pembukuan manajemen properti.",
                 ],
             ],
         ];
@@ -670,7 +670,7 @@ class RegionalTaxonomy
                 ],
                 [
                     'question' => "Apakah melayani pembersihan grease trap kafe, restoran, dan hotel di {$loc}?",
-                    'answer' => "Ya, kami melayani hunian pribadi, rumah kos, kafe, restoran, dan hotel dengan nota garansi 30 hari serta invoice resmi PT Jawa Jaya Rooter.",
+                    'answer' => "Ya, kami melayani hunian pribadi, rumah kos, kafe, restoran, dan hotel dengan nota garansi 30 hari serta invoice resmi PT Jawa Jaya Group.",
                 ],
             ],
         ];
@@ -714,7 +714,7 @@ class RegionalTaxonomy
             'local_faqs' => [
                 [
                     'question' => "Apakah Drainusantara melayani seluruh area perumahan dan kawasan industri di {$loc}?",
-                    'answer' => "Ya, teknisi kami melayani rumah tinggal, perumahan klaster, ruko kuliner, hotel, hingga saluran pabrik dan gudang dengan dukungan nota resmi PT Jawa Jaya Rooter.",
+                    'answer' => "Ya, teknisi kami melayani rumah tinggal, perumahan klaster, ruko kuliner, hotel, hingga saluran pabrik dan gudang dengan dukungan nota resmi PT Jawa Jaya Group.",
                 ],
                 [
                     'question' => "Seberapa cepat teknisi berangkat menuju alamat saya di {$loc}?",
@@ -899,7 +899,7 @@ class RegionalTaxonomy
             'technical_solution' => "Pembersihan mekanis spiral baja lentur jangkauan panjang tanpa soda api dan tanpa bongkar lantai, dilengkapi pengecekan aliran bersama.",
             'prominent_areas' => $prominent,
             'presence_prose' => "Layanan pelancaran pipa mampet Drainusantara menjangkau wilayah {$loc} dengan metode mekanis non-destruktif yang aman bagi pipa PVC dan bergaransi tertulis 30 hari.",
-            'advantages_focus' => "Standar teknis profesional PT Jawa Jaya Rooter dengan estimasi transparan sebelum kerja dan jaminan No Cure No Pay.",
+            'advantages_focus' => "Standar teknis profesional PT Jawa Jaya Group dengan estimasi transparan sebelum kerja dan jaminan No Cure No Pay.",
             'local_faqs' => [
                 [
                     'question' => "Apakah layanan pelancaran pipa tanpa bongkar tersedia untuk wilayah {$loc}?",
@@ -1079,7 +1079,7 @@ class RegionalTaxonomy
                 'dispatch_desc' => "Unit armada posko Bali bergerak secepatnya dari koridor Bypass Ngurah Rai / Sunset Road menuju lokasi Anda.",
                 'dispatch_detail' => "Teknisi berpenampilan rapi, sopan, dan wajib mengenakan cover shoes steril di area dalam villa.",
                 'solution_desc' => "Mesin spiral mekanis berdaya putar halus membersihkan pasir dan rambut tuntas dari lubang saluran tanpa membongkar lantai batu alam atau teraso.",
-                'solution_detail' => "Dukungan invoice digital resmi PT Jawa Jaya Rooter untuk administrasi manajemen properti dan garansi 30 hari.",
+                'solution_detail' => "Dukungan invoice digital resmi PT Jawa Jaya Group untuk administrasi manajemen properti dan garansi 30 hari.",
                 'dominant_buildings' => "Villa Privat, Butik Resort, Kafe Pantai, Restoran Internasional & Rumah Tinggal",
             ];
         }
@@ -1135,7 +1135,7 @@ class RegionalTaxonomy
                 'dispatch_desc' => "Posko armada Jawa Timur di {$cityName} siaga 24 jam, langsung meluncur secepatnya melalui koridor arteri dan akses tol terdekat.",
                 'dispatch_detail' => "Unit mobile membawa mesin spiral torsi tinggi untuk pipa 2 hingga 4 inch serta opsi inspeksi kamera endoskopi 30 meter.",
                 'solution_desc' => "Kabel spiral baja rotary melumat gumpalan lemak padat dan sedimen lumpur hingga tuntas tanpa membongkar lantai keramik atau carport.",
-                'solution_detail' => "Berlaku jaminan No Cure No Pay dan garansi resmi 30 hari kalender dengan nota PT Jawa Jaya Rooter.",
+                'solution_detail' => "Berlaku jaminan No Cure No Pay dan garansi resmi 30 hari kalender dengan nota PT Jawa Jaya Group.",
                 'dominant_buildings' => $isMalangRaya
                     ? "Rumah Tinggal, Villa Wisata, Hotel, Kafe & Rumah Kos"
                     : "Perumahan Klaster, Ruko Niaga, Restoran F&B & Kawasan Industri",
@@ -1343,7 +1343,7 @@ class RegionalTaxonomy
                     'property_type' => 'Properti Usaha',
                     'service_name' => 'Pembersihan Pipa Pembuangan Luar',
                     'turnaround' => 'Tuntas cepat tembus akar tanaman',
-                    'comment' => "Pipa pembuangan luar halaman tersumbat jalinan akar tanaman hias. Ditembus menggunakan spiral baja bertenaga tinggi hingga akar hancur terdorong keluar. Diberikan nota garansi dan kwitansi resmi PT Jawa Jaya Rooter.",
+                    'comment' => "Pipa pembuangan luar halaman tersumbat jalinan akar tanaman hias. Ditembus menggunakan spiral baja bertenaga tinggi hingga akar hancur terdorong keluar. Diberikan nota garansi dan kwitansi resmi PT Jawa Jaya Group.",
                 ],
             ],
             'lampung_commercial' => [
@@ -1409,7 +1409,7 @@ class RegionalTaxonomy
                     'property_type' => 'Restoran & Kafe F&B',
                     'service_name' => 'Kuras Lemak & Jalur Grease Trap',
                     'turnaround' => 'Tuntas cepat, operasional lancar',
-                    'comment' => "Saluran grease trap dapur usaha kami di {$loc} penuh kerak minyak beku. Pengerjaan rapi, bebas soda api, dan tersedia invoice resmi PT Jawa Jaya Rooter beserta garansi 30 hari.",
+                    'comment' => "Saluran grease trap dapur usaha kami di {$loc} penuh kerak minyak beku. Pengerjaan rapi, bebas soda api, dan tersedia invoice resmi PT Jawa Jaya Group beserta garansi 30 hari.",
                 ],
                 [
                     'property_type' => 'Hunian 2 Lantai',

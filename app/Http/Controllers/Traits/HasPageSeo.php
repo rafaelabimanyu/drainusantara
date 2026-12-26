@@ -108,8 +108,8 @@ trait HasPageSeo
         return [
             '@type' => 'Organization',
             '@id' => url('/#organization'),
-            'name' => 'PT Jawa Jaya Rooter',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'name' => 'PT Jawa Jaya Group',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => (string) (config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/'),
             'logo' => asset('images/logo/WebIcon.webp'),
             'telephone' => $this->formatInternationalPhone(),

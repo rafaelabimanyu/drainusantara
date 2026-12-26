@@ -128,7 +128,7 @@ class ContactController extends Controller
             $directWaUrl = "https://wa.me/{$waNumber}?text={$directWaText}";
 
             return redirect($redirectTarget)
-                ->with('success', 'Permohonan survei & penawaran B2B dari desk LinkedIn telah diterima tim PT Jawa Jaya Rooter.')
+                ->with('success', 'Permohonan survei & penawaran B2B dari desk LinkedIn telah diterima tim PT Jawa Jaya Group.')
                 ->with('direct_wa_url', $directWaUrl);
         }
 

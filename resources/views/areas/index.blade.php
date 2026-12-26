@@ -85,7 +85,7 @@
              updateTabPill() {
                  const rail = this.$refs.provTabRail;
                  if (!rail) return;
-                 const activeBtn = rail.querySelector('[data-prov-tab="' + this.activeProvince + '"]');
+                 const activeBtn = Array.from(rail.querySelectorAll('[data-prov-tab]')).find(b => b.dataset.provTab === this.activeProvince);
                  if (!activeBtn) return;
                  this.tabPill = {
                      x: activeBtn.offsetLeft,

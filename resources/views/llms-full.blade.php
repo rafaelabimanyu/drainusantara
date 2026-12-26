@@ -1,10 +1,10 @@
-# Drainusantara (PT Jawa Jaya Rooter) - Dokumentasi Lengkap Layanan & Teknis
+# Drainusantara (PT Jawa Jaya Group) - Dokumentasi Lengkap Layanan & Teknis
 
-> Drainusantara adalah penyedia jasa spesialis pelancaran saluran pipa pembuangan tersumbat, kuras grease trap komersial, high-pressure hydro-jetting, dan inspeksi kamera CCTV pipa IP68 tanpa bongkar keramik di Indonesia di bawah badan hukum resmi PT Jawa Jaya Rooter.
+> Drainusantara adalah penyedia jasa spesialis pelancaran saluran pipa pembuangan tersumbat, kuras grease trap komersial, high-pressure hydro-jetting, dan inspeksi kamera CCTV pipa IP68 tanpa bongkar keramik di Indonesia di bawah badan hukum resmi PT Jawa Jaya Group.
 
 ## Identitas Perusahaan & Legalitas
 - **Nama Brand:** Drainusantara (`https://drainusantara.id`)
-- **Badan Hukum Induk:** PT Jawa Jaya Rooter (`https://jawajayagroup.co.id/`)
+- **Badan Hukum Induk:** PT Jawa Jaya Group (`https://jawajayagroup.co.id/`)
 - **Legalitas Korporat:** NIB OSS Kementerian Investasi/BKPM, NPWP & SPPKP resmi Ditjen Pajak, mendukung SPK, BAPP, PO korporat, dan penerbitan e-Faktur Pajak PPN 11%.
 - **Markas Pusat:** Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur 13810, DKI Jakarta, Indonesia.
 - **Hotline Telepon 24 Jam:** 0856-0900-9009 (`+6285609009009`)
@@ -73,14 +73,14 @@
 - **Apakah menggunakan soda api atau bahan kimia keras?** Tidak. Soda api (NaOH) menghasilkan reaksi panas eksotermik yang dapat melunakkan dan merusak sambungan lem pipa PVC.
 - **Apakah ada garansi jika saluran mampet lagi?** Ya, tersedia garansi resmi tertulis selama 30 hari kalender untuk titik pengerjaan yang sama dengan kunjungan ulang gratis.
 - **Bagaimana jika saluran tidak berhasil lancar?** Kami menerapkan komitmen No Cure No Pay: apabila saluran gagal lancar sesuai uji alir, pelanggan dibebaskan dari biaya jasa.
-- **Apakah melayani kontrak B2B restoran, hotel, dan gedung?** Ya, PT Jawa Jaya Rooter menyediakan layanan terjadwal after-hours lengkap dengan SPK, BAPP, NPWP/SPPKP, dan e-Faktur PPN 11%.
+- **Apakah melayani kontrak B2B restoran, hotel, dan gedung?** Ya, PT Jawa Jaya Group menyediakan layanan terjadwal after-hours lengkap dengan SPK, BAPP, NPWP/SPPKP, dan e-Faktur PPN 11%.
 @endforelse
 
 ## Tautan Penting Lainnya
 - [Ringkasan Ringkas LLM (llms.txt)]({{ route('llms') }})
 - [AI Catalog JSON (ARD v1.0)]({{ route('ai-catalog.well-known') }})
 - [Profil Perusahaan & Tim Ahli]({{ route('about.profile') }})
-- [Struktur Holding PT Jawa Jaya Rooter]({{ route('about.holding') }})
+- [Struktur Holding PT Jawa Jaya Group]({{ route('about.holding') }})
 - [Ketentuan Garansi 30 Hari]({{ route('about.warranty') }})
 - [Portofolio Klien & Dokumentasi Before/After]({{ route('gallery') }})
 - [Basis Pengetahuan & Edukasi Sanitasi]({{ route('articles.index') }})

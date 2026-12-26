@@ -227,4 +227,94 @@ class MotionAndAuditRemediationTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion: reduce', $css);
         $this->assertStringNotContainsString('translateY(-4px)', $css);
     }
+
+    public function test_alpine_x_data_attributes_never_leak_raw_js_into_visible_page_text(): void
+    {
+        $caseStudy = Gallery::create([
+            'title' => 'Uji HTML Integrity D\'Cost "VIP" Galeri & Slider',
+            'slug' => 'uji-html-integrity-galeri-slider',
+            'category' => 'fnb',
+            'location' => 'Medan',
+            'drain_type' => 'Wastafel',
+            'method' => 'Spiral Rotary',
+            'before_image' => '/images/dokumentasi/before-check.webp',
+            'after_image' => '/images/dokumentasi/after-check.webp',
+            'is_active' => true,
+        ]);
+
+        $article = Article::create([
+            'title' => 'Uji HTML Integrity Artikel',
+            'slug' => 'uji-html-integrity-artikel',
+            'category' => 'Edukasi',
+            'content' => '<p>Konten artikel bersih.</p>',
+            'is_published' => true,
+            'published_at' => now()->subMinute(),
+        ]);
+
+        $routes = [
+            '/',
+            '/galeri',
+            '/area',
+            '/area/provinsi/sumatera-utara',
+            '/area/medan',
+            '/area/medan/medan-petisah',
+            '/cara-kerja',
+            '/kontak',
+            '/layanan',
+            '/pengetahuan',
+            '/sitemap',
+            '/tentang-kami/profil',
+            '/tentang-kami/holding',
+            '/tentang-kami/sop-k3',
+            '/tentang-kami/peralatan',
+            '/tentang-kami/portofolio',
+            '/tentang-kami/garansi',
+            '/tentang-kami/faq',
+            '/customer-service',
+            '/customer-service/facebook',
+            '/kebijakan-privasi',
+            '/syarat-dan-ketentuan',
+            route('case-study.show', ['slug' => $caseStudy->slug]),
+            route('articles.show', ['slug' => $article->slug]),
+        ];
+
+        $leakedJsRegexes = [
+            '/[a-zA-Z0-9_\)]\s*=>\s*[\{\(a-zA-Z0-9_!\'"]/',
+            '/===|!==/',
+            '/\bthis\.[a-zA-Z_$]/',
+            '/\$(?:refs|nextTick|watch|dispatch)\b/',
+            '/\b(?:querySelector|querySelectorAll|getElementById|addEventListener)\b/',
+            '/\b(?:const|let|var)\s+[a-zA-Z_$][a-zA-Z0-9_$]*\s*=/',
+            '/\breturn\s+(?:true|false|null|this\.)/',
+            '/\b(?:x-data|x-show|x-init|x-effect)\s*=/',
+        ];
+
+        foreach ($routes as $route) {
+            $html = $this->get($route)->assertOk()->getContent();
+
+            $dom = new \DOMDocument('1.0', 'UTF-8');
+            $prev = libxml_use_internal_errors(true);
+            $dom->loadHTML('<?xml encoding="utf-8" ?>'.$html, LIBXML_NONET | LIBXML_NOERROR | LIBXML_NOWARNING);
+            libxml_clear_errors();
+            libxml_use_internal_errors($prev);
+
+            $xpath = new \DOMXPath($dom);
+            foreach ($xpath->query('//script|//style|//noscript|//code|//pre') as $node) {
+                $node->parentNode?->removeChild($node);
+            }
+
+            $visibleText = (string) ($dom->getElementsByTagName('body')->item(0)?->textContent ?? '');
+            foreach ($leakedJsRegexes as $pattern) {
+                $this->assertDoesNotMatchRegularExpression(
+                    $pattern,
+                    $visibleText,
+                    "Leaked raw JS pattern {$pattern} detected in visible DOM of {$route}"
+                );
+            }
+        }
+
+        $admin = \App\Models\User::factory()->create();
+        $adminGalleriesHtml = $this->actingAs($admin)->get(route('admin.galleries.index'))->assertOk()->getContent();
+        $this->assertStringContainsString('Integrity D\u0027Cost \u0022VIP\u0022', $adminGalleriesHtml);
+    }
 }
