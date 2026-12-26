@@ -11,11 +11,11 @@ use App\Http\Controllers\CoverageAreaController;
 use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\GalleryController;
-use App\Http\Controllers\PageController;
 use App\Http\Controllers\Pages;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\StaffController;
 use Illuminate\Support\Facades\Route;
 
@@ -109,7 +109,7 @@ Route::get('/robots.txt', [Pages\SitemapController::class, 'robots'])
     ])
     ->name('robots');
 
-// llms.txt for AI crawlers (llmstxt.org)
+// llms.txt & llms-full.txt for AI crawlers (llmstxt.org)
 Route::get('/llms.txt', [Pages\SitemapController::class, 'llms'])
     ->withoutMiddleware([
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
@@ -118,6 +118,24 @@ Route::get('/llms.txt', [Pages\SitemapController::class, 'llms'])
         \App\Http\Middleware\CompressResponse::class,
     ])
     ->name('llms');
+
+Route::get('/llms-full.txt', [Pages\SitemapController::class, 'llmsFull'])
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \App\Http\Middleware\CompressResponse::class,
+    ])
+    ->name('llms.full');
+
+// Cached JSON index of searchable areas for lazy-loaded Quick Area Finder
+Route::get('/data/areas-index.json', [Pages\SitemapController::class, 'areasIndex'])
+    ->withoutMiddleware([
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+    ])
+    ->name('data.areas-index');
 
 // Agentic Resource Discovery (ARD v1.0) AI Catalog
 Route::get('/.well-known/ai-catalog.json', [Pages\AiCatalogController::class, 'catalog'])->name('ai-catalog.well-known');
@@ -197,4 +215,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('faqs/{faq}/toggle', [FaqController::class, 'toggle'])->name('faqs.toggle');
     Route::resource('faqs', FaqController::class)->except('show');
     Route::resource('contacts', ContactMessageController::class)->only(['index', 'show', 'update', 'destroy']);
+    Route::get('settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('settings', [SiteSettingController::class, 'update'])->name('settings.update');
 });

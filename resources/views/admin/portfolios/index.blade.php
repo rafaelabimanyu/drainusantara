@@ -88,7 +88,7 @@
                                 <span>Edit</span>
                             </a>
                             <form action="{{ route('admin.portfolios.destroy', $portfolio) }}" method="POST" class="inline-block"
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus portofolio \'{{ $portfolio->client_name }}\'?');">
+                                  onsubmit="return confirm({{ \Illuminate\Support\Js::from("Apakah Anda yakin ingin menghapus portofolio '{$portfolio->client_name}'?") }});">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="inline-flex items-center gap-1 text-rose-700 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-md transition-colors text-xs font-semibold cursor-pointer" title="Hapus Portofolio">

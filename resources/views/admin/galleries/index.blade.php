@@ -89,7 +89,7 @@
                                 <span>Edit</span>
                             </a>
                             <form action="{{ route('admin.galleries.destroy', $gallery) }}" method="POST" class="inline-block"
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus galeri \'{{ $gallery->title }}\'?');">
+                                  onsubmit="return confirm({{ \Illuminate\Support\Js::from("Apakah Anda yakin ingin menghapus galeri '{$gallery->title}'?") }});">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="inline-flex items-center gap-1 text-rose-700 hover:bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-md transition-colors text-xs font-semibold cursor-pointer" title="Hapus">

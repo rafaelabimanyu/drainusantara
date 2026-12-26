@@ -4,10 +4,13 @@
 
 @php
     $whatsappNumber = config('app.whatsapp_number') ?: '6285609009009';
+    $showPublicPricing = \App\Models\SiteSetting::showPublicPricing();
+    $pricingCtaLabel = \App\Models\SiteSetting::pricingCtaLabel();
 @endphp
 
 <div x-data="{
     step: 1,
+    showPublicPricing: {{ $showPublicPricing ? 'true' : 'false' }},
     problem: 'wastafel',
     problemTitle: 'Wastafel & Cuci Piring',
     property: 'residensial',
@@ -88,7 +91,9 @@
             '• Tipe Bangunan: ' + this.propertyTitle,
             '• Wilayah Lokasi: ' + this.city,
             '• Kondisi Saluran: ' + this.condition,
-            '• Estimasi Biaya Awal: ' + this.getEstimate() + ' (No Cure No Pay)',
+            this.showPublicPricing
+                ? '• Estimasi Biaya Awal: ' + this.getEstimate() + ' (No Cure No Pay)'
+                : '• Skema Biaya: Konfirmasi transparan sebelum pengerjaan (No Cure No Pay)',
             '• Riwayat Soda Api: ' + (this.chemicalHistory === 'ya' ? 'PERNAH PAKAI (Perlu penanganan khusus pipa PVC)' : 'Belum pernah pakai (Aman)'),
         ];
         if (this.customerName.trim()) {
@@ -149,10 +154,33 @@
             </div>
         </div>
 
-        <!-- Progress Track -->
-        <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
-            <div class="bg-sky-400 h-full transition-all duration-300 ease-out"
-                 :style="'width: ' + (step === 1 ? '33.33%' : (step === 2 ? '66.66%' : '100%'))"></div>
+        <!-- Step Indicator & Progress Track -->
+        <div class="mt-3 flex items-center gap-2 text-[11px] font-bold">
+            <button type="button" @click="goToStep(1)" class="inline-flex items-center gap-1.5 cursor-pointer transition-colors" :class="step >= 1 ? 'text-white' : 'text-slate-400'">
+                <span class="w-5 h-5 rounded-sm flex items-center justify-center text-[10px] font-extrabold transition-colors" :class="step > 1 ? 'bg-emerald-600 text-white' : 'bg-sky-600 text-white'">
+                    <span x-show="step <= 1">1</span>
+                    <svg x-show="step > 1" x-cloak class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>Masalah</span>
+            </button>
+            <span class="flex-1 h-0.5 rounded-full transition-colors" :class="step >= 2 ? 'bg-emerald-500' : 'bg-slate-700'" aria-hidden="true"></span>
+            <button type="button" @click="goToStep(2)" class="inline-flex items-center gap-1.5 cursor-pointer transition-colors" :class="step >= 2 ? 'text-white' : 'text-slate-400'">
+                <span class="w-5 h-5 rounded-sm flex items-center justify-center text-[10px] font-extrabold transition-colors" :class="step > 2 ? 'bg-emerald-600 text-white' : (step === 2 ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-400 border border-slate-700')">
+                    <span x-show="step <= 2">2</span>
+                    <svg x-show="step > 2" x-cloak class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                </span>
+                <span>Lokasi</span>
+            </button>
+            <span class="flex-1 h-0.5 rounded-full transition-colors" :class="step >= 3 ? 'bg-emerald-500' : 'bg-slate-700'" aria-hidden="true"></span>
+            <button type="button" @click="goToStep(3)" class="inline-flex items-center gap-1.5 cursor-pointer transition-colors" :class="step >= 3 ? 'text-white' : 'text-slate-400'">
+                <span class="w-5 h-5 rounded-sm flex items-center justify-center text-[10px] font-extrabold transition-colors" :class="step === 3 ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-400 border border-slate-700'">3</span>
+                <span>Ringkasan</span>
+            </button>
+        </div>
+
+        <div class="w-full bg-slate-800 h-1 rounded-full mt-2.5 overflow-hidden" aria-hidden="true">
+            <div class="h-full w-full pipeline-fill-x"
+                 :style="'transform: scaleX(' + (step / 3) + ')'"></div>
         </div>
     </div>
 
@@ -289,30 +317,65 @@
                         ],
                     ],
                     [
-                        'label' => 'Bodetabek',
+                        'label' => 'Banten & Bodetabek',
                         'options' => [
                             ['value' => 'Tangerang & Tangsel', 'label' => 'Kota Tangerang & Tangsel'],
+                            ['value' => 'Serang & Cilegon', 'label' => 'Serang & Cilegon'],
                             ['value' => 'Bekasi & Cikarang', 'label' => 'Bekasi & Cikarang'],
                             ['value' => 'Depok & Cinere', 'label' => 'Depok & Cinere'],
                             ['value' => 'Bogor', 'label' => 'Bogor & Sekitarnya'],
                         ],
                     ],
                     [
-                        'label' => 'Hub Regional',
+                        'label' => 'Jawa Barat',
                         'options' => [
-                            ['value' => 'Semarang', 'label' => 'Kota Semarang & Sekitarnya'],
+                            ['value' => 'Bandung Raya & Cimahi', 'label' => 'Bandung Raya & Cimahi'],
+                            ['value' => 'Karawang & Purwakarta', 'label' => 'Karawang & Purwakarta'],
+                            ['value' => 'Cirebon & Indramayu', 'label' => 'Cirebon & Indramayu'],
+                        ],
+                    ],
+                    [
+                        'label' => 'Jawa Tengah & D.I. Yogyakarta',
+                        'options' => [
+                            ['value' => 'Semarang & Demak', 'label' => 'Semarang & Demak'],
+                            ['value' => 'Solo (Surakarta)', 'label' => 'Solo (Surakarta) & Sekitarnya'],
+                            ['value' => 'Yogyakarta & Sleman', 'label' => 'Yogyakarta, Sleman & Bantul'],
+                            ['value' => 'Magelang & Purwokerto', 'label' => 'Magelang & Purwokerto'],
+                        ],
+                    ],
+                    [
+                        'label' => 'Jawa Timur',
+                        'options' => [
+                            ['value' => 'Surabaya, Sidoarjo & Gresik', 'label' => 'Surabaya, Sidoarjo & Gresik'],
+                            ['value' => 'Malang & Batu', 'label' => 'Malang & Batu'],
+                            ['value' => 'Kediri & Jember', 'label' => 'Kediri & Jember'],
+                        ],
+                    ],
+                    [
+                        'label' => 'Sumatera Utara (Medan & Sekitarnya)',
+                        'options' => [
+                            ['value' => 'Kota Medan', 'label' => 'Kota Medan (21 Kecamatan)'],
+                            ['value' => 'Deli Serdang & Binjai', 'label' => 'Deli Serdang & Kota Binjai'],
+                            ['value' => 'Pematangsiantar & Tebing Tinggi', 'label' => 'Pematangsiantar & Tebing Tinggi'],
+                            ['value' => 'Karo, Langkat & Sumut Lainnya', 'label' => 'Karo, Langkat, Serdang Bedagai & Sumut Lainnya'],
+                        ],
+                    ],
+                    [
+                        'label' => 'Lampung & Bali',
+                        'options' => [
                             ['value' => 'Bandar Lampung', 'label' => 'Bandar Lampung & Sekitarnya'],
+                            ['value' => 'Denpasar & Badung (Bali)', 'label' => 'Denpasar, Badung & Gianyar (Bali)'],
                             ['value' => 'Wilayah Lainnya', 'label' => 'Wilayah Lainnya'],
                         ],
                     ],
                 ];
             @endphp
             <div>
-                <label for="quote-city-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                <label for="quote-{{ $isModal ? 'modal' : 'page' }}-city-select" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     1. Wilayah / Kota Lokasi Anda:
                 </label>
                 <x-ui.compact-select
-                    id="quote-city-select"
+                    id="quote-{{ $isModal ? 'modal' : 'page' }}-city-select"
                     x-model="city"
                     :groups="$quoteCityGroups"
                     placeholder="Pilih kota lokasi Anda"
@@ -409,10 +472,17 @@
                 </div>
 
                 <div class="pt-2.5 border-t border-slate-200 space-y-1.5">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-800">
-                        <span>Estimasi Rentang Biaya:</span>
-                        <span class="text-emerald-700 font-extrabold text-sm sm:text-base" x-text="getEstimate()"></span>
-                    </div>
+                    @if($showPublicPricing)
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-800">
+                            <span>Estimasi Rentang Biaya:</span>
+                            <span class="text-emerald-700 font-extrabold text-sm sm:text-base" x-text="getEstimate()"></span>
+                        </div>
+                    @else
+                        <div class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800">
+                            <span>Konfirmasi Biaya:</span>
+                            <span class="text-emerald-700 font-extrabold text-xs sm:text-sm text-right">{{ $pricingCtaLabel }}</span>
+                        </div>
+                    @endif
                     <div class="text-[11px] text-slate-600 bg-white p-2.5 rounded-md border border-slate-200 mt-1">
                         <span class="font-bold text-sky-800 block mb-0.5">Metode Penanganan:</span>
                         <span x-text="getMethodExplanation()"></span>
@@ -429,10 +499,10 @@
             <!-- Optional Customer Name & Short Address -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                    <label for="quote-name-input" class="block text-xs font-bold text-slate-700 mb-1">
+                    <label for="quote-{{ $isModal ? 'modal' : 'page' }}-name-input" class="block text-xs font-bold text-slate-700 mb-1">
                         Nama Pemesan (Opsional):
                     </label>
-                    <input id="quote-name-input" 
+                    <input id="quote-{{ $isModal ? 'modal' : 'page' }}-name-input" 
                            type="text" 
                            x-model="customerName" 
                            placeholder="Contoh: Pak Budi / Ibu Siti"
@@ -440,10 +510,10 @@
                 </div>
 
                 <div>
-                    <label for="quote-address-input" class="block text-xs font-bold text-slate-700 mb-1">
+                    <label for="quote-{{ $isModal ? 'modal' : 'page' }}-address-input" class="block text-xs font-bold text-slate-700 mb-1">
                         Kecamatan / Patokan Alamat:
                     </label>
-                    <input id="quote-address-input" 
+                    <input id="quote-{{ $isModal ? 'modal' : 'page' }}-address-input" 
                            type="text" 
                            x-model="addressNotes" 
                            placeholder="Contoh: Tebet, dkt stasiun"

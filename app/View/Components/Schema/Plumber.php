@@ -36,7 +36,7 @@ class Plumber extends Component
         public ?array $cityData = null,
         public ?string $citySlug = null,
         public ?string $district = null,
-        public string $name = 'PT JAWA JAYA ROOTER',
+        public string $name = 'PT JAWA JAYA GROUP',
         public string $telephone = '+6285609009009',
         public ?string $url = null,
         public ?string $image = null,
@@ -81,37 +81,44 @@ class Plumber extends Component
             }
         });
 
+        $showPricing = \App\Models\SiteSetting::showPublicPricing();
         $offerItems = [];
         if ($services->isNotEmpty()) {
             foreach ($services as $srv) {
-                $offerItems[] = [
+                $offer = [
                     '@type' => 'Offer',
                     'itemOffered' => [
                         '@type' => 'Service',
                         'name' => $srv->name,
                         'description' => $srv->short_description ?: 'Pelancaran saluran pipa mampet tanpa bongkar keramik.',
                     ],
-                    'priceSpecification' => [
+                ];
+                if ($showPricing) {
+                    $offer['priceSpecification'] = [
                         '@type' => 'PriceSpecification',
                         'price' => $srv->price_starting_from ?: $resolvedPrice,
                         'priceCurrency' => 'IDR',
-                    ],
-                ];
+                    ];
+                }
+                $offerItems[] = $offer;
             }
         } else {
-            $offerItems[] = [
+            $offer = [
                 '@type' => 'Offer',
                 'itemOffered' => [
                     '@type' => 'Service',
                     'name' => 'Pelancaran Saluran Pipa Tanpa Bongkar',
                     'description' => 'Penanganan wastafel, kloset toilet, dan floor drain dengan mesin spiral rotary.',
                 ],
-                'priceSpecification' => [
+            ];
+            if ($showPricing) {
+                $offer['priceSpecification'] = [
                     '@type' => 'PriceSpecification',
                     'price' => $resolvedPrice,
                     'priceCurrency' => 'IDR',
-                ],
-            ];
+                ];
+            }
+            $offerItems[] = $offer;
         }
 
         $cityName = $this->cityData['name'] ?? ($this->area?->city ?? 'Jabodetabek');
@@ -131,7 +138,7 @@ class Plumber extends Component
                     '@type' => 'AdministrativeArea',
                     'name' => "Kecamatan {$d}",
                 ], $this->cityData['districts'] ?? []) ?: "{$cityName}, {$provinceName}")
-                : ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali']);
+                : ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali']);
 
         $address = [
             '@type' => 'PostalAddress',
@@ -149,11 +156,11 @@ class Plumber extends Component
             '@context' => 'https://schema.org',
             '@type' => 'Plumber',
             'name' => $this->name,
-            'legalName' => 'PT JAWA JAYA ROOTER',
+            'legalName' => 'PT JAWA JAYA GROUP',
             'url' => $canonicalUrl,
             'image' => $imageUrl,
             'telephone' => $this->telephone,
-            'priceRange' => 'Mulai Rp ' . number_format((float) $resolvedPrice, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange((int) $resolvedPrice),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -177,8 +184,10 @@ class Plumber extends Component
             ],
             'parentOrganization' => [
                 '@type' => 'Organization',
-                'name' => 'PT JAWA JAYA ROOTER',
-                'url' => url('/'),
+                '@id' => url('/#organization'),
+                'name' => 'PT Jawa Jaya Group',
+                'legalName' => 'PT Jawa Jaya Group',
+                'url' => (string) (config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/'),
             ],
         ];
 

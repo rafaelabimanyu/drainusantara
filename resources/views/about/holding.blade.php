@@ -3,15 +3,15 @@
 @section('content')
 @php
     $whatsappNumber = config('app.whatsapp_number') ?: '6285609009009';
-    $b2bWaText = urlencode("Halo Tim Administrasi Drainusantara (PT Jawa Jaya Rooter), kami ingin berkonsultasi mengenai pengadaan jasa sanitasi pipa komersial dan kelengkapan administrasi faktur pajak / SPK.");
+    $b2bWaText = urlencode("Halo Tim Administrasi Drainusantara (PT Jawa Jaya Group), kami ingin berkonsultasi mengenai pengadaan jasa sanitasi pipa komersial dan kelengkapan administrasi faktur pajak / SPK.");
     $b2bWaUrl = "https://wa.me/{$whatsappNumber}?text={$b2bWaText}";
 @endphp
 
 <x-about.subnav 
-    active-title="Induk PT Jawa Jaya Rooter"
+    active-title="Induk PT Jawa Jaya Group"
     eyebrow="Tata Kelola & Ekosistem Korporat"
-    heading="Sinergi Ekosistem PT Jawa Jaya Rooter"
-    subheading="Drainusantara beroperasi sebagai unit spesialis pelancaran pipa mekanis terpadu di bawah naungan PT JAWA JAYA ROOTER, memadukan keandalan teknis armada lapangan dengan tata kelola administrasi perseroan yang transparan dan akuntabel."
+    heading="Sinergi Ekosistem PT Jawa Jaya Group"
+    subheading="Drainusantara beroperasi sebagai unit spesialis pelancaran pipa mekanis terpadu di bawah naungan PT JAWA JAYA GROUP, memadukan keandalan teknis armada lapangan dengan tata kelola administrasi perseroan yang transparan dan akuntabel."
     :bg-image="asset('assets/banner/hero-profil-perusahaan-drainusantara.webp')"
 />
 
@@ -20,16 +20,16 @@
         
         <div class="max-w-3xl mb-12 reveal-soft">
             <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
-                SINERGI EKOSISTEM BISNIS &bull; PT JAWA JAYA ROOTER
+                SINERGI EKOSISTEM BISNIS &bull; PT JAWA JAYA GROUP
             </p>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 Sinergi Infrastruktur Industri &amp; Layanan Presisi Tanpa Bongkar
             </h2>
             <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Sebagai bagian terintegrasi dari <strong>PT JAWA JAYA ROOTER</strong>, Drainusantara memadukan disiplin manajemen korporat yang akuntabel dengan keahlian rekayasa sanitasi pipa modern. Sebagai entitas induk perseroan, <strong>PT JAWA JAYA ROOTER</strong> memayungi operasional perpipaan mekanis, rantai pasok mesin rotary Ridgid, serta pengembangan teknologi inspeksi visual drainase di Indonesia.
+                Sebagai bagian terintegrasi dari <strong>PT JAWA JAYA GROUP</strong>, Drainusantara memadukan disiplin manajemen korporat yang akuntabel dengan keahlian rekayasa sanitasi pipa modern. Sebagai entitas induk perseroan, <strong>PT JAWA JAYA GROUP</strong> memayungi operasional perpipaan mekanis, rantai pasok mesin rotary Ridgid, serta pengembangan teknologi inspeksi visual drainase di Indonesia.
             </p>
             <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Dukungan legalitas perseroan resmi dan manajemen pusat dari <strong>PT JAWA JAYA ROOTER</strong> memungkinkan Drainusantara menyediakan armada teknisi siaga yang terstandarisasi APD K3 lengkap, legalitas administrasi e-Faktur PPN resmi, penerbitan BAST/SPK untuk B2B, serta perlindungan garansi pengerjaan 30 hari kalender.
+                Dukungan legalitas perseroan resmi dan manajemen pusat dari <strong>PT JAWA JAYA GROUP</strong> memungkinkan Drainusantara menyediakan armada teknisi siaga yang terstandarisasi APD K3 lengkap, legalitas administrasi e-Faktur PPN resmi, penerbitan BAST/SPK untuk B2B, serta perlindungan garansi pengerjaan 30 hari kalender.
             </p>
         </div>
 
@@ -205,13 +205,13 @@
         <div class="mt-12 bg-slate-900 text-white p-6 sm:p-8 rounded-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6 reveal-soft">
             <div class="max-w-2xl">
                 <span class="text-xs font-bold uppercase tracking-wider text-sky-400 block mb-1">
-                    Pengadaan Resmi &amp; Kemitraan Korporat &bull; PT JAWA JAYA ROOTER
+                    Pengadaan Resmi &amp; Kemitraan Korporat &bull; PT JAWA JAYA GROUP
                 </span>
                 <h3 class="text-xl font-bold text-white tracking-tight">
-                    Kerja Sama Pengadaan &amp; Kemitraan B2B PT JAWA JAYA ROOTER
+                    Kerja Sama Pengadaan &amp; Kemitraan B2B PT JAWA JAYA GROUP
                 </h3>
                 <p class="text-slate-300 text-xs sm:text-sm mt-1 leading-relaxed">
-                    Tim administrasi dan legal PT JAWA JAYA ROOTER siap menerbitkan Surat Penawaran Resmi, SPK berkala, dokumen BAST, dan e-Faktur PPN 11% untuk kebutuhan audit pengadaan instansi dan perusahaan Anda.
+                    Tim administrasi dan legal PT JAWA JAYA GROUP siap menerbitkan Surat Penawaran Resmi, SPK berkala, dokumen BAST, dan e-Faktur PPN 11% untuk kebutuhan audit pengadaan instansi dan perusahaan Anda.
                 </p>
             </div>
             <div class="shrink-0">

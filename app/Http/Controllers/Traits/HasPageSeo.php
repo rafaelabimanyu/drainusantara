@@ -91,7 +91,13 @@ trait HasPageSeo
             config('services.social.x'),
         ];
 
-        return array_values(array_filter($urls, fn ($url) => ! empty($url) && is_string($url) && filter_var($url, FILTER_VALIDATE_URL)));
+        return array_values(array_filter(
+            array_map(static fn ($url): ?string => is_string($url) ? trim($url) : null, $urls),
+            static fn (?string $url): bool => $url !== null
+                && $url !== ''
+                && ! str_contains($url, 'cid=drainusantara')
+                && filter_var($url, FILTER_VALIDATE_URL) !== false
+        ));
     }
 
     /**
@@ -102,9 +108,9 @@ trait HasPageSeo
         return [
             '@type' => 'Organization',
             '@id' => url('/#organization'),
-            'name' => 'PT Jawa Jaya Rooter',
-            'legalName' => 'PT Jawa Jaya Rooter',
-            'url' => url('/'),
+            'name' => 'PT Jawa Jaya Group',
+            'legalName' => 'PT Jawa Jaya Group',
+            'url' => (string) (config('services.company.holding_url') ?: 'https://jawajayagroup.co.id/'),
             'logo' => asset('images/logo/WebIcon.webp'),
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),

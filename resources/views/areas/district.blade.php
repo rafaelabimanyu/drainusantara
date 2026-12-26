@@ -44,7 +44,7 @@
     $serviceCategories = $area->resolved_service_categories;
     $displayGalleries = ($galleries ?? collect())->take(3);
     $analysis = $area->resolved_district_analysis;
-    $districtHeroHeadline = $area->cta_headline ?: "Jasa Saluran Pipa Mampet <span class=\"text-sky-700\">{$area->district}</span>, {$area->city} — Tukang Pipa &amp; WC Mampet Terdekat";
+    $districtHeroHeadline = $area->cta_headline ?: "Jasa Pipa Mampet <span class=\"text-sky-700\">{$area->district}</span>, {$area->city} Tanpa Bongkar";
 @endphp
 
 @push('styles')
@@ -128,7 +128,11 @@
                         <div class="bg-white p-3 sm:p-3.5 rounded-lg border border-slate-200 shadow-2xs flex flex-col justify-between gap-1 text-left">
                             <div class="text-[11px] text-slate-500 font-semibold leading-tight">Estimasi Biaya</div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>
@@ -278,12 +282,24 @@
                                 <span class="leading-relaxed">{{ $regProfile['technical_solution'] }}</span>
                             </div>
                         </div>
+                        @if(!empty($regProfile['dispatch_route_note']))
+                            <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-600">
+                                <span class="font-semibold text-slate-800">Rute &amp; Akses Posko:</span>
+                                <span>{{ $regProfile['dispatch_route_note'] }}</span>
+                            </div>
+                        @endif
                         @if(!empty($regProfile['prominent_areas']))
                             <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500">
                                 <span class="font-semibold text-slate-700">Area &amp; Koridor Reaksi Cepat:</span>
                                 <span>{{ implode(' • ', $regProfile['prominent_areas']) }}</span>
                             </div>
                         @endif
+                        <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span class="text-slate-600">Butuh cakupan posko se-kota?</span>
+                            <a href="{{ route('area.city', ['city' => $citySlug]) }}" class="font-bold text-sky-700 hover:text-sky-900 underline">
+                                Jasa Saluran Pipa Mampet {{ $area->city }}
+                            </a>
+                        </div>
                     </div>
 
                     <!-- Hint Geser di Mobile -->
@@ -487,46 +503,32 @@
                 </p>
             </div>
 
-            <div class="flex md:hidden items-center justify-start gap-1.5 text-xs text-sky-700 font-medium mb-3 px-1" aria-hidden="true">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                <span>Geser untuk melihat standar SOP lain</span>
-            </div>
-
-            <div class="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 md:gap-5 pb-3 pt-1 px-4 -mx-4 md:mx-0 md:px-0">
-                @foreach($advantages as $idx => $adv)
-                    <div class="w-[84vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center bg-white rounded-xl border border-slate-200 border-t-2 border-t-sky-700 p-5 sm:p-6 shadow-2xs hover:border-sky-500 transition-all card-lift flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                @foreach(array_slice($advantages, 0, 3) as $idx => $adv)
+                    <div class="bg-white rounded-lg border border-slate-200 border-t-2 border-t-sky-700 p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-2.5 py-1 rounded-md bg-sky-50 border border-sky-200 text-sky-800 font-extrabold text-[11px] flex items-center gap-1.5 font-mono">
-                                    <svg class="w-3.5 h-3.5 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-800 font-extrabold text-[11px] font-mono">
                                     {{ $adv['code'] ?? ('SOP-0' . ($idx + 1)) }}
                                 </span>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                                     {{ $adv['badge'] ?? 'Standar Terverifikasi' }}
                                 </span>
                             </div>
-                            <h3 class="text-base font-extrabold text-slate-900 tracking-tight mb-2">
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight mb-1.5">
                                 {{ $adv['title'] }}
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                            <p class="text-xs text-slate-600 leading-relaxed">
                                 {{ $adv['description'] }}
                             </p>
-
-                            @if(!empty($adv['checkpoints']))
-                            <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                                @foreach($adv['checkpoints'] as $cp)
-                                <div class="flex items-start gap-2">
-                                    <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                    <span class="text-slate-600 font-medium text-[11px] sm:text-xs leading-snug">{{ $cp }}</span>
-                                </div>
-                                @endforeach
-                            </div>
-                            @endif
                         </div>
                     </div>
                 @endforeach
+            </div>
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs font-bold">
+                <a href="{{ route('about.k3') }}" class="text-sky-700 hover:text-sky-900 underline">Pelajari SOP K3 Lengkap</a>
+                <span class="text-slate-300" aria-hidden="true">|</span>
+                <a href="{{ route('about.warranty') }}" class="text-sky-700 hover:text-sky-900 underline">Ketentuan Garansi 30 Hari</a>
             </div>
         </div>
     </section>
@@ -588,39 +590,34 @@
                             ],
                         };
                     @endphp
-                    <div class="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center bg-white rounded-lg border border-slate-200 p-5 space-y-3 shadow-2xs hover:border-sky-300 transition-colors flex flex-col justify-between group">
+                    <div class="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center bg-white rounded-lg border border-slate-200 p-4 space-y-2.5 hover:border-sky-300 transition-colors flex flex-col justify-between group">
                         <div>
-                            <div class="flex items-center justify-between gap-3 mb-3 pb-3 border-b border-slate-200/70">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-md {{ $badgeStyle['bg'] }} {{ $badgeStyle['border'] }} {{ $badgeStyle['text'] }} border flex items-center justify-center shrink-0 shadow-2xs">
-                                        <x-area.building-category-icon :category="$secKey" class="w-5 h-5 {{ $badgeStyle['text'] }}" />
+                            <div class="flex items-center justify-between gap-2 mb-2.5 pb-2.5 border-b border-slate-200/70">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-md {{ $badgeStyle['bg'] }} {{ $badgeStyle['border'] }} {{ $badgeStyle['text'] }} border flex items-center justify-center shrink-0">
+                                        <x-area.building-category-icon :category="$secKey" class="w-4 h-4 {{ $badgeStyle['text'] }}" />
                                     </div>
-                                    <span class="px-2.5 py-0.5 rounded text-[11px] font-bold {{ $badgeStyle['badge'] }} border">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold {{ $badgeStyle['badge'] }} border">
                                         {{ $sector['title'] }}
                                     </span>
                                 </div>
-                                <span class="text-[11px] text-slate-400 font-semibold uppercase shrink-0">{{ $area->district }}</span>
+                                <span class="text-[11px] text-slate-500 font-semibold uppercase shrink-0">{{ $area->district }}</span>
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 tracking-tight leading-snug">
+                            <h3 class="text-sm font-bold text-slate-900 tracking-tight leading-snug">
                                 {{ $sector['scope'] }}
                             </h3>
-                            <div class="mt-3 space-y-2 text-xs">
-                                <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200">
-                                    <div class="text-[11px] font-bold text-rose-700">Kendala Umum:</div>
-                                    <p class="text-slate-600 mt-0.5 leading-relaxed">{{ $sector['problem'] }}</p>
-                                </div>
-                                <div class="bg-slate-50 p-2.5 rounded-md border border-slate-200">
-                                    <div class="text-[11px] font-bold text-emerald-700">Penanganan Teknisi:</div>
-                                    <p class="text-slate-600 mt-0.5 leading-relaxed">{{ $sector['solution'] }}</p>
-                                </div>
-                            </div>
+                            <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                                {{ $sector['solution'] }}
+                            </p>
                         </div>
 
-                        <div class="pt-3 border-t border-slate-200/60 mt-3">
+                        <div class="pt-2.5 border-t border-slate-200/60 mt-2 flex items-center justify-between gap-2 text-xs font-bold">
+                            <a href="{{ route('services.index') }}" class="text-slate-700 hover:text-sky-700 transition-colors">
+                                Detail Layanan
+                            </a>
                             <a href="{{ $emergencyWaUrl }}" target="_blank" rel="noopener noreferrer"
-                               class="text-xs font-bold text-sky-800 hover:text-sky-950 flex items-center gap-1.5 transition-colors">
-                                <span>Konsultasi Sektor {{ $sector['title'] }}</span>
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                               class="text-sky-700 hover:text-sky-900">
+                                Konsultasi WA
                             </a>
                         </div>
                     </div>
@@ -743,23 +740,25 @@
                 </div>
 
                 <div class="divide-y divide-slate-200 bg-white">
-                    @foreach($comparisons as $comp)
-                        <div class="grid grid-cols-1 md:grid-cols-12 p-4 text-xs gap-3 items-start hover:bg-slate-50 transition-colors">
-                            <div class="md:col-span-3 font-bold text-slate-900 flex items-center gap-1.5">
-                                <span class="font-mono text-slate-400 font-bold">&bull;</span>
-                                <span>{{ $comp['aspect'] }}</span>
+                    @foreach(array_slice($comparisons, 0, 4) as $comp)
+                        <div class="grid grid-cols-1 md:grid-cols-12 p-3.5 text-xs gap-2.5 items-start hover:bg-slate-50 transition-colors">
+                            <div class="md:col-span-3 font-bold text-slate-900">
+                                {{ $comp['aspect'] }}
                             </div>
-                            <div class="md:col-span-4 text-slate-600 leading-relaxed bg-rose-50/50 p-2.5 rounded-md border border-rose-100">
-                                <span class="font-bold text-rose-800 block mb-0.5">Metode Konvensional:</span>
+                            <div class="md:col-span-4 text-slate-600 leading-relaxed">
                                 {{ $comp['tukang'] }}
                             </div>
-                            <div class="md:col-span-5 text-slate-700 leading-relaxed bg-emerald-50/50 p-2.5 rounded-md border border-emerald-100">
-                                <span class="font-bold text-emerald-800 block mb-0.5">SOP Drainusantara:</span>
+                            <div class="md:col-span-5 text-slate-800 font-medium leading-relaxed">
                                 {{ $comp['drainusantara'] }}
                             </div>
                         </div>
                     @endforeach
                 </div>
+            </div>
+            <div class="mt-4 text-center">
+                <a href="{{ route('how-it-works') }}" class="text-xs font-bold text-sky-700 hover:text-sky-900 underline">
+                    Lihat 5 Tahap Cara Kerja Mekanis Drainusantara
+                </a>
             </div>
 
             <!-- Trust Emblem / Jaminan Kepercayaan -->
@@ -775,7 +774,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-300 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         100% Non-Destruktif
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-sky-800 border border-sky-300 shadow-2xs">
@@ -1041,7 +1040,10 @@
                     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs hover:border-sky-300 transition-colors">
                         <button type="button" 
                                 @click="active = (active === {{ $idx }} ? null : {{ $idx }})"
-                                class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-900 hover:text-sky-700 transition-colors cursor-pointer">
+                                aria-expanded="false"
+                                :aria-expanded="active === {{ $idx }} ? 'true' : 'false'"
+                                aria-controls="district-faq-ans-{{ $idx }}"
+                                class="w-full flex items-center justify-between p-4 text-left font-bold text-slate-900 hover:text-sky-700 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 cursor-pointer">
                             <div class="flex items-center gap-3 pr-4">
                                 <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">
                                     {{ $idx + 1 }}
@@ -1050,12 +1052,16 @@
                             </div>
                             <svg class="w-4 h-4 shrink-0 transform transition-transform duration-200 text-slate-400" 
                                  :class="{ 'rotate-180 text-sky-700': active === {{ $idx }} }" 
-                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div x-show="active === {{ $idx }}" x-cloak class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
-                            <p>{{ $faq['answer'] }}</p>
+                        <div id="district-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                            <div class="faq-panel-inner">
+                                <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
+                                    <p>{{ $faq['answer'] }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach
@@ -1074,7 +1080,11 @@
                 {{ $cta['headline'] }}
             </h2>
             <p class="text-slate-300 text-xs sm:text-sm mt-2 max-w-lg mx-auto leading-relaxed">
-                Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, estimasi mulai {{ $startingPriceFormatted }} (No Cure No Pay), konsultasi gratis via WhatsApp, dan dilindungi garansi 30 hari.
+                @if(\App\Models\SiteSetting::showPublicPricing())
+                    Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, estimasi mulai {{ $startingPriceFormatted }} (No Cure No Pay), konsultasi gratis via WhatsApp, dan dilindungi garansi 30 hari.
+                @else
+                    Teknisi siaga kami siap meluncur ke titik lokasi Anda di {{ $area->district }}, {{ $area->city }}. Penanganan mekanis tanpa bongkar keramik, konsultasi estimasi gratis via WhatsApp (No Cure No Pay), dan dilindungi garansi resmi 30 hari.
+                @endif
             </p>
 
             <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">

@@ -54,10 +54,10 @@
 
     <!-- Backdrop overlay -->
     <div x-show="sidebarOpen"
-         x-transition:enter="transition-opacity ease-linear duration-300"
+         x-transition:enter="transition-opacity ease-out duration-200"
          x-transition:enter-start="opacity-0"
          x-transition:enter-end="opacity-100"
-         x-transition:leave="transition-opacity ease-linear duration-200"
+         x-transition:leave="transition-opacity ease-in duration-120"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
          @click="sidebarOpen = false"
@@ -67,21 +67,21 @@
     <!-- Slide-in Drawer Container -->
     <div x-ref="drawerPanel"
          x-show="sidebarOpen"
-         x-transition:enter="transition ease-in-out duration-300 transform"
+         x-transition:enter="transition ease-out duration-250 transform"
          x-transition:enter-start="translate-x-full"
          x-transition:enter-end="translate-x-0"
-         x-transition:leave="transition ease-in-out duration-200 transform"
+         x-transition:leave="transition ease-in duration-150 transform"
          x-transition:leave-start="translate-x-0"
          x-transition:leave-end="translate-x-full"
          class="fixed inset-y-0 right-0 max-w-xs w-full bg-white border-l border-slate-200 shadow-xl flex flex-col justify-between overflow-hidden">
         
        
         <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 shrink-0 bg-slate-900">
-            <h2 id="mobile-drawer-title" class="min-w-0 pr-3">
+            <div id="mobile-drawer-title" class="min-w-0 pr-3">
                 <div class="inline-flex items-center px-2.5 py-1.5 rounded-md">
                     <img src="{{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }}" srcset="{{ asset('images/logo/TEKSBRAND-TAGLINE-224.webp') }} 224w, {{ asset('images/logo/TEKSBRAND-TAGLINE-448.webp') }} 448w, {{ asset('images/logo/TEKSBRAND-TAGLINE.webp') }} 1198w" sizes="224px" alt="Drainusantara: Menu &amp; Layanan" class="block h-auto w-44 max-w-full object-contain" width="1198" height="208">
                 </div>
-            </h2>
+            </div>
             <button @click="sidebarOpen = false" 
                     x-ref="closeButton"
                     type="button"
@@ -282,7 +282,7 @@
                     <a href="{{ route('about.holding') }}" 
                        @click="sidebarOpen = false" 
                        class="flex items-center px-3 py-2 rounded-md text-xs font-semibold transition-colors min-h-11 focus:outline-hidden focus:ring-2 focus:ring-sky-600 {{ request()->routeIs('about.holding') ? 'bg-sky-50 text-sky-700 font-bold border border-sky-200/60' : 'text-slate-700 hover:text-sky-700 hover:bg-white' }}">
-                        <span>Induk PT Jawa Jaya Rooter</span>
+                        <span>Induk PT Jawa Jaya Group</span>
                     </a>
 
                     <a href="{{ route('about.k3') }}" 

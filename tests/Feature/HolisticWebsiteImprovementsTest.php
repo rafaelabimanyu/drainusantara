@@ -21,7 +21,7 @@ class HolisticWebsiteImprovementsTest extends TestCase
         $view->assertSee('419');
         $view->assertSee('Sesi Keamanan Halaman Telah Berakhir');
         $view->assertSee('Segarkan Halaman');
-        $view->assertSee('PT JAWA JAYA ROOTER');
+        $view->assertSee('PT JAWA JAYA GROUP');
         $view->assertSee('0856-0900-9009');
     }
 
@@ -34,7 +34,7 @@ class HolisticWebsiteImprovementsTest extends TestCase
 
         $view->assertSee('503');
         $view->assertSee('Platform Sedang Pemeliharaan Sistem');
-        $view->assertSee('PT Jawa Jaya Rooter');
+        $view->assertSee('PT Jawa Jaya Group');
         $view->assertSee('0856-0900-9009');
         $view->assertSee('No Cure No Pay');
         $view->assertSee('Garansi 30 Hari');
@@ -68,14 +68,14 @@ class HolisticWebsiteImprovementsTest extends TestCase
     }
 
     /**
-     * Test about holding page displays "Induk PT Jawa Jaya Rooter" strictly without "Struktur Holding".
+     * Test about holding page displays "Induk PT Jawa Jaya Group" strictly without "Struktur Holding".
      */
-    public function test_holding_subnav_displays_induk_pt_jawa_jaya_rooter(): void
+    public function test_holding_subnav_displays_induk_pt_jawa_jaya_group(): void
     {
         $response = $this->get(route('about.holding'));
 
         $response->assertStatus(200);
-        $response->assertSee('Induk PT Jawa Jaya Rooter');
+        $response->assertSee('Induk PT Jawa Jaya Group');
         $response->assertDontSee('Struktur Holding');
     }
 
@@ -198,7 +198,7 @@ class HolisticWebsiteImprovementsTest extends TestCase
         $view->assertSee('403');
         $view->assertSee('Akses Halaman Dibatasi oleh Sistem');
         $view->assertSee('Kembali ke Beranda');
-        $view->assertSee('PT JAWA JAYA ROOTER');
+        $view->assertSee('PT JAWA JAYA GROUP');
         $view->assertSee('0856-0900-9009');
     }
 
@@ -259,13 +259,62 @@ class HolisticWebsiteImprovementsTest extends TestCase
     }
 
     /**
-     * Test holding page breadcrumb JSON-LD explicitly uses Induk PT Jawa Jaya Rooter.
+     * Test holding page breadcrumb JSON-LD explicitly uses Induk PT Jawa Jaya Group.
      */
-    public function test_holding_page_breadcrumb_uses_induk_pt_jawa_jaya_rooter(): void
+    public function test_holding_page_breadcrumb_uses_induk_pt_jawa_jaya_group(): void
     {
         $response = $this->get(route('about.holding'));
 
         $response->assertStatus(200);
-        $response->assertSee('Induk PT Jawa Jaya Rooter');
+        $response->assertSee('Induk PT Jawa Jaya Group');
+        $response->assertDontSee('Jawa Jaya Rooter');
+    }
+
+    /**
+     * Test entity rename migration normalizes legacy and bare entity variants to PT Jawa Jaya Group without doubling PT.
+     */
+    public function test_entity_rename_migration_normalizes_all_variants_to_pt_jawa_jaya_group(): void
+    {
+        $faqId = \Illuminate\Support\Facades\DB::table('faqs')->insertGetId([
+            'question' => 'Apakah Drainusantara bagian dari Jawa Jaya Rooter?',
+            'answer' => 'Resmi di bawah PT Jawa Jaya Rooter, PT. Jawa Jaya Rooter, dan Jawa Jaya Group (https://jawajayagroup.co.id/).',
+            'category' => 'Umum',
+            'order' => 999,
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $articleId = \Illuminate\Support\Facades\DB::table('articles')->insertGetId([
+            'title' => 'Profil JAWA JAYA ROOTER',
+            'slug' => 'profil-entitas-test-rename',
+            'excerpt' => 'Unit bisnis PT Jawa Jaya Rooter',
+            'content' => '<p>Dikelola oleh Jawa Jaya Rooter & PT Jawa Jaya Group.</p>',
+            'tags' => 'Drainusantara, PT Jawa Jaya Rooter',
+            'meta_title' => 'Drainusantara | PT Jawa Jaya Rooter',
+            'meta_description' => 'Layanan resmi jawa jaya rooter',
+            'is_published' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $migration = require database_path('migrations/2026_12_26_000001_rename_jawa_jaya_rooter_to_jawa_jaya_group.php');
+        $migration->up();
+        // Second run proves idempotency and no doubled "PT PT".
+        $migration->up();
+
+        $faq = \Illuminate\Support\Facades\DB::table('faqs')->where('id', $faqId)->first();
+        $this->assertSame('Apakah Drainusantara bagian dari PT Jawa Jaya Group?', $faq->question);
+        $this->assertSame(
+            'Resmi di bawah PT Jawa Jaya Group, PT Jawa Jaya Group, dan PT Jawa Jaya Group (https://jawajayagroup.co.id/).',
+            $faq->answer
+        );
+
+        $article = \Illuminate\Support\Facades\DB::table('articles')->where('id', $articleId)->first();
+        $this->assertSame('Profil PT JAWA JAYA GROUP', $article->title);
+        $this->assertSame('Drainusantara, PT Jawa Jaya Group', $article->tags);
+        $this->assertSame('Layanan resmi pt jawa jaya group', $article->meta_description);
+        $this->assertStringNotContainsString('PT PT', $article->content);
+        $this->assertStringNotContainsString('Rooter', $article->content);
     }
 }

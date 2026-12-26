@@ -11,11 +11,35 @@
 
 <div class="bg-slate-50 min-h-screen py-6 sm:py-10 lg:py-12 border-b border-slate-200"
      x-data="{
-        scrollProgress: 0,
+        scrollScale: 0,
+        rafId: null,
         copied: false,
+        init() {
+            this.updateScroll();
+        },
+        scheduleScroll() {
+            if (this.rafId) return;
+            this.rafId = window.requestAnimationFrame(() => {
+                this.rafId = null;
+                this.updateScroll();
+            });
+        },
         updateScroll() {
+            const target = this.$refs.articleBody;
+            if (target) {
+                const rect = target.getBoundingClientRect();
+                const readable = Math.max(1, target.offsetHeight - window.innerHeight * 0.55);
+                const passed = Math.max(0, window.innerHeight * 0.25 - rect.top);
+                this.scrollScale = Math.min(1, Math.max(0, passed / readable));
+                return;
+            }
             const h = document.documentElement.scrollHeight - window.innerHeight;
-            this.scrollProgress = h > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / h) * 100))) : 0;
+            this.scrollScale = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+        },
+        handleBodyLightbox(event) {
+            const trigger = event.target.closest('[data-lightbox-src]');
+            if (!trigger || !window.__openLightbox) return;
+            window.__openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption || '');
         },
         copyLink() {
             navigator.clipboard.writeText('{{ $currentUrl }}');
@@ -23,11 +47,13 @@
             setTimeout(() => this.copied = false, 2500);
         }
      }"
-     @scroll.window="updateScroll()">
+     @scroll.window.passive="scheduleScroll()"
+     @resize.window.passive="scheduleScroll()">
 
-    <!-- Fixed Top Reading Progress Bar -->
-    <div class="fixed top-0 left-0 h-1 bg-sky-600 z-50 transition-all duration-75 ease-out shadow-xs"
-         :style="'width: ' + scrollProgress + '%'"></div>
+    <!-- Fixed 2px GPU-Composited Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-bar" :style="'transform: scaleX(' + scrollScale + ')'"></div>
+    </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -234,8 +260,20 @@
                 @endif
 
                 <!-- Rendered Markdown & HTML Content with Rich Typography & Shortcodes -->
-                <div class="article-content prose prose-slate max-w-none text-slate-700 leading-relaxed">
-                    {!! $article->rendered_content !!}
+                @php
+                    $rawRenderedContent = $article->rendered_content;
+                    $articleBodyContent = preg_replace(
+                        ['/<h1(?=[\s>\/])([^>]*)>/i', '/<\/h1\s*>/i'],
+                        ['<h2$1>', '</h2>'],
+                        $rawRenderedContent
+                    ) ?? $rawRenderedContent;
+                @endphp
+                <div x-ref="articleBody"
+                     @click="handleBodyLightbox($event)"
+                     @keydown.enter="handleBodyLightbox($event)"
+                     @keydown.space.prevent="if ($event.target.closest('[data-lightbox-src]')) handleBodyLightbox($event)"
+                     class="article-content prose prose-slate max-w-none text-slate-700 leading-relaxed">
+                    {!! $articleBodyContent !!}
                 </div>
 
                 <!-- Interkoneksi Silo Wilayah & Layanan (Internal Linking Contextual) -->
@@ -328,18 +366,45 @@
                 </div>
 
                 <!-- Google E-E-A-T Author & Technical Reviewer Credentials Box -->
-                <div class="mt-8 p-5 sm:p-6 rounded-xl bg-slate-900 text-white border border-slate-800 shadow-xs">
+                @php
+                    $authorInfo = $articleAuthor ?? [
+                        'name' => 'Wibowo Pratikno',
+                        'role' => 'Founder & Kepala Operasional Teknis (PT Jawa Jaya Group)',
+                        'initials' => 'WP',
+                        'photo_url' => null,
+                        'profile_url' => route('about.profile'),
+                    ];
+                @endphp
+                <div class="mt-8 p-5 sm:p-6 rounded-lg bg-slate-900 text-white border border-slate-800">
                     <div class="flex flex-col sm:flex-row items-start gap-4">
-                        <div class="w-12 h-12 rounded-lg bg-sky-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs">
-                            DN
-                        </div>
+                        @if(!empty($authorInfo['photo_url']))
+                            <img src="{{ $authorInfo['photo_url'] }}"
+                                 alt="{{ $authorInfo['name'] }} - {{ $authorInfo['role'] }}"
+                                 width="56"
+                                 height="56"
+                                 loading="lazy"
+                                 decoding="async"
+                                 class="w-14 h-14 rounded-lg object-cover border border-slate-700 shrink-0">
+                        @else
+                            <div class="w-12 h-12 rounded-lg bg-sky-700 text-white flex items-center justify-center font-black text-sm shrink-0 border border-sky-600">
+                                {{ $authorInfo['initials'] }}
+                            </div>
+                        @endif
                         <div class="space-y-2">
                             <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="text-sm font-extrabold text-white">Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara</h4>
+                                <a href="{{ $authorInfo['profile_url'] }}" class="text-sm font-extrabold text-white hover:text-sky-300 transition-colors">
+                                    {{ $authorInfo['name'] }}
+                                </a>
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
-                                    PT Jawa Jaya Rooter
+                                    {{ $authorInfo['role'] }}
+                                </span>
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                    PT Jawa Jaya Group
                                 </span>
                             </div>
+                            <p class="text-[11px] font-semibold text-sky-300">
+                                Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara
+                            </p>
                             <p class="text-xs text-slate-300 leading-relaxed">
                                 Seluruh materi edukasi dan instruksi teknis di halaman ini disusun berdasarkan standar operasional prosedur (SOP) sanitasi pipa, sertifikasi pengoperasian mesin rotary spiral elektrik, kepatuhan K3 keselamatan kerja pemipaan, serta pengalaman lebih dari 10 tahun menangani ribuan kasus saluran buntu di seluruh Indonesia.
                             </p>
@@ -386,7 +451,7 @@
                 <!-- 24-Hour Emergency Help Widget -->
                 <div class="bg-slate-900 text-white rounded-xl p-6 border border-slate-800 shadow-xs space-y-4">
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                         Armada Teknisi Siaga 24 Jam
                     </div>
 
@@ -395,7 +460,7 @@
                     </h3>
 
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Layanan darurat pelancaran wastafel, kloset, talang, dan pipa pembuangan untuk Jabodetabek, Bandung, Semarang, Demak, Bali, dan Lampung.
+                        Layanan darurat pelancaran wastafel, kloset, talang, dan pipa pembuangan untuk seluruh Pulau Jawa (Jabodetabek, Banten, Bandung, Semarang, Yogyakarta, Surabaya), Medan (Sumatera Utara), Lampung, dan Bali.
                     </p>
 
                     <div class="pt-2">

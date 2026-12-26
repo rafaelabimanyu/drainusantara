@@ -35,7 +35,7 @@
         : "Halo Tim Drainusantara, saya membutuhkan jasa pelancaran pipa saluran mampet di area {$cityData['name']}. Mohon info estimasi biaya dan kedatangan teknisi ke lokasi.";
     $cityWaUrl = "https://wa.me/{$whatsappNumber}?text=" . urlencode($customWaText);
     
-    $heroHeadline = $area->cta_headline ?: "Jasa Saluran Pipa Mampet <span class=\"text-sky-700\">{$cityData['name']}</span> &amp; Tukang Saluran Mampet 24 Jam";
+    $heroHeadline = $area->cta_headline ?: "Jasa Saluran Pipa Mampet <span class=\"text-sky-700\">{$cityData['name']}</span> Tanpa Bongkar Keramik";
     $startingPriceFormatted = 'Rp ' . number_format($area->resolved_price, 0, ',', '.');
     
     $heroBgImage = $resolvedAreaImage ?? $area->resolved_hero_image;
@@ -55,7 +55,7 @@
             'specs' => [
                 'Mengikis kerak lemak jenuh tanpa merusak sifon',
                 'Aman untuk sambungan pipa PVC leher angsa',
-                'Pengerjaan 30-45 menit rapi tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => $area->resolved_price,
@@ -195,7 +195,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-8 space-y-5 sm:space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         <span>POSKO ARMADA SIAGA 24 JAM WILAYAH {{ strtoupper($cityData['name']) }}</span>
                     </div>
 
@@ -245,7 +245,11 @@
                                 <div class="text-[11px] text-slate-500 font-semibold leading-tight">Estimasi Biaya</div>
                             </div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Mulai {{ $startingPriceFormatted }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>
@@ -392,7 +396,7 @@
                         <div class="absolute inset-0 bg-linear-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4 text-white">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-bold uppercase tracking-wider mb-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
                                 Posko Siaga Aktif
                             </span>
                             <h4 class="text-base font-extrabold text-white">Armada Teknisi Wilayah {{ $cityData['name'] }}</h4>
@@ -438,6 +442,12 @@
                                 <span class="leading-relaxed">{{ $regProfile['technical_solution'] }}</span>
                             </div>
                         </div>
+                        @if(!empty($regProfile['dispatch_route_note']))
+                            <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-600">
+                                <span class="font-semibold text-slate-800">Rute &amp; Akses Posko:</span>
+                                <span>{{ $regProfile['dispatch_route_note'] }}</span>
+                            </div>
+                        @endif
                         @if(!empty($regProfile['prominent_areas']))
                             <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500">
                                 <span class="font-semibold text-slate-700">Area &amp; Koridor Reaksi Cepat:</span>
@@ -654,7 +664,7 @@
                     SEKTOR PENANGANAN DI {{ strtoupper($cityData['name']) }}
                 </p>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    Jasa Kuras Grease Trap Restoran &amp; Perawatan Pipa Gedung {{ $cityData['name'] }} — Solusi Pipa untuk Beragam Kategori Bangunan
+                    Jasa Kuras Grease Trap Restoran &amp; Perawatan Pipa Gedung {{ $cityData['name'] }} - Solusi Pipa untuk Beragam Kategori Bangunan
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">
                     Dari perumahan residensial, kafe &amp; restoran komersial, hingga gedung bertingkat dan kawasan industri.
@@ -843,7 +853,11 @@
                     Biaya Tukang Pipa Mampet {{ $cityData['name'] }}: Tukang Konvensional vs Standar Drainusantara
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                    Tarif transparan mulai Rp {{ number_format($area->resolved_price, 0, ',', '.') }} dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @if(\App\Models\SiteSetting::showPublicPricing())
+                        Tarif transparan mulai Rp {{ number_format($area->resolved_price, 0, ',', '.') }} dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @else
+                        Estimasi biaya disepakati transparan via WhatsApp sebelum pengerjaan, dengan jaminan No Cure No Pay dan nota garansi resmi 30 hari. Hindari risiko bongkar keramik dan pipa rapuh akibat soda api.
+                    @endif
                 </p>
             </div>
 
@@ -887,7 +901,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emerald-800 border border-emerald-300 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         100% Non-Destruktif
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white text-sky-800 border border-sky-300 shadow-2xs">
@@ -1169,8 +1183,12 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div id="city-faq-ans-{{ $idx }}" x-show="active === {{ $idx }}" x-cloak class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
-                            <p>{{ $faq['answer'] }}</p>
+                        <div id="city-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                            <div class="faq-panel-inner">
+                                <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
+                                    <p>{{ $faq['answer'] }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach

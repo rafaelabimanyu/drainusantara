@@ -35,10 +35,20 @@
                         {{ $service['hero_excerpt'] }}
                     </p>
 
+                    @php
+                        $showPricing = \App\Models\SiteSetting::showPublicPricing();
+                        $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
+                    @endphp
                     <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
                         <div>
                             <span class="text-slate-500 font-medium block">Estimasi Tarif Penanganan:</span>
-                            <strong class="text-lg font-extrabold text-slate-900">Mulai Rp {{ number_format($service['price_starting_from'], 0, ',', '.') }}</strong>
+                            @if($showPricing)
+                                <strong class="text-lg font-extrabold text-slate-900">Mulai Rp {{ number_format($service['price_starting_from'], 0, ',', '.') }}</strong>
+                            @else
+                                <a href="{{ $contextualWaUrl }}" target="_blank" rel="noopener noreferrer" class="text-base sm:text-lg font-extrabold text-emerald-800 hover:text-emerald-900 underline">
+                                    {{ $pricingCta }}
+                                </a>
+                            @endif
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
@@ -93,7 +103,7 @@
                             </div>
                         </div>
                         <div class="px-1 flex items-center justify-between text-xs text-slate-600">
-                            <span class="font-medium text-slate-700">Respon Cepat 30-45 Menit</span>
+                            <span class="font-medium text-slate-700">Respon &amp; Meluncur Secepatnya</span>
                             <span class="text-emerald-700 font-bold">100% Bebas Bongkar</span>
                         </div>
                     </div>
@@ -184,6 +194,13 @@
         </div>
     </section>
 
+    <!-- 3.5. Tabel Transparansi Rentang Estimasi Tarif -->
+    <section class="py-12 lg:py-16 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <x-pricing.transparent-rates :highlight-slug="$service['slug']" />
+        </div>
+    </section>
+
     <!-- 4. Pertanyaan Sering Diajukan (FAQ) -->
     @if(!empty($service['faqs']))
         <section class="py-12 lg:py-16 bg-white border-b border-slate-200">
@@ -195,16 +212,32 @@
                     </h2>
                 </div>
 
-                <div class="space-y-4">
-                    @foreach($service['faqs'] as $faq)
-                        <div class="p-5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
-                            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-2.5">
-                                <span class="text-sky-700 font-extrabold shrink-0">Q:</span>
-                                <span>{{ $faq['question'] }}</span>
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 pl-6 leading-relaxed">
-                                {{ $faq['answer'] }}
-                            </p>
+                <div x-data="{ active: 0 }" class="space-y-3">
+                    @foreach($service['faqs'] as $idx => $faq)
+                        <div class="rounded-lg bg-slate-50 border border-slate-200 overflow-hidden hover:border-sky-300 transition-colors">
+                            <button type="button"
+                                    @click="active = (active === {{ $idx }} ? null : {{ $idx }})"
+                                    aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}"
+                                    :aria-expanded="active === {{ $idx }} ? 'true' : 'false'"
+                                    aria-controls="service-faq-ans-{{ $idx }}"
+                                    class="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600">
+                                <span class="text-sm sm:text-base font-bold text-slate-900 flex items-start gap-2.5">
+                                    <span class="text-sky-700 font-extrabold shrink-0">Q:</span>
+                                    <span>{{ $faq['question'] }}</span>
+                                </span>
+                                <svg class="w-4 h-4 shrink-0 transform transition-transform duration-200 text-slate-400"
+                                     :class="{ 'rotate-180 text-sky-700': active === {{ $idx }} }"
+                                     fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div id="service-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                                <div class="faq-panel-inner">
+                                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-slate-200/80 text-xs sm:text-sm text-slate-600 pl-10 leading-relaxed">
+                                        {{ $faq['answer'] }}
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     @endforeach
                 </div>
@@ -236,7 +269,11 @@
                                 {{ $other['name'] }}
                             </h3>
                             <span class="text-[11px] text-slate-500 font-semibold block mt-2">
-                                Mulai Rp {{ number_format($other['price_starting_from'], 0, ',', '.') }}
+                                @if($showPricing)
+                                    Mulai Rp {{ number_format($other['price_starting_from'], 0, ',', '.') }}
+                                @else
+                                    {{ $pricingCta }}
+                                @endif
                             </span>
                         </a>
                     @endforeach

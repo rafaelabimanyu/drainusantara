@@ -14,8 +14,8 @@ class ServiceFactsMetadataTest extends TestCase
     {
         $faq = $this->page('/tentang-kami/faq');
         $answer = $this->durationAnswer($faq, 'faq-page');
-        $this->assertStringContainsString('30 hingga 45 menit', $answer);
-        $this->assertStringContainsString('1 hingga 2 jam', $answer);
+        $this->assertStringContainsString('secepatnya', $answer);
+        $this->assertStringNotContainsString('menit', strtolower($answer));
         $this->assertSame($answer, $this->durationAnswer($this->page('/'), 'faq'));
 
         $schemas = [];
@@ -48,7 +48,7 @@ class ServiceFactsMetadataTest extends TestCase
     {
         return [
             ['/', 'Jasa Saluran Pipa Mampet Tanpa Bongkar'],
-            ['/tentang-kami/holding', 'Struktur Entitas Induk PT Jawa Jaya Rooter'],
+            ['/tentang-kami/holding', 'Struktur Entitas Induk PT Jawa Jaya Group'],
             ['/tentang-kami/profil', 'Profil Perusahaan: Spesialis Pipa Tanpa Bongkar'],
             ['/tentang-kami/sop-k3', 'Standar SOP K3 & Higienitas Teknisi'],
             ['/tentang-kami/peralatan', 'Peralatan & Teknologi Mesin Pipa Modern'],
@@ -56,9 +56,9 @@ class ServiceFactsMetadataTest extends TestCase
             ['/tentang-kami/garansi', 'Ketentuan Resmi Garansi 30 Hari Kalender'],
             ['/tentang-kami/faq', 'Tanya Jawab (FAQ) Pelancaran Pipa'],
             ['/area', 'Wilayah Jangkauan Teknisi Pipa Mampet'],
-            ['/area/provinsi/banten', 'Jasa Saluran Pipa Mampet Banten - Tanpa Bongkar & Garansi 30 Hari'],
-            ['/area/tangerang-selatan', 'Jasa Saluran Pipa Mampet Tangerang Selatan - Tanpa Bongkar & Garansi 30 Hari'],
-            ['/area/tangerang-selatan/serpong', 'Jasa Saluran Pipa Mampet Serpong, Tangerang Selatan - Tanpa Bongkar & Garansi 30 Hari'],
+            ['/area/provinsi/banten', 'Jasa Saluran Pipa Mampet Banten'],
+            ['/area/tangerang-selatan', 'Jasa Saluran Pipa Mampet Tangerang Selatan'],
+            ['/area/tangerang-selatan/serpong', 'Jasa Pipa Mampet Serpong, Tangerang Selatan'],
             ['/galeri', 'Dokumentasi Hasil Pengerjaan Pipa Mampet'],
             ['/pengetahuan', 'Panduan & Edukasi Perawatan Saluran Pipa'],
         ];

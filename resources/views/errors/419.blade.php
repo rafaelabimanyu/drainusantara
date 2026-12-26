@@ -137,7 +137,7 @@
 
         <!-- Trust Note Footer -->
         <div class="mt-8 text-center text-xs text-slate-500">
-            Unit Layanan Resmi &bull; <strong>PT JAWA JAYA ROOTER</strong> &bull; Hotline Darurat: <strong>0856-0900-9009</strong>
+            Unit Layanan Resmi &bull; <strong>PT JAWA JAYA GROUP</strong> &bull; Hotline Darurat: <strong>0856-0900-9009</strong>
         </div>
 
     </div>

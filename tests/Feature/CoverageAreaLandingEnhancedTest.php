@@ -55,6 +55,8 @@ class CoverageAreaLandingEnhancedTest extends TestCase
 
     public function test_district_landing_page_renders_all_required_differentiated_sections(): void
     {
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
+
         $area = CoverageArea::firstOrCreate(
             ['city' => 'Jakarta Selatan', 'district' => 'Tebet'],
             [

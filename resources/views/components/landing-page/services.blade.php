@@ -7,6 +7,8 @@
 @php
     $whatsappNumber = $whatsappNumber ?: (config('app.whatsapp_number') ?: '6285609009009');
     $itemsLayanan = (isset($services) && $services->isNotEmpty()) ? $services : collect($problemCatalogs);
+    $showPricing = \App\Models\SiteSetting::showPublicPricing();
+    $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
 @endphp
 <section id="layanan" class="py-16 lg:py-24 bg-slate-50 border-b border-slate-200" x-data="mobileCarousel({{ count($itemsLayanan) }}, 4000)">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -34,7 +36,8 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
+             class="reveal-group flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
+            @php $seenCardIds = []; @endphp
             @foreach($itemsLayanan as $catalog)
                 @php
                     $isModel = $catalog instanceof \App\Models\Service;
@@ -72,12 +75,18 @@
                             ? $rawImage : asset(ltrim($rawImage, '/'));
                     }
 
+                    $cardId = 'layanan-' . $slug;
+                    if (isset($seenCardIds[$cardId])) {
+                        $cardId .= '-' . $loop->iteration;
+                    }
+                    $seenCardIds[$cardId] = true;
+
                     $waMessage = $isModel 
                         ? "Halo Drainusantara, saya ingin konsultasi penanganan untuk {$title}. Mohon info estimasi biaya dan jadwal teknisi terdekat."
                         : ($catalog['wa_text'] ?? "Halo Drainusantara, saya ingin konsultasi penanganan untuk {$title}. Mohon info estimasi biaya.");
                     $specificWaUrl = "https://wa.me/{$whatsappNumber}?text=" . urlencode($waMessage);
                 @endphp
-                <div id="layanan-{{ $slug }}" class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-lg border border-slate-200 shadow-xs hover:border-sky-300 hover:shadow-sm transition-all duration-200 flex flex-col justify-between p-4 sm:p-5 group card-lift reveal-soft stagger-{{ ($loop->iteration % 3) + 1 }}">
+                <div id="{{ $cardId }}" class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-lg border border-slate-200 shadow-xs flex flex-col justify-between p-4 sm:p-5 group card-lift">
                     <div>
                         <div class="relative w-full aspect-16/10 rounded-md overflow-hidden bg-slate-100 mb-4 border border-slate-100">
                             <img src="{{ $imageSrc }}" 
@@ -116,7 +125,11 @@
                         <div>
                             <span class="text-xs text-slate-500 block leading-tight mb-0.5">Estimasi Biaya:</span>
                             <div class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-snug">
-                                {{ $price > 0 ? 'Mulai Rp '.number_format($price, 0, ',', '.') : 'Hubungi untuk harga' }}
+                                @if($showPricing)
+                                    {{ $price > 0 ? 'Mulai Rp '.number_format($price, 0, ',', '.') : 'Hubungi untuk harga' }}
+                                @else
+                                    {{ $pricingCta }}
+                                @endif
                             </div>
                             <span class="text-[11px] text-emerald-700 font-semibold block leading-tight mt-0.5">No Cure No Pay &bull; Garansi 30 Hari</span>
                             <span class="text-[11px] text-slate-500 block mt-0.5">Hemat s/d 70% vs bongkar keramik</span>

@@ -23,6 +23,49 @@ class WhatsAppConfigTest extends TestCase
         $this->assertSame(0, Artisan::call('deploy:check'));
     }
 
+    public function test_deploy_check_rejects_invalid_gtm_id_and_stale_static_sitemap(): void
+    {
+        config([
+            'app.whatsapp_number' => '6285609009009',
+            'services.gtm.id' => 'INVALID-GTM',
+        ]);
+        $this->assertSame(1, Artisan::call('deploy:check'));
+
+        config(['services.gtm.id' => 'GTM-5C655FNM']);
+        $staticSitemap = public_path('sitemap.xml');
+        file_put_contents($staticSitemap, '<urlset/>');
+
+        try {
+            $this->assertSame(1, Artisan::call('deploy:check'));
+        } finally {
+            @unlink($staticSitemap);
+        }
+    }
+
+    public function test_deploy_check_strict_mode_flags_missing_maps_or_double_ga4_warning(): void
+    {
+        config([
+            'app.whatsapp_number' => '6285609009009',
+            'services.gtm.id' => 'GTM-5C655FNM',
+            'services.ga4.id' => 'G-VN5KHRRZ1D',
+            'services.company.google_maps_url' => null,
+        ]);
+
+        // Default mode warns without failing
+        $this->assertSame(0, Artisan::call('deploy:check'));
+        // Strict mode fails on warnings
+        $this->assertSame(1, Artisan::call('deploy:check', ['--strict' => true]));
+
+        // Clean strict config (if Vite build manifest exists on disk) passes
+        if (is_file(public_path('build/manifest.json'))) {
+            config([
+                'services.ga4.id' => null,
+                'services.company.google_maps_url' => 'https://maps.app.goo.gl/drainusantara',
+            ]);
+            $this->assertSame(0, Artisan::call('deploy:check', ['--strict' => true]));
+        }
+    }
+
     public function test_google_verification_file_accessible_and_valid(): void
     {
         $filePath = public_path('google7b5352bb363c1dd7.html');

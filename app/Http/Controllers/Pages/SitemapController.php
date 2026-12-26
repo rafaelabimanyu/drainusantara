@@ -17,6 +17,7 @@ use App\Support\PageMetadata;
 use Artesaos\SEOTools\Facades\OpenGraph;
 use Artesaos\SEOTools\Facades\SEOMeta;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
@@ -180,6 +181,11 @@ class SitemapController extends Controller
         $areaLastmod = ($latestAreaTime ? \Illuminate\Support\Carbon::parse($latestAreaTime) : $latestGeneralCarbon)->toAtomString();
         $articleLastmod = ($latestArticleTime ? \Illuminate\Support\Carbon::parse($latestArticleTime) : $latestGeneralCarbon)->toAtomString();
         $galleryLastmod = ($latestGalleryTime ? \Illuminate\Support\Carbon::parse($latestGalleryTime) : $latestGeneralCarbon)->toAtomString();
+        $serviceLastmod = $latestServiceTime
+            ? \Illuminate\Support\Carbon::parse($latestServiceTime)->toAtomString()
+            : (($svcMtime = @filemtime(app_path('Services/ServiceCatalogRegistry.php')))
+                ? \Illuminate\Support\Carbon::createFromTimestamp($svcMtime)->toAtomString()
+                : $fallbackLastmod);
 
         // Load company pages timestamps for accurate lastmod
         $companyPageMods = [];
@@ -189,28 +195,39 @@ class SitemapController extends Controller
             // Graceful fallback
         }
 
-        $getCompanyMod = function (string $key) use ($companyPageMods, $fallbackLastmod): string {
+        $latestCompanyTime = collect($companyPageMods)->filter()->max();
+        $staticLastmod = $latestCompanyTime
+            ? \Illuminate\Support\Carbon::parse($latestCompanyTime)->toAtomString()
+            : (($routesMtime = @filemtime(base_path('routes/web.php')))
+                ? \Illuminate\Support\Carbon::createFromTimestamp($routesMtime)->toAtomString()
+                : $fallbackLastmod);
+
+        $csHubLastmod = ($csMtime = @filemtime(config_path('customer_service.php')))
+            ? \Illuminate\Support\Carbon::createFromTimestamp($csMtime)->toAtomString()
+            : $staticLastmod;
+
+        $getCompanyMod = function (string $key) use ($companyPageMods, $staticLastmod): string {
             if (isset($companyPageMods[$key]) && $companyPageMods[$key]) {
                 return $companyPageMods[$key]->toAtomString();
             }
-            return $fallbackLastmod;
+            return $staticLastmod;
         };
 
         // Core static pages with explicit priority & changefreq
         $urls[] = ['loc' => url('/'), 'lastmod' => $homeLastmod, 'changefreq' => 'daily', 'priority' => '1.0'];
-        $urls[] = ['loc' => url('/layanan'), 'lastmod' => $latestGeneralCarbon->toAtomString(), 'changefreq' => 'weekly', 'priority' => '0.9'];
+        $urls[] = ['loc' => url('/layanan'), 'lastmod' => $serviceLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'];
 
         // Dedicated Service Landing Pages (Anti-Cannibalization Silo)
         foreach (\App\Services\ServiceCatalogRegistry::all() as $svc) {
             $urls[] = [
                 'loc' => url('/layanan/' . $svc['slug']),
-                'lastmod' => $latestGeneralCarbon->toAtomString(),
+                'lastmod' => $serviceLastmod,
                 'changefreq' => 'weekly',
                 'priority' => '0.85',
             ];
         }
 
-        $urls[] = ['loc' => route('contact'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'];
+        $urls[] = ['loc' => route('contact'), 'lastmod' => $staticLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'];
         $urls[] = ['loc' => url('/area'), 'lastmod' => $areaLastmod, 'changefreq' => 'weekly', 'priority' => '0.9'];
         $urls[] = ['loc' => url('/pengetahuan'), 'lastmod' => $articleLastmod, 'changefreq' => 'daily', 'priority' => '0.8'];
         $urls[] = ['loc' => url('/galeri'), 'lastmod' => $galleryLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
@@ -221,17 +238,10 @@ class SitemapController extends Controller
         $urls[] = ['loc' => route('about.equipment'), 'lastmod' => $getCompanyMod('peralatan'), 'changefreq' => 'weekly', 'priority' => '0.8'];
         $urls[] = ['loc' => route('about.portfolio'), 'lastmod' => $getCompanyMod('portofolio'), 'changefreq' => 'weekly', 'priority' => '0.8'];
         $urls[] = ['loc' => route('about.warranty'), 'lastmod' => $getCompanyMod('garansi'), 'changefreq' => 'weekly', 'priority' => '0.8'];
-        $urls[] = ['loc' => route('about.faq'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
-        $urls[] = ['loc' => route('legal.terms'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'monthly', 'priority' => '0.5'];
-        $urls[] = ['loc' => route('customer-service.index'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
-        foreach (array_keys(config('customer_service.channels', [])) as $csSlug) {
-            $urls[] = [
-                'loc' => route('customer-service.show', ['socialMedia' => $csSlug]),
-                'lastmod' => $fallbackLastmod,
-                'changefreq' => 'weekly',
-                'priority' => '0.8',
-            ];
-        }
+        $urls[] = ['loc' => route('about.faq'), 'lastmod' => $staticLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
+        $urls[] = ['loc' => route('legal.terms'), 'lastmod' => $staticLastmod, 'changefreq' => 'monthly', 'priority' => '0.5'];
+        // Keep only /customer-service hub indexable; channel bio sub-pages use noindex, follow to focus crawl budget.
+        $urls[] = ['loc' => route('customer-service.index'), 'lastmod' => $csHubLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
 
         // Regional landing routes - indexed O(1) hash map lookup
         $provinces = RegionService::all();
@@ -489,6 +499,39 @@ class SitemapController extends Controller
     }
 
     /**
+     * Expanded Markdown knowledge base (/llms-full.txt) for AI/GEO citation engines.
+     */
+    public function llmsFull(): Response
+    {
+        $body = Cache::remember('llms-full.txt', 600, function (): string {
+            $services = Service::where('is_active', true)
+                ->orderBy('order')
+                ->get(['name', 'slug', 'short_description', 'price_starting_from']);
+
+            $equipments = Equipment::where('is_active', true)
+                ->orderBy('order')
+                ->get(['name', 'slug', 'short_description']);
+
+            $faqs = \App\Models\Faq::where('is_active', true)
+                ->orderBy('order')
+                ->take(10)
+                ->get(['question', 'answer']);
+
+            return view('llms-full', [
+                'services' => $services,
+                'equipments' => $equipments,
+                'provinces' => RegionService::all(),
+                'faqs' => $faqs,
+                'whatsappNumber' => config('app.whatsapp_number', '6285609009009'),
+            ])->render();
+        });
+
+        return response($body, 200)
+            ->header('Content-Type', 'text/plain; charset=utf-8')
+            ->header('Cache-Control', 'public, max-age=600');
+    }
+
+    /**
      * Plain-text dynamic robots.txt for search engines & AI crawlers (GEO).
      */
     public function robots(): Response
@@ -508,6 +551,7 @@ class SitemapController extends Controller
             'Disallow: /login',
             'Disallow: /preview-*',
             'Allow: /llms.txt',
+            'Allow: /llms-full.txt',
             'Allow: /.well-known/ai-catalog.json',
             '',
             '# Generative Engine Optimization (GEO) & AI Crawlers',
@@ -520,10 +564,28 @@ class SitemapController extends Controller
             'User-agent: ChatGPT-User',
             'Allow: /',
             '',
-            'User-agent: Claude-Bot',
+            'User-agent: OAI-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: ClaudeBot',
+            'Allow: /',
+            '',
+            'User-agent: Claude-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: Claude-User',
             'Allow: /',
             '',
             'User-agent: PerplexityBot',
+            'Allow: /',
+            '',
+            'User-agent: Perplexity-User',
+            'Allow: /',
+            '',
+            'User-agent: Applebot-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Bingbot',
             'Allow: /',
             '',
             '# Dynamic Discovery Sitemaps & AI Catalogs',
@@ -537,6 +599,19 @@ class SitemapController extends Controller
         return response($content, 200)
             ->header('Content-Type', 'text/plain; charset=utf-8')
             ->header('Cache-Control', 'public, max-age=3600');
+    }
+
+    /**
+     * Cached JSON index of searchable areas for lazy-loaded Quick Area Finder.
+     */
+    public function areasIndex(): JsonResponse
+    {
+        $items = Cache::remember('areas-index.json', 86400, static fn (): array => RegionService::getSearchableItems());
+
+        return response()->json($items, 200, [
+            'Content-Type' => 'application/json; charset=utf-8',
+            'Cache-Control' => 'public, max-age=86400',
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 }
 

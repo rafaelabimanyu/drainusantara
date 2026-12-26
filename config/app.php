@@ -125,9 +125,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Drainusantara WhatsApp Hotline Configuration
+    | Drainusantara WhatsApp Hotline & Reverse Proxy Configuration
     |--------------------------------------------------------------------------
     */
     'whatsapp_number' => env('WHATSAPP_NUMBER', '6285609009009'),
+    'trusted_proxies' => env('TRUSTED_PROXIES', '*'),
 
 ];

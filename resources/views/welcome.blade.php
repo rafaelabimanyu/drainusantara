@@ -19,7 +19,7 @@
             'specs' => [
                 'Mengikis kerak minyak & lemak hingga tuntas',
                 'Aman untuk pipa leher angsa sifon PVC',
-                'Pengerjaan rapi 30–45 menit tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => 400000,
@@ -147,6 +147,10 @@
                 <p class="text-xs sm:text-sm text-slate-600 mt-2">
                     Pilih titik sumbatan dan lokasi Anda untuk mendapatkan simulasi penanganan teknisi spiral baja bergaransi 30 hari.
                 </p>
+            </div>
+
+            <div class="mb-8">
+                <x-pricing.transparent-rates :compact="true" :whatsapp-number="$whatsappNumber" />
             </div>
 
             <x-conversion.quick-quote />

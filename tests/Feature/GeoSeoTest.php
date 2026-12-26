@@ -64,7 +64,7 @@ class GeoSeoTest extends TestCase
         $response->assertSee('"@type":"GeoCoordinates"', false);
         $response->assertSee('"latitude":' . $coords['lat'], false);
         $response->assertSee('"longitude":' . $coords['lng'], false);
-        $response->assertSee('PT JAWA JAYA ROOTER', false);
+        $response->assertSee('PT JAWA JAYA GROUP', false);
         $response->assertSee('"@type":"Service"', false);
         $response->assertSee('"@type":"OpeningHoursSpecification"', false);
         $response->assertSee('"@type":"AdministrativeArea"', false);
@@ -106,7 +106,7 @@ class GeoSeoTest extends TestCase
         // Schema areaServed includes structured subdistricts
         $response->assertSee('Kecamatan Tebet', false);
         $response->assertSee('Kecamatan Cilandak', false);
-        $response->assertSee('PT JAWA JAYA ROOTER', false);
+        $response->assertSee('PT JAWA JAYA GROUP', false);
         $response->assertSee('"@type":"Service"', false);
     }
 
@@ -197,7 +197,7 @@ class GeoSeoTest extends TestCase
         $rendered = Blade::render('<x-schema.plumber city-slug="bandung" district="dago" rating-value="4.9" review-count="48" />');
 
         $this->assertStringContainsString('<script type="application/ld+json">', $rendered);
-        $this->assertStringContainsString('PT JAWA JAYA ROOTER', $rendered);
+        $this->assertStringContainsString('PT JAWA JAYA GROUP', $rendered);
         $this->assertStringContainsString('+6285609009009', $rendered);
         $this->assertStringContainsString('Mo-Su 00:00-24:00', $rendered);
         $this->assertStringContainsString('"ratingValue": "4.9"', $rendered);
@@ -213,7 +213,7 @@ class GeoSeoTest extends TestCase
         $json = json_decode(trim($matches[1]), true);
         $this->assertIsArray($json);
         $this->assertSame('Plumber', $json['@type']);
-        $this->assertSame('PT JAWA JAYA ROOTER', $json['name']);
+        $this->assertSame('PT JAWA JAYA GROUP', $json['name']);
         $this->assertSame('+6285609009009', $json['telephone']);
         $this->assertSame('4.9', $json['aggregateRating']['ratingValue']);
         $this->assertSame($centroid['lat'], $json['geo']['latitude']);

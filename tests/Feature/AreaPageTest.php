@@ -37,7 +37,8 @@ class AreaPageTest extends TestCase
         $response->assertSee('Jakarta Selatan');
         $response->assertSee('Panggil Teknisi Sekarang');
         $response->assertSee('Metode Tanpa Bongkar');
-        $response->assertSee('Mulai Rp 400.000');
+        $response->assertSee('Tanya Estimasi via WA');
+        $response->assertDontSee('Mulai Rp 400.000');
     }
 
     public function test_area_page_renders_valid_unseeded_district_without_persisting_it(): void
@@ -48,7 +49,8 @@ class AreaPageTest extends TestCase
         $response->assertSee('Banyumanik');
         $response->assertSee('Semarang');
         $response->assertSee('Panggil Teknisi Sekarang');
-        $response->assertSee('Mulai Rp 400.000');
+        $response->assertSee('Tanya Estimasi via WA');
+        $response->assertDontSee('Mulai Rp 400.000');
         $this->assertDatabaseCount('coverage_areas', 0);
     }
 

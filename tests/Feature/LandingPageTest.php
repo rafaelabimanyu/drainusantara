@@ -49,7 +49,8 @@ class LandingPageTest extends TestCase
         $response->assertSee('Inspeksi CCTV 30M');
         $response->assertSee('Garansi 30 Hari');
         $response->assertSee('Edukasi &amp; Tips Perawatan Saluran Pipa', false);
-        $response->assertSee('Mulai Rp 400.000');
+        $response->assertSee('Tanya Estimasi via WA');
+        $response->assertDontSee('Mulai Rp 400.000');
         $response->assertSee('Posko Siaga Armada');
         $response->assertSee('Bandung Raya &amp; Cimahi', false);
         $response->assertSee('Semarang Raya &amp; Demak', false);
@@ -100,10 +101,14 @@ class LandingPageTest extends TestCase
         $response->assertSee("translate-y-28 opacity-0 pointer-events-none", false);
         $response->assertSee("mobileSearchOpen || sidebarOpen", false);
 
-        // Search modal structure & thumb-friendly close
-        $response->assertSee('id="drainusantara-areas-data"', false);
-        $response->assertSee('"name":"Ciracas"', false);
+        // Search modal structure & thumb-friendly close (lazy-loaded areas index)
+        $response->assertDontSee('id="drainusantara-areas-data"', false);
+        $response->assertSee('/data/areas-index.json', false);
         $response->assertSee('Tutup Pencarian', false);
+
+        $areasResponse = $this->get('/data/areas-index.json');
+        $areasResponse->assertStatus(200);
+        $areasResponse->assertSee('"name":"Ciracas"', false);
 
         // Thumb-friendly drawer controls
         $response->assertSee('Tutup Menu', false);

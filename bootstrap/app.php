@@ -12,11 +12,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->trustProxies(at: '*');
-        $middleware->web(append: [
-            \App\Http\Middleware\SecurityHeaders::class,
-            \App\Http\Middleware\CompressResponse::class,
-        ]);
+        $rawTrustedProxies = trim((string) env('TRUSTED_PROXIES', '*'));
+        $trustedProxies = $rawTrustedProxies === '*' || $rawTrustedProxies === ''
+            ? '*'
+            : array_values(array_filter(array_map('trim', explode(',', $rawTrustedProxies))));
+
+        $middleware->trustProxies(at: $trustedProxies);
+        $middleware->web(
+            prepend: [
+                \App\Http\Middleware\SecurityHeaders::class,
+                \App\Http\Middleware\CompressResponse::class,
+                \App\Http\Middleware\PublicPageCache::class,
+            ],
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

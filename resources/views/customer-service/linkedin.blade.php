@@ -15,7 +15,7 @@
 <section class="relative bg-slate-900 text-white border-b border-slate-800 overflow-hidden py-7 sm:py-14">
     <div class="absolute inset-0 z-0 pointer-events-none">
         <img src="{{ asset('assets/banner/hero-JnJ-drainusantara.webp') }}"
-             alt="PT Jawa Jaya Rooter layanan infrastruktur sanitasi komersial B2B"
+             alt="PT Jawa Jaya Group layanan infrastruktur sanitasi komersial B2B"
              width="1920"
              height="960"
              loading="eager"
@@ -37,14 +37,14 @@
             <div class="lg:col-span-8 space-y-3.5 sm:space-y-4">
                 <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-sky-950/90 border border-sky-700/70 text-sky-200 text-xs font-bold">
                     <x-customer-service.channel-icon channel="linkedin" class="w-4 h-4" />
-                    <span>Desk Korporat PT Jawa Jaya Rooter</span>
+                    <span>Desk Korporat PT Jawa Jaya Group</span>
                 </div>
 
                 <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
                     Customer Service Korporat &amp; B2B LinkedIn Drainusantara
                 </h1>
                 <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-                    Layanan pemeliharaan drainase, kuras grease trap, dan inspeksi kamera CCTV pipa untuk jaringan restoran F&amp;B, hotel, perkantoran, ritel, serta kawasan industri di bawah badan hukum PT Jawa Jaya Rooter.
+                    Layanan pemeliharaan drainase, kuras grease trap, dan inspeksi kamera CCTV pipa untuk jaringan restoran F&amp;B, hotel, perkantoran, ritel, serta kawasan industri di bawah badan hukum PT Jawa Jaya Group.
                 </p>
             </div>
 
@@ -68,7 +68,7 @@
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-2 border-t border-slate-800 text-xs">
             <div class="p-3 sm:p-3.5 rounded-md bg-slate-950/75 border border-slate-800">
                 <span class="font-bold text-sky-300 block">Legalitas NIB OSS</span>
-                <span class="text-slate-300 block mt-0.5">Entitas PT Jawa Jaya Rooter</span>
+                <span class="text-slate-300 block mt-0.5">Entitas PT Jawa Jaya Group</span>
             </div>
             <div class="p-3 sm:p-3.5 rounded-md bg-slate-950/75 border border-slate-800">
                 <span class="font-bold text-sky-300 block">NPWP &amp; SPPKP</span>
@@ -188,7 +188,7 @@
                         Form Permintaan Survei &amp; Penawaran B2B
                     </h2>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Kirim kebutuhan perawatan berkala atau penanganan darurat gedung Anda. Data dicatat langsung ke sistem dispatcher PT Jawa Jaya Rooter.
+                        Kirim kebutuhan perawatan berkala atau penanganan darurat gedung Anda. Data dicatat langsung ke sistem dispatcher PT Jawa Jaya Group.
                     </p>
                 </div>
 
@@ -369,7 +369,7 @@
                     </a>
                 </div>
                 <div>
-                    <span class="font-bold text-slate-900 block">Kantor Pusat PT Jawa Jaya Rooter:</span>
+                    <span class="font-bold text-slate-900 block">Kantor Pusat PT Jawa Jaya Group:</span>
                     <span>Jl. Manunggal XVII No. 104, Lubang Buaya, Cipayung, Kota Jakarta Timur 13810</span>
                 </div>
             </div>
@@ -381,7 +381,7 @@
     :faqs="$channel['faqs']"
     :other-channels="$otherChannels"
     heading="Tanya Jawab Pengadaan & Layanan Korporat"
-    subheading="Kelengkapan legalitas PT Jawa Jaya Rooter, penjadwalan malam hari, dan kontrak perawatan berkala."
+    subheading="Kelengkapan legalitas PT Jawa Jaya Group, penjadwalan malam hari, dan kontrak perawatan berkala."
     channel-slug="linkedin"
     variant="split"
 />

@@ -29,7 +29,7 @@ class HomeController extends Controller
     public function index(): View
     {
         PageMetadata::title('Jasa Saluran Pipa Mampet Tanpa Bongkar');
-        SEOMeta::setDescription('Jasa saluran pipa mampet wastafel & WC kloset tanpa bongkar keramik di Jabodetabek, Bandung Raya, Semarang, Lampung & Bali. Tukang pipa tersumbat profesional, mesin spiral baja Ridgid, garansi 30 hari.');
+        SEOMeta::setDescription('Jasa saluran pipa mampet wastafel & WC kloset tanpa bongkar keramik di seluruh Pulau Jawa (Jabodetabek, Bandung, Semarang, Yogyakarta, Surabaya, Malang), Medan (Sumut), Lampung & Bali. Garansi 30 hari.');
         SEOMeta::setCanonical(route('home'));
         SEOMeta::addKeyword([
             'jasa saluran pipa mampet',
@@ -56,19 +56,25 @@ class HomeController extends Controller
             'jabodetabek',
             'bandung raya',
             'semarang',
+            'yogyakarta',
+            'surakarta',
+            'surabaya',
+            'malang',
+            'medan',
+            'sumatera utara',
             'bandar lampung',
             'bali',
             'denpasar',
         ]);
 
-        OpenGraph::setDescription('Layanan pelancar pipa mampet wastafel & kloset pakai mesin spiral baja tanpa bongkar keramik di Jabodetabek, Bandung, Semarang, Lampung & Bali, garansi nota 30 hari.');
+        OpenGraph::setDescription('Layanan pelancar pipa mampet wastafel & kloset pakai mesin spiral baja tanpa bongkar keramik di seluruh Pulau Jawa, Sumatera Utara (Medan), Lampung & Bali, garansi nota 30 hari.');
         OpenGraph::setUrl(route('home'));
         OpenGraph::addProperty('type', 'website');
         OpenGraph::addProperty('locale', 'id_ID');
         OpenGraph::addProperty('site_name', 'Drainusantara');
         OpenGraph::addImage(asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
-        TwitterCard::setDescription('Pelancar saluran wastafel & kloset tanpa bongkar keramik di Jabodetabek, Bandung, Semarang, Lampung & Bali. Bergaransi 30 hari.');
+        TwitterCard::setDescription('Pelancar saluran wastafel & kloset tanpa bongkar keramik di seluruh Pulau Jawa, Medan (Sumatera Utara), Lampung & Bali. Bergaransi 30 hari.');
         TwitterCard::setImage(asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
         JsonLdMulti::setTitle('Drainusantara - Jasa Saluran Pipa Mampet Tanpa Bongkar');
@@ -77,13 +83,13 @@ class HomeController extends Controller
         JsonLdMulti::addValues([
             '@id' => url('/#organization'),
             'name' => 'Drainusantara - Jasa Saluran Pipa Mampet',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => url('/'),
             'logo' => asset('images/logo/WebIcon.webp'),
             'image' => asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'),
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp 400.000',
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -97,7 +103,7 @@ class HomeController extends Controller
             'geo' => $this->getHeadquartersGeo(),
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali'],
             'serviceType' => [
                 'Jasa Saluran Pipa Mampet',
                 'Tukang Saluran Mampet & Pipa Tersumbat',
@@ -120,17 +126,8 @@ class HomeController extends Controller
             'provider' => [
                 '@id' => url('/#organization'),
             ],
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => '400000',
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => '400000',
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali'],
+            'offers' => \App\Models\SiteSetting::schemaOffer(400000),
         ]);
 
         $webSiteJsonLd = JsonLdMulti::newJsonLd();

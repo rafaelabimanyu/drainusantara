@@ -30,45 +30,64 @@ class AiCatalogController extends Controller
 
         $payload = Cache::remember('ai-catalog.json', 3600, function (): array {
             $whatsappNumber = (string) config('app.whatsapp_number', '6285609009009');
+            $showPricing = \App\Models\SiteSetting::showPublicPricing();
+            $pricingCta = \App\Models\SiteSetting::pricingCtaLabel();
 
             // 1. Dynamic active services
             $services = Service::where('is_active', true)
                 ->orderBy('order')
                 ->get()
-                ->map(fn (Service $s) => [
-                    'name' => $s->name,
-                    'slug' => $s->slug,
-                    'startingPrice' => (int) $s->price_starting_from,
-                    'shortDescription' => $s->short_description ?? '',
-                    'url' => url('/#layanan-' . $s->slug),
-                ])
+                ->map(function (Service $s) use ($showPricing, $pricingCta): array {
+                    $item = [
+                        'name' => $s->name,
+                        'slug' => $s->slug,
+                        'shortDescription' => $s->short_description ?? '',
+                        'url' => route('services.show', ['slug' => $s->canonical_slug]),
+                    ];
+                    if ($showPricing) {
+                        $item['startingPrice'] = (int) $s->price_starting_from;
+                    } else {
+                        $item['pricingPolicy'] = "{$pricingCta} (No Cure No Pay)";
+                    }
+
+                    return $item;
+                })
                 ->values()
                 ->all();
 
             if (empty($services)) {
-                $services = [
+                $fallbackServices = [
                     [
                         'name' => 'Wastafel & Cuci Piring Mampet',
                         'slug' => 'wastafel-cuci-piring',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pelancaran leher angsa sifon dan pipa lemak dapur tanpa bongkar',
-                        'url' => url('/#layanan-wastafel'),
+                        'url' => route('services.show', ['slug' => 'jasa-wastafel-dan-cucian-piring-mampet']),
                     ],
                     [
                         'name' => 'Kloset & WC Meluap',
                         'slug' => 'kloset-wc-mampet',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pembersihan sumbatan kloset dengan spiral baja mekanikal fleksibel',
-                        'url' => url('/#layanan-kloset'),
+                        'url' => route('services.show', ['slug' => 'jasa-wc-dan-kloset-mampet']),
                     ],
                     [
                         'name' => 'Floor Drain Kamar Mandi',
                         'slug' => 'floor-drain-kamar-mandi',
                         'startingPrice' => 400000,
                         'shortDescription' => 'Pembersihan gumpalan rambut dan endapan sabun di pembuangan kamar mandi',
-                        'url' => url('/#layanan-floor-drain'),
+                        'url' => route('services.show', ['slug' => 'jasa-kamar-mandi-dan-floor-drain-mampet']),
                     ],
                 ];
+
+                $services = array_map(static function (array $item) use ($showPricing, $pricingCta): array {
+                    if (! $showPricing) {
+                        unset($item['startingPrice']);
+                        $item['pricingPolicy'] = "{$pricingCta} (No Cure No Pay)";
+                    }
+
+                    return $item;
+                }, $fallbackServices);
             }
 
             // 2. Dynamic coverage areas summary
@@ -157,17 +176,20 @@ class AiCatalogController extends Controller
                         'displayName' => 'Drainage Cost & Quick Quote Estimator',
                         'type' => 'application/mcp-server-card+json',
                         'description' => 'Estimasi biaya penanganan saluran mampet berdasarkan jenis properti, tingkat keparahan, dan garansi tertulis 30 hari.',
-                        'data' => [
+                        'data' => array_filter([
                             'currency' => 'IDR',
-                            'startingRates' => [
+                            'startingRates' => $showPricing ? [
                                 'residential' => 400000,
                                 'commercial' => 650000,
                                 'cctv_inspection' => 400000,
-                            ],
+                            ] : null,
+                            'pricingPolicy' => $showPricing
+                                ? 'Tarif transparan disepakati di awal, No Cure No Pay'
+                                : "{$pricingCta}: estimasi transparan via WhatsApp sebelum pengerjaan (No Cure No Pay)",
                             'guaranteeDays' => 30,
                             'method' => 'Mekanikal spiral baja tanpa bongkar keramik',
                             'calculatorUrl' => url('/#estimasi'),
-                        ],
+                        ], static fn ($v) => $v !== null),
                         'representativeQueries' => [
                             'Berapa biaya perbaikan wastafel tersumbat di rumah',
                             'Estimasi harga kuras grease trap restoran di Jakarta Barat',
@@ -194,7 +216,7 @@ class AiCatalogController extends Controller
                         'identifier' => 'urn:air:drainusantara.id:geo:coverage-areas',
                         'displayName' => 'Cakupan Wilayah Operasional & SLA Teknisi',
                         'type' => 'application/json',
-                        'description' => 'Area jangkauan mobilisasi teknisi siaga di seluruh Jabodetabek, Semarang, dan Bandar Lampung.',
+                        'description' => 'Area jangkauan mobilisasi teknisi siaga di 9 Provinsi & 162 Kota/Kabupaten meliputi seluruh Pulau Jawa (Jabodetabek, Banten, Bandung Raya, Jawa Tengah, D.I. Yogyakarta, Jawa Timur), Sumatera Utara (Medan & 33 kota/kabupaten), Lampung, dan Bali.',
                         'data' => [
                             'provinces' => $provinceNames,
                             'cities' => $coverageCities,
@@ -204,10 +226,10 @@ class AiCatalogController extends Controller
                         ],
                         'representativeQueries' => [
                             'Apakah melayani pelancaran pipa di Duren Sawit Jakarta Timur',
-                            'Cakupan teknisi pipa di Semarang Barat dan sekitarnya',
-                            'Wilayah jangkauan pelancar saluran air di Tangerang Selatan',
+                            'Cakupan teknisi pipa di Surabaya, Sidoarjo, dan Malang Jawa Timur',
+                            'Wilayah jangkauan pelancar saluran air di Kota Medan dan Sumatera Utara',
                         ],
-                        'tags' => ['coverage-area', 'geolocation', 'jabodetabek', 'semarang', 'lampung'],
+                        'tags' => ['coverage-area', 'geolocation', 'pulau-jawa', 'jabodetabek', 'bandung-raya', 'semarang', 'yogyakarta', 'surabaya', 'malang', 'medan', 'sumatera-utara', 'lampung', 'bali'],
                     ],
                     [
                         'identifier' => 'urn:air:drainusantara.id:fleet:equipment',

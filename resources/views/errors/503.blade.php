@@ -3,7 +3,7 @@
 @section('content')
 @php
     $whatsappNumber = config('app.whatsapp_number') ?: '6285609009009';
-    $waText = urlencode("Halo Tim Dispatcher Darurat Drainusantara (PT Jawa Jaya Rooter), saya membutuhkan layanan teknisi pelancar saluran pipa darurat segera ke lokasi.");
+    $waText = urlencode("Halo Tim Dispatcher Darurat Drainusantara (PT Jawa Jaya Group), saya membutuhkan layanan teknisi pelancar saluran pipa darurat segera ke lokasi.");
     $waUrl = "https://wa.me/{$whatsappNumber}?text={$waText}";
 @endphp
 
@@ -48,7 +48,7 @@
 
             <!-- Explanatory Copy: Reassuring Emergency Dispatch -->
             <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6">
-                Website Drainusantara sedang dalam proses pemeliharaan rutin guna peningkatan performa dan keamanan. Anda tidak perlu khawatir: <strong>seluruh armada teknisi mekanis non-destruktif dan layanan darurat tetap siaga 24 jam penuh</strong> di bawah naungan <strong>PT Jawa Jaya Rooter</strong>.
+                Website Drainusantara sedang dalam proses pemeliharaan rutin guna peningkatan performa dan keamanan. Anda tidak perlu khawatir: <strong>seluruh armada teknisi mekanis non-destruktif dan layanan darurat tetap siaga 24 jam penuh</strong> di bawah naungan <strong>PT Jawa Jaya Group</strong>.
             </p>
 
             <!-- Emergency Hotline Badge Card -->
@@ -111,7 +111,7 @@
 
         <!-- Trust Note Footer -->
         <div class="mt-8 text-center text-xs text-slate-500">
-            Badan Usaha Resmi &bull; <strong>PT JAWA JAYA ROOTER</strong> &bull; Nomor Registrasi Kemenkumham &amp; NIB OSS Terverifikasi
+            Badan Usaha Resmi &bull; <strong>PT JAWA JAYA GROUP</strong> &bull; Nomor Registrasi Kemenkumham &amp; NIB OSS Terverifikasi
         </div>
 
     </div>

@@ -39,7 +39,7 @@
                 </div>
                 <div class="mt-16 border-l-2 border-sky-500 pl-5">
                     <p class="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">Ruang kerja admin</p>
-                    <h1 class="mt-4 text-3xl font-bold tracking-tight leading-tight">Jaga layanan tetap bergerak.</h1>
+                    <p class="mt-4 text-3xl font-bold tracking-tight leading-tight">Jaga layanan tetap bergerak.</p>
                     <p class="mt-4 text-sm leading-6 text-slate-300">Kelola layanan, proyek, ulasan, dan area teknisi dari satu panel operasional.</p>
                 </div>
             </div>

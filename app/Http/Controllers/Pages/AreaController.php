@@ -52,21 +52,27 @@ class AreaController extends Controller
             'bekasi' => 'bekasi-cikarang',
             'cikarang' => 'bekasi-cikarang',
             'kota-bekasi' => 'bekasi-cikarang',
-            'kabupaten-bekasi' => 'bekasi-cikarang',
+            'kab-bekasi' => 'kabupaten-bekasi',
             'bogor' => 'bogor',
             'kota-bogor' => 'bogor',
-            'kabupaten-bogor' => 'bogor',
+            'kab-bogor' => 'kabupaten-bogor',
             'bandung' => 'bandung',
             'kota-bandung' => 'bandung',
             'bandung-kota' => 'bandung',
             'cimahi' => 'kota-cimahi',
+            'karawang' => 'kabupaten-karawang',
+            'kota-cirebon' => 'cirebon',
+            'bandung-barat' => 'kabupaten-bandung-barat',
 
             // Banten
             'tangerang' => 'tangerang-kota',
             'kota-tangerang' => 'tangerang-kota',
+            'kab-tangerang' => 'kabupaten-tangerang',
             'tangsel' => 'tangerang-selatan',
             'kota-tangerang-selatan' => 'tangerang-selatan',
             'bsd' => 'tangerang-selatan',
+            'kota-serang' => 'serang',
+            'kota-cilegon' => 'cilegon',
 
             // Jawa Tengah
             'semarang' => 'semarang',
@@ -75,6 +81,47 @@ class AreaController extends Controller
             'demak' => 'demak',
             'kota-demak' => 'demak',
             'kabupaten-demak' => 'demak',
+            'solo' => 'surakarta',
+            'kota-surakarta' => 'surakarta',
+            'kota-magelang' => 'magelang',
+            'purwokerto' => 'kabupaten-banyumas',
+            'banyumas' => 'kabupaten-banyumas',
+            'kudus' => 'kabupaten-kudus',
+            'kota-tegal' => 'tegal',
+            'kota-pekalongan' => 'pekalongan',
+
+            // D.I. Yogyakarta
+            'jogja' => 'yogyakarta',
+            'jogjakarta' => 'yogyakarta',
+            'kota-yogyakarta' => 'yogyakarta',
+            'sleman' => 'kabupaten-sleman',
+            'bantul' => 'kabupaten-bantul',
+
+            // Jawa Timur
+            'kota-surabaya' => 'surabaya',
+            'sidoarjo' => 'kabupaten-sidoarjo',
+            'gresik' => 'kabupaten-gresik',
+            'kota-malang' => 'malang',
+            'kota-batu' => 'batu',
+
+            // Sumatera Utara
+            'kota-medan' => 'medan',
+            'deli-serdang' => 'kabupaten-deli-serdang',
+            'kota-binjai' => 'binjai',
+            'siantar' => 'pematangsiantar',
+            'kota-pematangsiantar' => 'pematangsiantar',
+            'kota-tebing-tinggi' => 'tebing-tinggi',
+            'karo' => 'kabupaten-karo',
+            'serdang-bedagai' => 'kabupaten-serdang-bedagai',
+            'langkat' => 'kabupaten-langkat',
+            'toba' => 'kabupaten-toba',
+            'samosir' => 'kabupaten-samosir',
+            'asahan' => 'kabupaten-asahan',
+            'simalungun' => 'kabupaten-simalungun',
+            'kota-tanjungbalai' => 'tanjungbalai',
+            'kota-sibolga' => 'sibolga',
+            'kota-padangsidimpuan' => 'padangsidimpuan',
+            'kota-gunungsitoli' => 'gunungsitoli',
 
             // Lampung
             'lampung' => 'bandar-lampung',
@@ -99,16 +146,16 @@ class AreaController extends Controller
     public function areasIndex(): View
     {
         PageMetadata::title('Wilayah Jangkauan Teknisi Pipa Mampet');
-        SEOMeta::setDescription('Daftar jangkauan posko siaga teknisi pipa mampet Drainusantara di Jabodetabek, Semarang, & Lampung. Siaga 24 jam respon cepat & garansi 30 hari.');
+        SEOMeta::setDescription('Daftar posko siaga teknisi pipa mampet Drainusantara di 9 Provinsi & 162 Kota/Kabupaten meliputi seluruh Pulau Jawa, Sumatera Utara (Medan), Bandar Lampung, dan Bali. Siaga 24 jam & garansi 30 hari.');
         SEOMeta::setCanonical(route('area.index'));
 
         $areaImage = AreaImageResolver::resolveUrl(null, 'dki-jakarta');
 
-        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Semarang, dan Bandar Lampung.');
+        OpenGraph::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di 9 Provinsi & 162 Kota/Kabupaten (Pulau Jawa, Sumatera Utara, Lampung, dan Bali).');
         OpenGraph::setUrl(route('area.index'));
         OpenGraph::addImage($areaImage);
 
-        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di Jabodetabek, Semarang, dan Bandar Lampung.');
+        TwitterCard::setDescription('Armada siaga teknisi pelancar saluran pipa mampet di 9 Provinsi & 162 Kota/Kabupaten (Pulau Jawa, Sumatera Utara, Lampung, dan Bali).');
         TwitterCard::setImage($areaImage);
 
         JsonLdMulti::setTitle('Wilayah Jangkauan Layanan Drainusantara');
@@ -116,7 +163,7 @@ class AreaController extends Controller
         JsonLdMulti::addValues([
             '@id' => route('area.index') . '#localbusiness',
             'name' => 'Drainusantara - Wilayah Jangkauan Layanan',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('area.index'),
             'image' => $areaImage,
             'telephone' => $this->formatInternationalPhone(),
@@ -125,8 +172,8 @@ class AreaController extends Controller
             'geo' => $this->getHeadquartersGeo(),
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'priceRange' => 'Mulai Rp 400.000',
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'parentOrganization' => $this->getParentOrganizationSchema(),
         ]);
 
@@ -166,25 +213,22 @@ class AreaController extends Controller
                 'city' => $provinceData['name'],
                 'district' => '[PROVINSI]',
                 'slug' => $provinceData['slug'],
-                'meta_title' => "Jasa Saluran Pipa Mampet {$provinceData['name']} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Saluran Pipa Mampet {$provinceData['name']}",
+                    "Jasa Pipa Mampet {$provinceData['name']}"
+                ),
                 'meta_description' => "Layanan pelancaran pipa saluran mampet tanpa bongkar keramik di wilayah {$provinceData['name']}. Armada siaga di seluruh kota dengan garansi resmi 30 hari.",
                 'content' => "Layanan pelancaran saluran pipa mampet profesional untuk wilayah Provinsi {$provinceData['name']}.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$provinceData['name']} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Saluran Pipa Mampet {$provinceData['name']}",
+            "Jasa Pipa Mampet {$provinceData['name']}"
+        );
 
         $description = $area->meta_description ?: "Layanan pelancaran pipa saluran mampet tanpa bongkar keramik di wilayah {$provinceData['name']}. Armada siaga di seluruh kota dengan garansi resmi 30 hari.";
 
@@ -221,13 +265,13 @@ class AreaController extends Controller
         JsonLdMulti::addValues([
             '@id' => $canonicalProvinceUrl . '#localbusiness',
             'name' => "Drainusantara Provinsi {$provinceData['name']} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => $canonicalProvinceUrl,
             'image' => $resolvedAreaImage,
             'areaServed' => $provinceData['name'],
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -259,16 +303,7 @@ class AreaController extends Controller
                 '@id' => route('area.province', ['province' => $province]) . '#localbusiness',
             ],
             'areaServed' => $provinceData['name'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(
@@ -363,25 +398,22 @@ class AreaController extends Controller
                 'city' => $cityData['name'],
                 'district' => '[KOTA]',
                 'slug' => $cityData['slug'],
-                'meta_title' => "Jasa Saluran Pipa Mampet {$searchCityName} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Saluran Pipa Mampet {$searchCityName}",
+                    "Jasa Pipa Mampet {$searchCityName}"
+                ),
                 'meta_description' => "Jasa saluran pipa mampet di {$cityData['name']} & tukang saluran mampet panggilan 24 jam. Ahli wastafel, WC kloset tersumbat & kuras grease trap tanpa bongkar keramik pakai spiral baja rotary. Garansi 30 hari!",
                 'content' => "Layanan penanganan saluran pipa mampet di seluruh wilayah {$cityData['name']} dan sekitarnya.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$searchCityName} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Saluran Pipa Mampet {$searchCityName}",
+            "Jasa Pipa Mampet {$searchCityName}"
+        );
 
         $description = $area->meta_description ?: "Jasa saluran pipa mampet di {$cityData['name']} & tukang saluran mampet panggilan 24 jam. Ahli wastafel, WC kloset tersumbat & kuras grease trap tanpa bongkar keramik pakai spiral baja rotary. Garansi 30 hari!";
 
@@ -426,13 +458,13 @@ class AreaController extends Controller
         $jsonLdValues = [
             '@id' => route('area.city', ['city' => $cityData['slug']]) . '#localbusiness',
             'name' => "Drainusantara {$cityData['name']} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('area.city', ['city' => $cityData['slug']]),
             'image' => $resolvedAreaImage,
             'areaServed' => ! empty($districtsServed) ? $districtsServed : "{$cityData['name']}, {$cityData['province_name']}",
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -475,16 +507,7 @@ class AreaController extends Controller
                 '@id' => route('area.city', ['city' => $cityData['slug']]) . '#localbusiness',
             ],
             'areaServed' => $districtsServed ?: $cityData['name'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(
@@ -605,25 +628,24 @@ class AreaController extends Controller
                 'slug' => $combinedSlug,
                 'city' => $cityFormatted,
                 'district' => $districtFormatted,
-                'meta_title' => "Jasa Saluran Pipa Mampet {$districtFormatted}, {$cityFormatted} - Tanpa Bongkar & Garansi 30 Hari",
+                'meta_title' => $this->buildAreaSeoTitle(
+                    null,
+                    "Jasa Pipa Mampet {$districtFormatted}, {$cityFormatted}",
+                    "Jasa Pipa Mampet {$districtFormatted} Tanpa Bongkar",
+                    "Jasa Pipa Mampet {$districtFormatted}"
+                ),
                 'meta_description' => "Jasa saluran pipa mampet di {$districtFormatted}, {$cityFormatted}. Tukang pipa & WC mampet terdekat pelancar wastafel serta saluran air tanpa bongkar keramik pakai spiral baja rotary. Siaga 24 jam & garansi 30 hari!",
                 'content' => "Layanan penanganan saluran pipa mampet berstandar profesional di area {$districtFormatted}, {$cityFormatted} dan sekitarnya.",
                 'is_active' => true,
             ]);
         }
 
-        if ($area->meta_title) {
-            $cleanTitle = PageMetadata::cleanTitle($area->meta_title);
-            if (preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', $cleanTitle)) {
-                $locationPart = preg_replace('/^Jasa (?:Saluran )?(?:Pipa )?Mampet (?:di )?/i', '', $cleanTitle);
-                $cleanTitle = "Jasa Saluran Pipa Mampet {$locationPart}";
-                if (! str_contains(strtolower($cleanTitle), 'garansi')) {
-                    $cleanTitle .= ' - Tanpa Bongkar & Garansi 30 Hari';
-                }
-            }
-        } else {
-            $cleanTitle = "Jasa Saluran Pipa Mampet {$area->district}, {$area->city} - Tanpa Bongkar & Garansi 30 Hari";
-        }
+        $cleanTitle = $this->buildAreaSeoTitle(
+            $area->meta_title,
+            "Jasa Pipa Mampet {$area->district}, {$area->city}",
+            "Jasa Pipa Mampet {$area->district} Tanpa Bongkar",
+            "Jasa Pipa Mampet {$area->district}"
+        );
 
         $description = $area->meta_description ?: "Jasa saluran pipa mampet di {$area->district}, {$area->city}. Tukang pipa & WC mampet terdekat pelancar wastafel serta saluran air tanpa bongkar keramik pakai spiral baja rotary. Siaga 24 jam & garansi 30 hari!";
 
@@ -679,12 +701,12 @@ class AreaController extends Controller
         $jsonLdValues = [
             '@id' => $canonicalDistrictUrl . '#localbusiness',
             'name' => "Drainusantara {$area->district} - Jasa Saluran Pipa Mampet",
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => $canonicalDistrictUrl,
             'image' => $resolvedAreaImage,
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
-            'priceRange' => 'Mulai Rp ' . number_format($area->resolved_price, 0, ',', '.'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange($area->resolved_price),
             'openingHours' => 'Mo-Su 00:00-24:00',
             'openingHoursSpecification' => [
                 [
@@ -749,16 +771,7 @@ class AreaController extends Controller
                 '@type' => 'AdministrativeArea',
                 'name' => $districtLabel,
             ],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $area->resolved_price,
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $area->resolved_price,
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
         ]);
 
         $this->addBreadcrumb(
@@ -897,6 +910,13 @@ class AreaController extends Controller
             'depok-cinere' => ['Depok', 'Cinere', 'Kelapa Dua'],
             'bekasi-cikarang' => ['Bekasi', 'Cikarang', 'Jatisampurna'],
             'bogor' => ['Bogor', 'Sentul', 'Gunung Putri'],
+            'yogyakarta' => ['Yogyakarta', 'Jogja', 'Malioboro'],
+            'surakarta' => ['Surakarta', 'Solo'],
+            'kabupaten-banyumas' => ['Banyumas', 'Purwokerto'],
+            'surabaya' => ['Surabaya', 'Gubeng', 'Rungkut'],
+            'malang' => ['Malang', 'Lowokwaru'],
+            'kabupaten-sidoarjo' => ['Sidoarjo', 'Waru'],
+            'kabupaten-tangerang' => ['Tangerang', 'Gading Serpong', 'Cikupa'],
         ];
 
         foreach ($aliasMap[$citySlug] ?? [] as $alias) {
@@ -991,8 +1011,11 @@ class AreaController extends Controller
                 $allCityKeywords = [
                     'jakarta', 'jaksel', 'jaktim', 'jakbar', 'jakpus', 'jakut',
                     'bogor', 'depok', 'tangerang', 'tangsel', 'bekasi', 'cikarang', 'cinere',
+                    'serang', 'cilegon', 'karawang', 'cirebon',
                     'bandung', 'cimahi',
-                    'semarang', 'demak', 'ungaran',
+                    'semarang', 'demak', 'ungaran', 'surakarta', 'solo', 'magelang', 'purwokerto', 'banyumas', 'kudus', 'tegal', 'pekalongan',
+                    'yogyakarta', 'jogja', 'sleman', 'bantul',
+                    'surabaya', 'sidoarjo', 'gresik', 'malang', 'batu',
                     'lampung',
                     'bali', 'denpasar', 'badung', 'gianyar', 'tabanan',
                 ];
@@ -1021,5 +1044,38 @@ class AreaController extends Controller
 
             return $localArticles;
         });
+    }
+
+    /**
+     * Build a concise SEO title (<= 44 chars before " | Drainusantara", total <= 60 chars)
+     * while preserving explicit custom CMS titles.
+     */
+    protected function buildAreaSeoTitle(?string $metaTitle, string $primaryFallback, string ...$shorterFallbacks): string
+    {
+        $maxBaseLength = 44;
+
+        if (! empty($metaTitle)) {
+            $cleaned = PageMetadata::cleanTitle($metaTitle);
+            // Strip legacy verbose suffix from previously seeded area titles
+            $stripped = preg_replace('/\s*-\s*Tanpa Bongkar\s*(?:&|dan)\s*Garansi 30 Hari\s*$/i', '', $cleaned) ?? $cleaned;
+            $stripped = trim($stripped);
+
+            if ($stripped !== '') {
+                if (mb_strlen($stripped) <= $maxBaseLength || ! preg_match('/^Jasa (?:Saluran )?(?:Pipa )?Mampet/i', $stripped)) {
+                    return $stripped;
+                }
+            }
+        }
+
+        foreach ([$primaryFallback, ...$shorterFallbacks] as $candidate) {
+            $candidate = trim($candidate);
+            if ($candidate !== '' && mb_strlen($candidate) <= $maxBaseLength) {
+                return $candidate;
+            }
+        }
+
+        $last = end($shorterFallbacks);
+
+        return trim(is_string($last) && $last !== '' ? $last : $primaryFallback);
     }
 }

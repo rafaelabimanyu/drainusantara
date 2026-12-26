@@ -20,7 +20,14 @@ class ConversionAndTrackingTest extends TestCase
         $response = $this->get('/');
         $response->assertOk();
 
-        // GTM Head script
+        // GTM Head script placed high in <head> before SEO/JSON-LD and gtag.js
+        $html = $response->getContent();
+        $gtmPos = strpos($html, "})(window,document,'script','dataLayer','GTM-TEST1234');");
+        $titlePos = strpos($html, '<title>');
+        $this->assertNotFalse($gtmPos);
+        $this->assertNotFalse($titlePos);
+        $this->assertLessThan($titlePos, $gtmPos, 'GTM snippet must appear high in <head> before SEO/JSON-LD.');
+
         $response->assertSee('https://www.googletagmanager.com/gtm.js?id=', false);
         $response->assertSee("})(window,document,'script','dataLayer','GTM-TEST1234');", false);
         // GTM Noscript Body iframe
@@ -28,6 +35,20 @@ class ConversionAndTrackingTest extends TestCase
         // dataLayer initialization
         $response->assertSee('window.dataLayer = window.dataLayer || [];', false);
         $response->assertSee('page_context_ready', false);
+    }
+
+    public function test_direct_ga4_gtag_can_be_disabled_when_managed_via_gtm(): void
+    {
+        config([
+            'services.gtm.id' => 'GTM-5C655FNM',
+            'services.ga4.id' => null,
+        ]);
+
+        $response = $this->get('/');
+        $response->assertOk();
+
+        $response->assertSee("})(window,document,'script','dataLayer','GTM-5C655FNM');", false);
+        $response->assertDontSee('googletagmanager.com/gtag/js', false);
     }
 
     public function test_gtm_scripts_omitted_gracefully_when_container_id_empty(): void

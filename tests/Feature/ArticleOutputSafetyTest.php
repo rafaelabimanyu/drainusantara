@@ -17,8 +17,7 @@ class ArticleOutputSafetyTest extends TestCase
             'title' => $payload, 'slug' => 'json-ld-probe', 'content' => 'Isi aman',
             'meta_description' => $payload, 'is_published' => true, 'published_at' => now(),
         ]);
-        $this->get(route('articles.show', $article->slug))->assertRedirect($article->silo_url);
-        $html = $this->get($article->silo_url)->assertOk()->getContent();
+        $html = $this->get(route('articles.show', $article->slug))->assertOk()->getContent();
         $dom = new \DOMDocument;
         @$dom->loadHTML($html);
         $xpath = new \DOMXPath($dom);

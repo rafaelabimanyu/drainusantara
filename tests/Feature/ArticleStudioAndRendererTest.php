@@ -32,9 +32,7 @@ class ArticleStudioAndRendererTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $this->get(route('articles.show', $article->slug))->assertRedirect($article->silo_url);
-
-        $response = $this->get($article->silo_url);
+        $response = $this->get(route('articles.show', $article->slug));
 
         $response->assertStatus(200);
         $response->assertSee('Catatan Penting', false);
@@ -47,7 +45,7 @@ class ArticleStudioAndRendererTest extends TestCase
         $response->assertSee('Kalkulator Biaya Transparan', false);
         $response->assertSee('https://www.youtube.com/embed/uE_yM6aK1S0', false);
         $response->assertSee('Ditulis &amp; Ditinjau oleh Tim Ahli Teknis Drainusantara', false);
-        $response->assertSee('PT Jawa Jaya Rooter', false);
+        $response->assertSee('PT Jawa Jaya Group', false);
         $response->assertSee('Bagikan Panduan Bermanfaat Ini:', false);
     }
 
@@ -84,12 +82,11 @@ class ArticleStudioAndRendererTest extends TestCase
         ]);
 
         $createdArticle = Article::where('title', 'Solusi Wastafel Mampet di Semarang Tanpa Bongkar')->firstOrFail();
-        $this->get(route('articles.show', $createdArticle->slug))->assertRedirect($createdArticle->silo_url);
-        $detailResponse = $this->get($createdArticle->silo_url);
+        $detailResponse = $this->get(route('articles.show', $createdArticle->slug));
 
         $detailResponse->assertStatus(200);
         $detailResponse->assertSee('Layanan Spesialis: Pelancaran Wastafel Mampet', false);
-        $detailResponse->assertSee('Area Siaga: Kota Semarang', false);
+        $detailResponse->assertSee('Halaman Area Layanan Resmi: Kota Semarang', false);
 
         $redirectResponse = $this->get('/pengetahuan/' . $createdArticle->slug);
         $redirectResponse->assertStatus(301);

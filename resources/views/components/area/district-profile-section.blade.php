@@ -69,11 +69,11 @@
                     <h3 class="text-sm sm:text-base font-extrabold text-white tracking-tight">
                         Ringkasan Standar Layanan Teknisi di {{ $locationTitle }}
                     </h3>
-                    <p class="text-[11px] text-slate-300">Komitmen SLA operasional resmi Drainusantara (PT Jawa Jaya Rooter)</p>
+                    <p class="text-[11px] text-slate-300">Komitmen SLA operasional resmi Drainusantara (PT Jawa Jaya Group)</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
                         Posko Armada Siaga
                     </span>
                 </div>

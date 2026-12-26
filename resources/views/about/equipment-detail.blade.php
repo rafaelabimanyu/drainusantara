@@ -56,7 +56,7 @@
 @endphp
 
 <!-- 2. Main Content & Sidebar -->
-<main class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200" id="main-content">
+<main class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
             

@@ -80,7 +80,7 @@
                                     <span>Edit</span>
                                 </a>
 
-                                <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan {{ $service->name }}?');">
+                                <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline-block" onsubmit="return confirm({{ \Illuminate\Support\Js::from("Apakah Anda yakin ingin menghapus layanan {$service->name}?") }});">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="inline-flex items-center gap-1 text-rose-700 hover:bg-rose-50 border border-rose-200 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer">

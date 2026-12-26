@@ -73,12 +73,11 @@ class BlogEnhancementsTest extends TestCase
         ]);
 
         // First visit
-        $this->get(route('articles.show', $article->slug))->assertRedirect($article->silo_url);
-        $this->get($article->silo_url)->assertOk();
+        $this->get(route('articles.show', $article->slug))->assertOk();
         $this->assertSame(6, $article->fresh()->views_count);
 
         // Immediate refresh with same session
-        $this->get($article->silo_url)->assertOk();
+        $this->get(route('articles.show', $article->slug))->assertOk();
         $this->assertSame(6, $article->fresh()->views_count);
     }
 

@@ -48,7 +48,7 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-6 pb-4 pt-1 px-4 -mx-4 md:mx-0 md:px-0">
+             class="reveal-group flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-6 pb-4 pt-1 px-4 -mx-4 md:mx-0 md:px-0">
             @foreach($displayGalleries as $item)
                 @php
                     $photo = $item->image ?: ($item->after_image ?: $item->before_image);
@@ -57,7 +57,7 @@
                     $itemWaUrl = "https://wa.me/" . config('app.whatsapp_number', '6285609009009') . "?text={$waText}";
                     $detailUrl = !empty($item->slug) ? route('case-study.show', $item->slug) : null;
                 @endphp
-                <div class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-md hover:border-sky-300 transition-all duration-300 card-lift reveal-soft stagger-{{ ($loop->iteration % 4) + 1 }} flex flex-col justify-between group">
+                <div class="w-[84vw] sm:w-85 md:w-auto shrink-0 snap-center bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-2xs card-lift flex flex-col justify-between group">
                     <div>
                         <!-- Foto Dokumentasi Tajam (Tanpa Badge Kategori) -->
                         <div class="relative aspect-16/10 bg-slate-900 overflow-hidden border-b border-slate-100">

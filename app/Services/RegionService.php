@@ -126,13 +126,15 @@ class RegionService
                             'Johar Baru',
                         ],
                     ],
-                ],
+                ] + self::buildExpandedCities('DKI Jakarta', 'dki-jakarta', [
+                    'kepulauan-seribu' => ['Kepulauan Seribu', 'Kabupaten Administrasi', 'Pulau Pramuka & Pulau Tidung', ['Kepulauan Seribu Utara', 'Kepulauan Seribu Selatan']],
+                ]),
             ],
             'jawa-barat' => [
                 'name' => 'Jawa Barat',
                 'slug' => 'jawa-barat',
                 'type' => 'Provinsi',
-                'description' => 'Posko teknisi siaga pelancaran pipa mampet untuk wilayah hunian, ruko, dan kawasan industri di Bogor, Depok, dan Bekasi.',
+                'description' => 'Posko teknisi siaga pelancaran pipa mampet untuk hunian, ruko, dan kawasan industri di seluruh 27 kota dan kabupaten Jawa Barat dari Bodebek, Bandung Raya, Karawang, hingga Cirebon dan Priangan.',
                 'cities' => [
                     'bogor' => [
                         'name' => 'Bogor',
@@ -147,6 +149,12 @@ class RegionService
                             'Cibinong',
                             'Sentul City',
                             'Kota Bogor',
+                            'Bogor Barat',
+                            'Bogor Selatan',
+                            'Bogor Tengah',
+                            'Bogor Timur',
+                            'Bogor Utara',
+                            'Tanah Sareal',
                             'Bojonggede',
                             'Gunung Putri',
                             'Cileungsi',
@@ -172,6 +180,10 @@ class RegionService
                             'Sukmajaya',
                             'Cimanggis',
                             'Tapos',
+                            'Bojongsari',
+                            'Cilodong',
+                            'Cipayung',
+                            'Limo',
                         ],
                     ],
                     'bekasi-cikarang' => [
@@ -190,6 +202,14 @@ class RegionService
                             'Bekasi Timur',
                             'Bekasi Selatan',
                             'Bekasi Utara',
+                            'Bantar Gebang',
+                            'Jatiasih',
+                            'Jatisampurna',
+                            'Medan Satria',
+                            'Mustikajaya',
+                            'Pondok Gede',
+                            'Pondok Melati',
+                            'Rawalumbu',
                             'Tambun Selatan',
                             'Harapan Indah',
                             'Cibitung',
@@ -296,13 +316,35 @@ class RegionService
                             'Cimahi Utara',
                         ],
                     ],
-                ],
+                ] + self::buildExpandedCities('Jawa Barat', 'jawa-barat', [
+                    'kabupaten-karawang' => ['Kabupaten Karawang', 'Kabupaten', 'Karawang Barat, Telukjambe & Cikampek', ['Karawang Barat', 'Karawang Timur', 'Telukjambe Timur', 'Klari', 'Cikampek']],
+                    'cirebon' => ['Kota Cirebon', 'Kota', 'Kejaksan, Kesambi & Harjamukti', ['Kejaksan', 'Kesambi', 'Harjamukti', 'Lemahwungkuk']],
+                    'kabupaten-bandung-barat' => ['Kabupaten Bandung Barat', 'Kabupaten', 'Lembang, Padalarang & Ngamprah', ['Lembang', 'Padalarang', 'Ngamprah', 'Parongpong', 'Batujajar']],
+                    'kabupaten-bogor' => ['Kabupaten Bogor', 'Kabupaten', 'Citeureup, Parung & Ciawi', ['Citeureup', 'Parung', 'Ciawi', 'Cisarua']],
+                    'kabupaten-bekasi' => ['Kabupaten Bekasi', 'Kabupaten', 'Babelan, Tarumajaya & Cikarang Pusat', ['Babelan', 'Tarumajaya', 'Cikarang Pusat', 'Cikarang Barat']],
+                    'sukabumi' => ['Kota Sukabumi', 'Kota', 'Cikole & Warudoyong', ['Cikole', 'Warudoyong', 'Citamiang', 'Gunungpuyuh']],
+                    'kabupaten-sukabumi' => ['Kabupaten Sukabumi', 'Kabupaten', 'Cibadak, Cisaat & Cicurug', ['Cibadak', 'Cisaat', 'Cicurug', 'Palabuhanratu']],
+                    'kabupaten-cianjur' => ['Kabupaten Cianjur', 'Kabupaten', 'Cipanas, Karangtengah & Cilaku', ['Cipanas', 'Karangtengah', 'Cilaku', 'Warungkondang']],
+                    'kabupaten-garut' => ['Kabupaten Garut', 'Kabupaten', 'Tarogong Kidul & Garut Kota', ['Tarogong Kidul', 'Tarogong Kaler', 'Garut Kota', 'Karangpawitan']],
+                    'tasikmalaya' => ['Kota Tasikmalaya', 'Kota', 'Cihideung, Tawang & Cipedes', ['Cihideung', 'Tawang', 'Cipedes', 'Indihiang']],
+                    'kabupaten-tasikmalaya' => ['Kabupaten Tasikmalaya', 'Kabupaten', 'Singaparna & Manonjaya', ['Singaparna', 'Manonjaya', 'Rajapolah', 'Cikatomas']],
+                    'kabupaten-ciamis' => ['Kabupaten Ciamis', 'Kabupaten', 'Cikoneng, Cijeungjing & Kawali', ['Cikoneng', 'Cijeungjing', 'Kawali', 'Banjarsari']],
+                    'kabupaten-pangandaran' => ['Kabupaten Pangandaran', 'Kabupaten', 'Parigi, Cijulang & Kalipucang', ['Parigi', 'Cijulang', 'Kalipucang']],
+                    'banjar' => ['Kota Banjar', 'Kota', 'Pataruman & Purwaharja', ['Pataruman', 'Purwaharja', 'Langensari']],
+                    'kabupaten-kuningan' => ['Kabupaten Kuningan', 'Kabupaten', 'Cigugur, Cilimus & Jalaksana', ['Cigugur', 'Cilimus', 'Jalaksana', 'Ciawigebang']],
+                    'kabupaten-cirebon' => ['Kabupaten Cirebon', 'Kabupaten', 'Sumber, Kedawung & Palimanan', ['Sumber', 'Kedawung', 'Weru', 'Palimanan']],
+                    'kabupaten-majalengka' => ['Kabupaten Majalengka', 'Kabupaten', 'Kadipaten, Jatiwangi & Kertajati', ['Kadipaten', 'Jatiwangi', 'Cigasong', 'Kertajati']],
+                    'kabupaten-sumedang' => ['Kabupaten Sumedang', 'Kabupaten', 'Jatinangor & Sumedang Utara', ['Jatinangor', 'Sumedang Utara', 'Sumedang Selatan', 'Tanjungsari']],
+                    'kabupaten-indramayu' => ['Kabupaten Indramayu', 'Kabupaten', 'Jatibarang & Karangampel', ['Jatibarang', 'Haurgeulis', 'Karangampel', 'Sindang']],
+                    'kabupaten-subang' => ['Kabupaten Subang', 'Kabupaten', 'Pagaden, Kalijati & Pamanukan', ['Pagaden', 'Kalijati', 'Pamanukan', 'Ciasem']],
+                    'kabupaten-purwakarta' => ['Kabupaten Purwakarta', 'Kabupaten', 'Jatiluhur, Babakancikao & Bungursari', ['Jatiluhur', 'Babakancikao', 'Bungursari', 'Campaka']],
+                ]),
             ],
             'banten' => [
                 'name' => 'Banten',
                 'slug' => 'banten',
                 'type' => 'Provinsi',
-                'description' => 'Layanan cepat teknisi saluran pipa mampet untuk perumahan, klaster modern, dan sentra niaga di Tangerang Raya.',
+                'description' => 'Layanan cepat teknisi saluran pipa mampet untuk perumahan, klaster modern, ruko, dan kawasan industri di seluruh 8 kota dan kabupaten Provinsi Banten dari Tangerang Raya hingga Serang, Cilegon, dan Pandeglang.',
                 'cities' => [
                     'tangerang-kota' => [
                         'name' => 'Tangerang Kota',
@@ -323,6 +365,10 @@ class RegionService
                             'Pinang',
                             'Cibodas',
                             'Larangan',
+                            'Jatiuwung',
+                            'Karang Tengah',
+                            'Neglasari',
+                            'Periuk',
                         ],
                     ],
                     'tangerang-selatan' => [
@@ -344,13 +390,20 @@ class RegionService
                             'Setu',
                         ],
                     ],
-                ],
+                ] + self::buildExpandedCities('Banten', 'banten', [
+                    'kabupaten-tangerang' => ['Kabupaten Tangerang', 'Kabupaten', 'Kelapa Dua, Cikupa & Balaraja', ['Kelapa Dua', 'Cikupa', 'Curug', 'Pasar Kemis', 'Balaraja']],
+                    'serang' => ['Kota Serang', 'Kota', 'Cipocok Jaya, Taktakan & Kasemen', ['Cipocok Jaya', 'Taktakan', 'Kasemen', 'Walantaka']],
+                    'cilegon' => ['Kota Cilegon', 'Kota', 'Cibeber, Citangkil & Jombang', ['Cibeber', 'Citangkil', 'Jombang', 'Purwakarta']],
+                    'kabupaten-serang' => ['Kabupaten Serang', 'Kabupaten', 'Ciruas, Kramatwatu & Cikande', ['Ciruas', 'Kramatwatu', 'Anyar', 'Cikande']],
+                    'kabupaten-lebak' => ['Kabupaten Lebak', 'Kabupaten', 'Rangkasbitung, Cibadak & Maja', ['Rangkasbitung', 'Cibadak', 'Maja', 'Warunggunung']],
+                    'kabupaten-pandeglang' => ['Kabupaten Pandeglang', 'Kabupaten', 'Karangtanjung, Majasari & Labuan', ['Karangtanjung', 'Majasari', 'Labuan', 'Menes']],
+                ]),
             ],
             'jawa-tengah' => [
                 'name' => 'Jawa Tengah',
                 'slug' => 'jawa-tengah',
                 'type' => 'Provinsi',
-                'description' => 'Hub operasional Jawa Tengah melayani seluruh area Kota Semarang, Kabupaten Semarang, dan Kabupaten Demak tanpa bongkar keramik.',
+                'description' => 'Hub operasional Jawa Tengah melayani seluruh 35 kota dan kabupaten dari Semarang Raya, Solo Raya, Magelang, Banyumas, Kudus, hingga koridor Pantura Tegal-Pekalongan tanpa bongkar keramik.',
                 'cities' => [
                     'semarang' => [
                         'name' => 'Kota Semarang',
@@ -438,7 +491,146 @@ class RegionService
                             'Wonosalam',
                         ],
                     ],
-                ],
+                ] + self::buildExpandedCities('Jawa Tengah', 'jawa-tengah', [
+                    'surakarta' => ['Kota Surakarta (Solo)', 'Kota', 'Laweyan, Jebres & Banjarsari', ['Laweyan', 'Serengan', 'Pasar Kliwon', 'Jebres', 'Banjarsari']],
+                    'magelang' => ['Kota Magelang', 'Kota', 'Magelang Tengah, Utara & Selatan', ['Magelang Selatan', 'Magelang Tengah', 'Magelang Utara']],
+                    'kabupaten-banyumas' => ['Kabupaten Banyumas', 'Kabupaten', 'Purwokerto & Sokaraja', ['Purwokerto Timur', 'Purwokerto Barat', 'Purwokerto Selatan', 'Purwokerto Utara', 'Sokaraja']],
+                    'kabupaten-kudus' => ['Kabupaten Kudus', 'Kabupaten', 'Jati, Bae & Jekulo', ['Jati', 'Bae', 'Mejobo', 'Jekulo']],
+                    'tegal' => ['Kota Tegal', 'Kota', 'Tegal Barat, Timur & Margadana', ['Tegal Barat', 'Tegal Timur', 'Tegal Selatan', 'Margadana']],
+                    'pekalongan' => ['Kota Pekalongan', 'Kota', 'Pekalongan Barat, Timur & Utara', ['Pekalongan Barat', 'Pekalongan Timur', 'Pekalongan Selatan', 'Pekalongan Utara']],
+                    'salatiga' => ['Kota Salatiga', 'Kota', 'Sidomukti, Sidorejo & Tingkir', ['Argomulyo', 'Sidomukti', 'Sidorejo', 'Tingkir']],
+                    'kabupaten-cilacap' => ['Kabupaten Cilacap', 'Kabupaten', 'Cilacap Tengah, Selatan & Kroya', ['Cilacap Selatan', 'Cilacap Tengah', 'Cilacap Utara', 'Kroya']],
+                    'kabupaten-purbalingga' => ['Kabupaten Purbalingga', 'Kabupaten', 'Kalimanah, Padamara & Bobotsari', ['Kalimanah', 'Padamara', 'Bobotsari']],
+                    'kabupaten-banjarnegara' => ['Kabupaten Banjarnegara', 'Kabupaten', 'Bawang, Klampok & Mandiraja', ['Bawang', 'Purwareja Klampok', 'Mandiraja']],
+                    'kabupaten-kebumen' => ['Kabupaten Kebumen', 'Kabupaten', 'Gombong, Pejagoan & Prembun', ['Gombong', 'Pejagoan', 'Prembun']],
+                    'kabupaten-purworejo' => ['Kabupaten Purworejo', 'Kabupaten', 'Kutoarjo, Bayan & Loano', ['Kutoarjo', 'Bayan', 'Loano']],
+                    'kabupaten-wonosobo' => ['Kabupaten Wonosobo', 'Kabupaten', 'Selomerto, Kertek & Garung', ['Selomerto', 'Kertek', 'Garung']],
+                    'kabupaten-magelang' => ['Kabupaten Magelang', 'Kabupaten', 'Mungkid, Mertoyudan & Muntilan', ['Mungkid', 'Mertoyudan', 'Muntilan', 'Borobudur']],
+                    'kabupaten-boyolali' => ['Kabupaten Boyolali', 'Kabupaten', 'Mojosongo, Ampel & Ngemplak', ['Mojosongo', 'Ampel', 'Ngemplak']],
+                    'kabupaten-klaten' => ['Kabupaten Klaten', 'Kabupaten', 'Klaten Tengah, Utara & Delanggu', ['Klaten Tengah', 'Klaten Utara', 'Klaten Selatan', 'Delanggu']],
+                    'kabupaten-sukoharjo' => ['Kabupaten Sukoharjo', 'Kabupaten', 'Kartasura, Grogol & Solo Baru', ['Kartasura', 'Grogol', 'Baki', 'Mojolaban']],
+                    'kabupaten-wonogiri' => ['Kabupaten Wonogiri', 'Kabupaten', 'Selogiri, Ngadirojo & Pracimantoro', ['Selogiri', 'Ngadirojo', 'Pracimantoro']],
+                    'kabupaten-karanganyar' => ['Kabupaten Karanganyar', 'Kabupaten', 'Colomadu, Jaten & Palur', ['Colomadu', 'Jaten', 'Palur', 'Tawangmangu']],
+                    'kabupaten-sragen' => ['Kabupaten Sragen', 'Kabupaten', 'Karangmalang, Masaran & Gemolong', ['Karangmalang', 'Masaran', 'Gemolong']],
+                    'kabupaten-grobogan' => ['Kabupaten Grobogan', 'Kabupaten', 'Purwodadi, Gubug & Wirosari', ['Purwodadi', 'Gubug', 'Wirosari']],
+                    'kabupaten-blora' => ['Kabupaten Blora', 'Kabupaten', 'Cepu, Jepon & Randublatung', ['Cepu', 'Jepon', 'Randublatung']],
+                    'kabupaten-rembang' => ['Kabupaten Rembang', 'Kabupaten', 'Lasem, Kragan & Sulang', ['Lasem', 'Kragan', 'Sulang']],
+                    'kabupaten-pati' => ['Kabupaten Pati', 'Kabupaten', 'Margorejo, Juwana & Tayu', ['Margorejo', 'Juwana', 'Tayu', 'Wedarijaksa']],
+                    'kabupaten-jepara' => ['Kabupaten Jepara', 'Kabupaten', 'Tahunan, Pecangaan & Mayong', ['Tahunan', 'Pecangaan', 'Mayong', 'Bangsri']],
+                    'kabupaten-temanggung' => ['Kabupaten Temanggung', 'Kabupaten', 'Parakan, Kranggan & Pringsurat', ['Parakan', 'Kranggan', 'Pringsurat']],
+                    'kabupaten-kendal' => ['Kabupaten Kendal', 'Kabupaten', 'Weleri, Boja & Kaliwungu Selatan', ['Kaliwungu Selatan', 'Weleri', 'Boja', 'Brangsong']],
+                    'kabupaten-batang' => ['Kabupaten Batang', 'Kabupaten', 'Subah, Limpung & Gringsing', ['Subah', 'Limpung', 'Gringsing']],
+                    'kabupaten-pekalongan' => ['Kabupaten Pekalongan', 'Kabupaten', 'Kajen, Kedungwuni & Wiradesa', ['Kajen', 'Kedungwuni', 'Wiradesa']],
+                    'kabupaten-pemalang' => ['Kabupaten Pemalang', 'Kabupaten', 'Comal, Taman & Petarukan', ['Comal', 'Taman', 'Petarukan']],
+                    'kabupaten-tegal' => ['Kabupaten Tegal', 'Kabupaten', 'Slawi, Adiwerna & Talang', ['Slawi', 'Adiwerna', 'Talang', 'Dukuhturi']],
+                    'kabupaten-brebes' => ['Kabupaten Brebes', 'Kabupaten', 'Bumiayu, Wanasari & Bulakamba', ['Bumiayu', 'Tanjung', 'Wanasari', 'Bulakamba']],
+                ]),
+            ],
+            'di-yogyakarta' => [
+                'name' => 'D.I. Yogyakarta',
+                'slug' => 'di-yogyakarta',
+                'type' => 'Provinsi',
+                'description' => 'Armada teknisi siaga 24 jam melayani seluruh 5 kota dan kabupaten Daerah Istimewa Yogyakarta untuk hunian, rumah kos mahasiswa, hotel, kafe, dan properti heritage tanpa bongkar lantai.',
+                'cities' => self::buildExpandedCities('D.I. Yogyakarta', 'di-yogyakarta', [
+                    'yogyakarta' => ['Kota Yogyakarta', 'Kota', 'Gondokusuman, Umbulharjo & Malioboro', ['Danurejan', 'Gedongtengen', 'Gondokusuman', 'Gondomanan', 'Jetis', 'Kotagede', 'Kraton', 'Mantrijeron', 'Mergangsan', 'Ngampilan', 'Pakualaman', 'Tegalrejo', 'Umbulharjo', 'Wirobrajan']],
+                    'kabupaten-sleman' => ['Kabupaten Sleman', 'Kabupaten', 'Depok, Mlati & Ngaglik', ['Depok', 'Mlati', 'Ngaglik', 'Kalasan', 'Gamping', 'Godean', 'Berbah', 'Ngemplak', 'Sleman', 'Pakem']],
+                    'kabupaten-bantul' => ['Kabupaten Bantul', 'Kabupaten', 'Kasihan, Sewon & Banguntapan', ['Kasihan', 'Sewon', 'Banguntapan', 'Sedayu', 'Piyungan', 'Bantul', 'Pleret', 'Jetis', 'Pajangan', 'Imogiri']],
+                    'kabupaten-kulon-progo' => ['Kabupaten Kulon Progo', 'Kabupaten', 'Wates, Sentolo & Temon', ['Wates', 'Sentolo', 'Temon']],
+                    'kabupaten-gunungkidul' => ['Kabupaten Gunungkidul', 'Kabupaten', 'Wonosari, Playen & Karangmojo', ['Wonosari', 'Playen', 'Karangmojo']],
+                ]),
+            ],
+            'jawa-timur' => [
+                'name' => 'Jawa Timur',
+                'slug' => 'jawa-timur',
+                'type' => 'Provinsi',
+                'description' => 'Jaringan armada siaga Provinsi Jawa Timur mencakup seluruh 38 kota dan kabupaten dari Gerbangkertosusila (Surabaya, Sidoarjo, Gresik), Malang Raya, Mataraman, Tapal Kuda hingga Banyuwangi dan Madura.',
+                'cities' => self::buildExpandedCities('Jawa Timur', 'jawa-timur', [
+                    'surabaya' => ['Kota Surabaya', 'Kota', 'Gubeng, Wonokromo & Rungkut', ['Asemrowo', 'Benowo', 'Bubutan', 'Bulak', 'Dukuh Pakis', 'Gayungan', 'Genteng', 'Gubeng', 'Gunung Anyar', 'Jambangan', 'Karangpilang', 'Kenjeran', 'Krembangan', 'Lakarsantri', 'Mulyorejo', 'Pabean Cantikan', 'Pakal', 'Rungkut', 'Sambikerep', 'Sawahan', 'Semampir', 'Simokerto', 'Sukolilo', 'Sukomanunggal', 'Tambaksari', 'Tandes', 'Tegalsari', 'Tenggilis Mejoyo', 'Wiyung', 'Wonocolo', 'Wonokromo']],
+                    'kabupaten-sidoarjo' => ['Kabupaten Sidoarjo', 'Kabupaten', 'Waru, Taman & Buduran', ['Waru', 'Taman', 'Buduran', 'Candi', 'Krian', 'Sidoarjo', 'Gedangan', 'Sedati', 'Sukodono', 'Tanggulangin']],
+                    'kabupaten-gresik' => ['Kabupaten Gresik', 'Kabupaten', 'Kebomas, Manyar & Driyorejo', ['Kebomas', 'Manyar', 'Driyorejo', 'Menganti']],
+                    'malang' => ['Kota Malang', 'Kota', 'Klojen, Lowokwaru & Blimbing', ['Klojen', 'Lowokwaru', 'Blimbing', 'Sukun', 'Kedungkandang']],
+                    'batu' => ['Kota Batu', 'Kota', 'Bumiaji, Junrejo & Sisir', ['Bumiaji', 'Junrejo', 'Sisir']],
+                    'kabupaten-malang' => ['Kabupaten Malang', 'Kabupaten', 'Kepanjen, Singosari & Lawang', ['Kepanjen', 'Singosari', 'Lawang', 'Karangploso']],
+                    'kediri' => ['Kota Kediri', 'Kota', 'Mojoroto, Pesantren & Kampung Dalem', ['Mojoroto', 'Pesantren', 'Kampung Dalem']],
+                    'blitar' => ['Kota Blitar', 'Kota', 'Kepanjenkidul, Sananwetan & Sukorejo', ['Kepanjenkidul', 'Sananwetan', 'Sukorejo']],
+                    'mojokerto' => ['Kota Mojokerto', 'Kota', 'Magersari, Prajuritkulon & Kranggan', ['Magersari', 'Prajuritkulon', 'Kranggan']],
+                    'madiun' => ['Kota Madiun', 'Kota', 'Kartoharjo, Manguharjo & Taman', ['Kartoharjo', 'Manguharjo', 'Taman']],
+                    'pasuruan' => ['Kota Pasuruan', 'Kota', 'Bugul Kidul, Gadingrejo & Panggungrejo', ['Bugul Kidul', 'Gadingrejo', 'Panggungrejo', 'Purworejo']],
+                    'probolinggo' => ['Kota Probolinggo', 'Kota', 'Kademangan, Kanigaran & Mayangan', ['Kademangan', 'Kanigaran', 'Mayangan', 'Wonoasih']],
+                    'kabupaten-pacitan' => ['Kabupaten Pacitan', 'Kabupaten', 'Punung, Arjosari & Pringkuku', ['Punung', 'Arjosari', 'Pringkuku']],
+                    'kabupaten-ponorogo' => ['Kabupaten Ponorogo', 'Kabupaten', 'Babadan, Siman & Jenangan', ['Babadan', 'Siman', 'Jenangan']],
+                    'kabupaten-trenggalek' => ['Kabupaten Trenggalek', 'Kabupaten', 'Pogalan, Durenan & Karangan', ['Pogalan', 'Durenan', 'Karangan']],
+                    'kabupaten-tulungagung' => ['Kabupaten Tulungagung', 'Kabupaten', 'Kedungwaru, Boyolangu & Ngunut', ['Kedungwaru', 'Boyolangu', 'Ngunut', 'Kauman']],
+                    'kabupaten-blitar' => ['Kabupaten Blitar', 'Kabupaten', 'Kanigoro, Wlingi & Garum', ['Kanigoro', 'Wlingi', 'Garum']],
+                    'kabupaten-kediri' => ['Kabupaten Kediri', 'Kabupaten', 'Pare, Ngasem & Gampengrejo', ['Pare', 'Ngasem', 'Gampengrejo', 'Gurah']],
+                    'kabupaten-lumajang' => ['Kabupaten Lumajang', 'Kabupaten', 'Sukodono, Senduro & Tempeh', ['Sukodono', 'Senduro', 'Tempeh']],
+                    'kabupaten-jember' => ['Kabupaten Jember', 'Kabupaten', 'Kaliwates, Sumbersari & Patrang', ['Kaliwates', 'Sumbersari', 'Patrang', 'Rambipuji']],
+                    'kabupaten-banyuwangi' => ['Kabupaten Banyuwangi', 'Kabupaten', 'Rogojampi, Genteng & Kalipuro', ['Rogojampi', 'Genteng', 'Kalipuro', 'Giri']],
+                    'kabupaten-bondowoso' => ['Kabupaten Bondowoso', 'Kabupaten', 'Tenggarang, Maesan & Tamanan', ['Tenggarang', 'Maesan', 'Tamanan']],
+                    'kabupaten-situbondo' => ['Kabupaten Situbondo', 'Kabupaten', 'Panji, Panarukan & Besuki', ['Panji', 'Panarukan', 'Besuki']],
+                    'kabupaten-probolinggo' => ['Kabupaten Probolinggo', 'Kabupaten', 'Kraksaan, Paiton & Dringu', ['Kraksaan', 'Paiton', 'Dringu']],
+                    'kabupaten-pasuruan' => ['Kabupaten Pasuruan', 'Kabupaten', 'Bangil, Pandaan & Gempol', ['Bangil', 'Pandaan', 'Gempol', 'Purwosari']],
+                    'kabupaten-mojokerto' => ['Kabupaten Mojokerto', 'Kabupaten', 'Mojosari, Puri & Sooko', ['Mojosari', 'Puri', 'Sooko', 'Ngoro']],
+                    'kabupaten-jombang' => ['Kabupaten Jombang', 'Kabupaten', 'Peterongan, Diwek & Mojoagung', ['Peterongan', 'Diwek', 'Mojoagung', 'Ploso']],
+                    'kabupaten-nganjuk' => ['Kabupaten Nganjuk', 'Kabupaten', 'Kertosono, Baron & Tanjunganom', ['Kertosono', 'Baron', 'Tanjunganom']],
+                    'kabupaten-madiun' => ['Kabupaten Madiun', 'Kabupaten', 'Mejayan, Caruban & Jiwan', ['Mejayan', 'Caruban', 'Jiwan']],
+                    'kabupaten-magetan' => ['Kabupaten Magetan', 'Kabupaten', 'Maospati, Plaosan & Barat', ['Maospati', 'Plaosan', 'Barat']],
+                    'kabupaten-ngawi' => ['Kabupaten Ngawi', 'Kabupaten', 'Paron, Geneng & Widodaren', ['Paron', 'Geneng', 'Widodaren']],
+                    'kabupaten-bojonegoro' => ['Kabupaten Bojonegoro', 'Kabupaten', 'Kapas, Kalitidu & Padangan', ['Kapas', 'Kalitidu', 'Padangan']],
+                    'kabupaten-tuban' => ['Kabupaten Tuban', 'Kabupaten', 'Semanding, Palang & Jenu', ['Semanding', 'Palang', 'Jenu']],
+                    'kabupaten-lamongan' => ['Kabupaten Lamongan', 'Kabupaten', 'Babat, Deket & Paciran', ['Babat', 'Deket', 'Tikung', 'Paciran']],
+                    'kabupaten-bangkalan' => ['Kabupaten Bangkalan', 'Kabupaten', 'Kamal, Burneh & Socah', ['Kamal', 'Burneh', 'Socah']],
+                    'kabupaten-sampang' => ['Kabupaten Sampang', 'Kabupaten', 'Torjun, Camplong & Ketapang', ['Torjun', 'Camplong', 'Ketapang']],
+                    'kabupaten-pamekasan' => ['Kabupaten Pamekasan', 'Kabupaten', 'Pademawu, Tlanakan & Proppo', ['Pademawu', 'Tlanakan', 'Proppo']],
+                    'kabupaten-sumenep' => ['Kabupaten Sumenep', 'Kabupaten', 'Kalianget, Saronggi & Batuan', ['Kalianget', 'Saronggi', 'Batuan']],
+                ]),
+            ],
+            'sumatera-utara' => [
+                'name' => 'Sumatera Utara',
+                'slug' => 'sumatera-utara',
+                'type' => 'Provinsi',
+                'description' => 'Hub ekspansi armada siaga Pulau Sumatera di Provinsi Sumatera Utara mencakup seluruh 33 kota dan kabupaten dari Kota Medan (21 kecamatan penuh), Mebidangro (Deli Serdang, Binjai, Karo), Pematangsiantar, Tebing Tinggi, kawasan Danau Toba hingga Kepulauan Nias tanpa bongkar keramik.',
+                'cities' => self::buildExpandedCities('Sumatera Utara', 'sumatera-utara', [
+                    'medan' => ['Kota Medan', 'Kota', 'Medan Petisah, Medan Johor, Ring Road & Belawan', [
+                        'Medan Amplas', 'Medan Area', 'Medan Barat', 'Medan Baru', 'Medan Belawan',
+                        'Medan Deli', 'Medan Denai', 'Medan Helvetia', 'Medan Johor', 'Medan Kota',
+                        'Medan Labuhan', 'Medan Maimun', 'Medan Marelan', 'Medan Perjuangan', 'Medan Petisah',
+                        'Medan Polonia', 'Medan Selayang', 'Medan Sunggal', 'Medan Tembung', 'Medan Timur',
+                        'Medan Tuntungan',
+                    ]],
+                    'kabupaten-deli-serdang' => ['Kabupaten Deli Serdang', 'Kabupaten', 'Lubuk Pakam, Percut Sei Tuan & Tanjung Morawa', ['Lubuk Pakam', 'Percut Sei Tuan', 'Sunggal', 'Tanjung Morawa', 'Deli Tua', 'Patumbak', 'Hamparan Perak', 'Labuhan Deli', 'Batang Kuis', 'Beringin']],
+                    'binjai' => ['Kota Binjai', 'Kota', 'Binjai Kota, Binjai Timur & Binjai Utara', ['Binjai Barat', 'Binjai Kota', 'Binjai Selatan', 'Binjai Timur', 'Binjai Utara']],
+                    'pematangsiantar' => ['Kota Pematangsiantar', 'Kota', 'Siantar Barat, Siantar Timur & Siantar Martoba', ['Siantar Barat', 'Siantar Marihat', 'Siantar Marimbun', 'Siantar Martoba', 'Siantar Selatan', 'Siantar Sitalasari', 'Siantar Timur', 'Siantar Utara']],
+                    'tebing-tinggi' => ['Kota Tebing Tinggi', 'Kota', 'Tebing Tinggi Kota, Padang Hilir & Rambutan', ['Bajenis', 'Padang Hilir', 'Padang Hulu', 'Rambutan', 'Tebing Tinggi Kota']],
+                    'kabupaten-karo' => ['Kabupaten Karo', 'Kabupaten', 'Kabanjahe, Berastagi & Tigapanah', ['Kabanjahe', 'Berastagi', 'Tigapanah', 'Simpang Empat', 'Payung', 'Merek']],
+                    'kabupaten-serdang-bedagai' => ['Kabupaten Serdang Bedagai', 'Kabupaten', 'Sei Rampah, Perbaungan & Pantai Cermin', ['Sei Rampah', 'Perbaungan', 'Teluk Mengkudu', 'Pantai Cermin', 'Tebing Syahbandar', 'Dolok Masihul']],
+                    'kabupaten-langkat' => ['Kabupaten Langkat', 'Kabupaten', 'Stabat, Selesai & Tanjung Pura', ['Stabat', 'Selesai', 'Secanggang', 'Tanjung Pura', 'Pangkalan Brandan', 'Hinai']],
+                    'tanjungbalai' => ['Kota Tanjungbalai', 'Kota', 'Datuk Bandar & Tanjungbalai Selatan', ['Datuk Bandar', 'Datuk Bandar Timur', 'Sei Tualang Raso', 'Tanjungbalai Selatan', 'Tanjungbalai Utara']],
+                    'sibolga' => ['Kota Sibolga', 'Kota', 'Sibolga Kota & Sibolga Sambas', ['Sibolga Kota', 'Sibolga Sambas', 'Sibolga Selatan', 'Sibolga Utara']],
+                    'padangsidimpuan' => ['Kota Padangsidimpuan', 'Kota', 'Padangsidimpuan Utara & Selatan', ['Padangsidimpuan Utara', 'Padangsidimpuan Selatan', 'Padangsidimpuan Tenggara', 'Padangsidimpuan Batunadua']],
+                    'gunungsitoli' => ['Kota Gunungsitoli', 'Kota', 'Gunungsitoli Utara, Selatan & Idanoi', ['Gunungsitoli Idanoi', 'Gunungsitoli Selatan', 'Gunungsitoli Utara', 'Gunungsitoli Barat']],
+                    'kabupaten-simalungun' => ['Kabupaten Simalungun', 'Kabupaten', 'Raya, Perdagangan & Parapat', ['Raya', 'Siantar', 'Girsang Sipangan Bolon', 'Perdagangan']],
+                    'kabupaten-asahan' => ['Kabupaten Asahan', 'Kabupaten', 'Kisaran Barat, Kisaran Timur & Air Joman', ['Kisaran Barat', 'Kisaran Timur', 'Air Joman', 'Simpang Empat']],
+                    'kabupaten-batu-bara' => ['Kabupaten Batu Bara', 'Kabupaten', 'Lima Puluh, Air Putih & Sei Suka', ['Lima Puluh', 'Air Putih', 'Sei Suka', 'Tanjung Tiram']],
+                    'kabupaten-labuhanbatu' => ['Kabupaten Labuhanbatu', 'Kabupaten', 'Rantau Utara, Rantau Selatan & Bilah Hulu', ['Rantau Utara', 'Rantau Selatan', 'Bilah Barat', 'Bilah Hulu']],
+                    'kabupaten-labuhanbatu-utara' => ['Kabupaten Labuhanbatu Utara', 'Kabupaten', 'Kualuh Hulu, Kualuh Selatan & Marbau', ['Kualuh Hulu', 'Kualuh Selatan', 'Aek Kuo', 'Marbau']],
+                    'kabupaten-labuhanbatu-selatan' => ['Kabupaten Labuhanbatu Selatan', 'Kabupaten', 'Kotapinang, Torgamba & Kampung Rakyat', ['Kotapinang', 'Torgamba', 'Kampung Rakyat', 'Sungai Kanan']],
+                    'kabupaten-dairi' => ['Kabupaten Dairi', 'Kabupaten', 'Sidikalang, Sitinjo & Parbuluan', ['Sidikalang', 'Sitinjo', 'Parbuluan', 'Silima Pungga-Pungga']],
+                    'kabupaten-pakpak-bharat' => ['Kabupaten Pakpak Bharat', 'Kabupaten', 'Salak & Kerajaan', ['Salak', 'Kerajaan', 'Sitellu Tali Urang Jehe']],
+                    'kabupaten-toba' => ['Kabupaten Toba', 'Kabupaten', 'Balige, Laguboti & Porsea', ['Balige', 'Laguboti', 'Porsea', 'Ajibata']],
+                    'kabupaten-samosir' => ['Kabupaten Samosir', 'Kabupaten', 'Pangururan, Simanindo & Nainggolan', ['Pangururan', 'Simanindo', 'Nainggolan', 'Palipi']],
+                    'kabupaten-tapanuli-utara' => ['Kabupaten Tapanuli Utara', 'Kabupaten', 'Tarutung, Siborongborong & Sipoholon', ['Tarutung', 'Siborongborong', 'Sipoholon', 'Siatas Barita']],
+                    'kabupaten-humbang-hasundutan' => ['Kabupaten Humbang Hasundutan', 'Kabupaten', 'Doloksanggul & Lintongnihuta', ['Doloksanggul', 'Lintongnihuta', 'Pollung']],
+                    'kabupaten-tapanuli-tengah' => ['Kabupaten Tapanuli Tengah', 'Kabupaten', 'Pandan, Pinangsori & Tukka', ['Pandan', 'Pinangsori', 'Tukka', 'Barus']],
+                    'kabupaten-tapanuli-selatan' => ['Kabupaten Tapanuli Selatan', 'Kabupaten', 'Sipirok, Batang Toru & Angkola Timur', ['Sipirok', 'Batang Toru', 'Angkola Timur', 'Sayur Matinggi']],
+                    'kabupaten-padang-lawas' => ['Kabupaten Padang Lawas', 'Kabupaten', 'Barumun & Sosa', ['Barumun', 'Sosa', 'Ulu Barumun']],
+                    'kabupaten-padang-lawas-utara' => ['Kabupaten Padang Lawas Utara', 'Kabupaten', 'Padang Bolak & Portibi', ['Padang Bolak', 'Portibi', 'Halongonan']],
+                    'kabupaten-mandailing-natal' => ['Kabupaten Mandailing Natal', 'Kabupaten', 'Panyabungan, Kotanopan & Siabu', ['Panyabungan', 'Kotanopan', 'Siabu', 'Natal']],
+                    'kabupaten-nias' => ['Kabupaten Nias', 'Kabupaten', 'Gido, Hili Serangkai & Idanogawo', ['Gido', 'Hili Serangkai', 'Idanogawo']],
+                    'kabupaten-nias-selatan' => ['Kabupaten Nias Selatan', 'Kabupaten', 'Teluk Dalam & Fanayama', ['Teluk Dalam', 'Fanayama', 'Amandraya']],
+                    'kabupaten-nias-utara' => ['Kabupaten Nias Utara', 'Kabupaten', 'Lotu, Lahewa & Afulu', ['Lotu', 'Lahewa', 'Afulu']],
+                    'kabupaten-nias-barat' => ['Kabupaten Nias Barat', 'Kabupaten', 'Lahomi, Sirombu & Mandrehe', ['Lahomi', 'Sirombu', 'Mandrehe']],
+                ]),
             ],
             'lampung' => [
                 'name' => 'Lampung',
@@ -623,6 +815,34 @@ class RegionService
         ];
     }
 
+    /**
+     * Build standardized city entries for expanded Java regions without duplicating config keys.
+     *
+     * @param  array<string, array{0: string, 1: string, 2: string, 3: array<int, string>}>  $definitions
+     * @return array<string, array<string, mixed>>
+     */
+    private static function buildExpandedCities(string $provinceName, string $provinceSlug, array $definitions): array
+    {
+        $phone = config('app.whatsapp_number', '6285609009009');
+        $cities = [];
+
+        foreach ($definitions as $slug => [$name, $type, $poskoArea, $districts]) {
+            $cities[$slug] = [
+                'name' => $name,
+                'slug' => $slug,
+                'type' => $type,
+                'province_name' => $provinceName,
+                'province_slug' => $provinceSlug,
+                'posko_address' => "Posko Armada Siaga {$name} (Area {$poskoArea} & Sekitarnya)",
+                'phone' => $phone,
+                'eta_minutes' => 'Respon Cepat',
+                'districts' => $districts,
+            ];
+        }
+
+        return $cities;
+    }
+
     public static function districtType(array $city, string $district): string
     {
         $types = [
@@ -700,6 +920,49 @@ class RegionService
             'kab-semarang' => 'kabupaten-semarang',
             'kabupaten-demak' => 'demak',
             'demak-kota' => 'demak',
+            'kab-tangerang' => 'kabupaten-tangerang',
+            'kab-bogor' => 'kabupaten-bogor',
+            'kab-bekasi' => 'kabupaten-bekasi',
+            'karawang' => 'kabupaten-karawang',
+            'kota-cirebon' => 'cirebon',
+            'bandung-barat' => 'kabupaten-bandung-barat',
+            'kota-serang' => 'serang',
+            'kota-cilegon' => 'cilegon',
+            'solo' => 'surakarta',
+            'kota-surakarta' => 'surakarta',
+            'kota-magelang' => 'magelang',
+            'purwokerto' => 'kabupaten-banyumas',
+            'banyumas' => 'kabupaten-banyumas',
+            'kudus' => 'kabupaten-kudus',
+            'kota-tegal' => 'tegal',
+            'kota-pekalongan' => 'pekalongan',
+            'jogja' => 'yogyakarta',
+            'jogjakarta' => 'yogyakarta',
+            'kota-yogyakarta' => 'yogyakarta',
+            'sleman' => 'kabupaten-sleman',
+            'bantul' => 'kabupaten-bantul',
+            'kota-surabaya' => 'surabaya',
+            'sidoarjo' => 'kabupaten-sidoarjo',
+            'gresik' => 'kabupaten-gresik',
+            'kota-malang' => 'malang',
+            'kota-batu' => 'batu',
+            'kota-medan' => 'medan',
+            'deli-serdang' => 'kabupaten-deli-serdang',
+            'kota-binjai' => 'binjai',
+            'siantar' => 'pematangsiantar',
+            'kota-pematangsiantar' => 'pematangsiantar',
+            'kota-tebing-tinggi' => 'tebing-tinggi',
+            'karo' => 'kabupaten-karo',
+            'serdang-bedagai' => 'kabupaten-serdang-bedagai',
+            'langkat' => 'kabupaten-langkat',
+            'toba' => 'kabupaten-toba',
+            'samosir' => 'kabupaten-samosir',
+            'asahan' => 'kabupaten-asahan',
+            'simalungun' => 'kabupaten-simalungun',
+            'kota-tanjungbalai' => 'tanjungbalai',
+            'kota-sibolga' => 'sibolga',
+            'kota-padangsidimpuan' => 'padangsidimpuan',
+            'kota-gunungsitoli' => 'gunungsitoli',
         ];
 
         $targetSlug = $aliases[$normalized] ?? $normalized;
@@ -752,6 +1015,16 @@ class RegionService
     }
 
     /**
+     * Check whether a city slug is in the tiered secondary launch list (city hub 200 OK; districts 301 unless promoted in DB).
+     */
+    public static function isTieredSecondaryCity(string $citySlug): bool
+    {
+        $secondary = config('area_priority.tiered_secondary_cities', []);
+
+        return in_array(Str::slug($citySlug), $secondary, true);
+    }
+
+    /**
      * Determine whether a district page should render 200 OK & appear in sitemap.xml (true)
      * or consolidate via 301 redirect to its parent city hub (false).
      */
@@ -763,6 +1036,10 @@ class RegionService
 
         if ($record !== null && $record->is_priority === false) {
             return false;
+        }
+
+        if (self::isTieredSecondaryCity($citySlug)) {
+            return $record !== null && $record->is_priority === true;
         }
 
         if ((bool) config('area_priority.prune_non_priority', false)) {
@@ -780,16 +1057,21 @@ class RegionService
     {
         $items = [];
         $nonPriorityMap = [];
+        $promotedSecondaryMap = [];
 
         try {
-            $nonPriorityAreas = \App\Models\CoverageArea::where('type', 'district')
-                ->where('is_priority', false)
-                ->get(['city', 'district']);
+            $districtFlags = \App\Models\CoverageArea::where('type', 'district')
+                ->get(['city', 'district', 'is_priority']);
 
-            foreach ($nonPriorityAreas as $np) {
-                $cityData = self::findCity((string) $np->city);
-                $cSlug = $cityData['slug'] ?? Str::slug((string) $np->city);
-                $nonPriorityMap[$cSlug . '|' . Str::slug((string) $np->district)] = true;
+            foreach ($districtFlags as $row) {
+                $cityData = self::findCity((string) $row->city);
+                $cSlug = $cityData['slug'] ?? Str::slug((string) $row->city);
+                $key = $cSlug . '|' . Str::slug((string) $row->district);
+                if ($row->is_priority === false) {
+                    $nonPriorityMap[$key] = true;
+                } elseif ($row->is_priority === true && self::isTieredSecondaryCity($cSlug)) {
+                    $promotedSecondaryMap[$key] = true;
+                }
             }
         } catch (\Throwable) {
             // Graceful fallback during zero-DB renders
@@ -821,8 +1103,9 @@ class RegionService
 
                 foreach ($city['districts'] as $district) {
                     $districtSlug = Str::slug($district);
-                    $isConsolidated = isset($nonPriorityMap[$citySlug . '|' . $districtSlug])
-                        || ! self::isIndexableDistrict($citySlug, $districtSlug);
+                    $key = $citySlug . '|' . $districtSlug;
+                    $isConsolidated = isset($nonPriorityMap[$key])
+                        || (! isset($promotedSecondaryMap[$key]) && ! self::isIndexableDistrict($citySlug, $districtSlug));
 
                     $items[] = [
                         'type' => self::districtType($city, $district),
@@ -853,6 +1136,9 @@ class RegionService
             'jawa-barat' => 'ID-JB',
             'banten' => 'ID-BT',
             'jawa-tengah' => 'ID-JT',
+            'di-yogyakarta' => 'ID-YO',
+            'jawa-timur' => 'ID-JI',
+            'sumatera-utara' => 'ID-SU',
             'lampung' => 'ID-LA',
             'bali' => 'ID-BA',
             default => 'ID',
@@ -894,6 +1180,149 @@ class RegionService
             'kabupaten-klungkung' => ['lat' => -8.5367, 'lng' => 115.4050],
             'kabupaten-karangasem' => ['lat' => -8.4483, 'lng' => 115.6133],
             'kabupaten-jembrana' => ['lat' => -8.3583, 'lng' => 114.6500],
+            // DKI Jakarta expansion
+            'kepulauan-seribu' => ['lat' => -5.7458, 'lng' => 106.6147],
+            // Banten expansion
+            'kabupaten-tangerang' => ['lat' => -6.2650, 'lng' => 106.4860],
+            'serang' => ['lat' => -6.1200, 'lng' => 106.1503],
+            'cilegon' => ['lat' => -6.0025, 'lng' => 106.0111],
+            'kabupaten-serang' => ['lat' => -6.1170, 'lng' => 106.2350],
+            'kabupaten-lebak' => ['lat' => -6.3592, 'lng' => 106.2494],
+            'kabupaten-pandeglang' => ['lat' => -6.3084, 'lng' => 106.1067],
+            // Jawa Barat expansion
+            'kabupaten-karawang' => ['lat' => -6.3227, 'lng' => 107.3376],
+            'cirebon' => ['lat' => -6.7063, 'lng' => 108.5570],
+            'kabupaten-bandung-barat' => ['lat' => -6.8452, 'lng' => 107.5150],
+            'kabupaten-bogor' => ['lat' => -6.4797, 'lng' => 106.8249],
+            'kabupaten-bekasi' => ['lat' => -6.3646, 'lng' => 107.1725],
+            'sukabumi' => ['lat' => -6.9277, 'lng' => 106.9300],
+            'kabupaten-sukabumi' => ['lat' => -6.9890, 'lng' => 106.5510],
+            'kabupaten-cianjur' => ['lat' => -6.8168, 'lng' => 107.1425],
+            'kabupaten-garut' => ['lat' => -7.2279, 'lng' => 107.9087],
+            'tasikmalaya' => ['lat' => -7.3274, 'lng' => 108.2207],
+            'kabupaten-tasikmalaya' => ['lat' => -7.3506, 'lng' => 108.1117],
+            'kabupaten-ciamis' => ['lat' => -7.3257, 'lng' => 108.3534],
+            'kabupaten-pangandaran' => ['lat' => -7.6844, 'lng' => 108.6500],
+            'banjar' => ['lat' => -7.3708, 'lng' => 108.5342],
+            'kabupaten-kuningan' => ['lat' => -6.9759, 'lng' => 108.4831],
+            'kabupaten-cirebon' => ['lat' => -6.7644, 'lng' => 108.4789],
+            'kabupaten-majalengka' => ['lat' => -6.8364, 'lng' => 108.2278],
+            'kabupaten-sumedang' => ['lat' => -6.8586, 'lng' => 107.9206],
+            'kabupaten-indramayu' => ['lat' => -6.3276, 'lng' => 108.3249],
+            'kabupaten-subang' => ['lat' => -6.5714, 'lng' => 107.7587],
+            'kabupaten-purwakarta' => ['lat' => -6.5569, 'lng' => 107.4433],
+            // Jawa Tengah expansion
+            'surakarta' => ['lat' => -7.5755, 'lng' => 110.8243],
+            'magelang' => ['lat' => -7.4797, 'lng' => 110.2177],
+            'kabupaten-banyumas' => ['lat' => -7.4245, 'lng' => 109.2396],
+            'kabupaten-kudus' => ['lat' => -6.8048, 'lng' => 110.8405],
+            'tegal' => ['lat' => -6.8694, 'lng' => 109.1402],
+            'pekalongan' => ['lat' => -6.8898, 'lng' => 109.6746],
+            'salatiga' => ['lat' => -7.3305, 'lng' => 110.5084],
+            'kabupaten-cilacap' => ['lat' => -7.7274, 'lng' => 109.0059],
+            'kabupaten-purbalingga' => ['lat' => -7.3881, 'lng' => 109.3636],
+            'kabupaten-banjarnegara' => ['lat' => -7.3997, 'lng' => 109.6967],
+            'kabupaten-kebumen' => ['lat' => -7.6675, 'lng' => 109.6515],
+            'kabupaten-purworejo' => ['lat' => -7.7114, 'lng' => 110.0080],
+            'kabupaten-wonosobo' => ['lat' => -7.3632, 'lng' => 109.9001],
+            'kabupaten-magelang' => ['lat' => -7.5727, 'lng' => 110.2333],
+            'kabupaten-boyolali' => ['lat' => -7.5333, 'lng' => 110.5958],
+            'kabupaten-klaten' => ['lat' => -7.7058, 'lng' => 110.6064],
+            'kabupaten-sukoharjo' => ['lat' => -7.6833, 'lng' => 110.8333],
+            'kabupaten-wonogiri' => ['lat' => -7.8169, 'lng' => 110.9261],
+            'kabupaten-karanganyar' => ['lat' => -7.5964, 'lng' => 110.9508],
+            'kabupaten-sragen' => ['lat' => -7.4281, 'lng' => 111.0222],
+            'kabupaten-grobogan' => ['lat' => -7.0867, 'lng' => 110.9167],
+            'kabupaten-blora' => ['lat' => -6.9697, 'lng' => 111.4186],
+            'kabupaten-rembang' => ['lat' => -6.7086, 'lng' => 111.3417],
+            'kabupaten-pati' => ['lat' => -6.7559, 'lng' => 111.0380],
+            'kabupaten-jepara' => ['lat' => -6.5888, 'lng' => 110.6684],
+            'kabupaten-temanggung' => ['lat' => -7.3167, 'lng' => 110.1750],
+            'kabupaten-kendal' => ['lat' => -6.9261, 'lng' => 110.2039],
+            'kabupaten-batang' => ['lat' => -6.9125, 'lng' => 109.7294],
+            'kabupaten-pekalongan' => ['lat' => -7.0267, 'lng' => 109.5914],
+            'kabupaten-pemalang' => ['lat' => -6.8894, 'lng' => 109.3808],
+            'kabupaten-tegal' => ['lat' => -6.9889, 'lng' => 109.1367],
+            'kabupaten-brebes' => ['lat' => -6.8711, 'lng' => 109.0425],
+            // D.I. Yogyakarta
+            'yogyakarta' => ['lat' => -7.7956, 'lng' => 110.3695],
+            'kabupaten-sleman' => ['lat' => -7.7160, 'lng' => 110.3556],
+            'kabupaten-bantul' => ['lat' => -7.8881, 'lng' => 110.3289],
+            'kabupaten-kulon-progo' => ['lat' => -7.8577, 'lng' => 110.1583],
+            'kabupaten-gunungkidul' => ['lat' => -7.9666, 'lng' => 110.6026],
+            // Jawa Timur
+            'surabaya' => ['lat' => -7.2575, 'lng' => 112.7521],
+            'kabupaten-sidoarjo' => ['lat' => -7.4478, 'lng' => 112.7183],
+            'kabupaten-gresik' => ['lat' => -7.1566, 'lng' => 112.6555],
+            'malang' => ['lat' => -7.9666, 'lng' => 112.6326],
+            'batu' => ['lat' => -7.8712, 'lng' => 112.5269],
+            'kabupaten-malang' => ['lat' => -8.1319, 'lng' => 112.5724],
+            'kediri' => ['lat' => -7.8480, 'lng' => 112.0178],
+            'blitar' => ['lat' => -8.0955, 'lng' => 112.1609],
+            'mojokerto' => ['lat' => -7.4722, 'lng' => 112.4336],
+            'madiun' => ['lat' => -7.6298, 'lng' => 111.5239],
+            'pasuruan' => ['lat' => -7.6453, 'lng' => 112.9075],
+            'probolinggo' => ['lat' => -7.7543, 'lng' => 113.2159],
+            'kabupaten-pacitan' => ['lat' => -8.1944, 'lng' => 111.1056],
+            'kabupaten-ponorogo' => ['lat' => -7.8686, 'lng' => 111.4619],
+            'kabupaten-trenggalek' => ['lat' => -8.0500, 'lng' => 111.7167],
+            'kabupaten-tulungagung' => ['lat' => -8.0657, 'lng' => 111.9025],
+            'kabupaten-blitar' => ['lat' => -8.1281, 'lng' => 112.2194],
+            'kabupaten-kediri' => ['lat' => -7.8167, 'lng' => 112.1500],
+            'kabupaten-lumajang' => ['lat' => -8.1333, 'lng' => 113.2247],
+            'kabupaten-jember' => ['lat' => -8.1724, 'lng' => 113.7007],
+            'kabupaten-banyuwangi' => ['lat' => -8.2192, 'lng' => 114.3691],
+            'kabupaten-bondowoso' => ['lat' => -7.9135, 'lng' => 113.8214],
+            'kabupaten-situbondo' => ['lat' => -7.7062, 'lng' => 114.0098],
+            'kabupaten-probolinggo' => ['lat' => -7.7611, 'lng' => 113.4150],
+            'kabupaten-pasuruan' => ['lat' => -7.6517, 'lng' => 112.7850],
+            'kabupaten-mojokerto' => ['lat' => -7.5175, 'lng' => 112.5567],
+            'kabupaten-jombang' => ['lat' => -7.5459, 'lng' => 112.2331],
+            'kabupaten-nganjuk' => ['lat' => -7.6051, 'lng' => 111.9036],
+            'kabupaten-madiun' => ['lat' => -7.5458, 'lng' => 111.6531],
+            'kabupaten-magetan' => ['lat' => -7.6494, 'lng' => 111.3381],
+            'kabupaten-ngawi' => ['lat' => -7.4036, 'lng' => 111.4461],
+            'kabupaten-bojonegoro' => ['lat' => -7.1502, 'lng' => 111.8817],
+            'kabupaten-tuban' => ['lat' => -6.8976, 'lng' => 112.0649],
+            'kabupaten-lamongan' => ['lat' => -7.1167, 'lng' => 112.4167],
+            'kabupaten-bangkalan' => ['lat' => -7.0455, 'lng' => 112.7351],
+            'kabupaten-sampang' => ['lat' => -7.1872, 'lng' => 113.2394],
+            'kabupaten-pamekasan' => ['lat' => -7.1568, 'lng' => 113.4746],
+            'kabupaten-sumenep' => ['lat' => -7.0083, 'lng' => 113.8597],
+            // Sumatera Utara (33 Kota & Kabupaten)
+            'medan' => ['lat' => 3.5952, 'lng' => 98.6722],
+            'kabupaten-deli-serdang' => ['lat' => 3.5536, 'lng' => 98.8672],
+            'binjai' => ['lat' => 3.6001, 'lng' => 98.4854],
+            'pematangsiantar' => ['lat' => 2.9595, 'lng' => 99.0687],
+            'tebing-tinggi' => ['lat' => 3.3285, 'lng' => 99.1625],
+            'kabupaten-karo' => ['lat' => 3.1003, 'lng' => 98.4906],
+            'kabupaten-serdang-bedagai' => ['lat' => 3.4673, 'lng' => 99.0294],
+            'kabupaten-langkat' => ['lat' => 3.7606, 'lng' => 98.4525],
+            'tanjungbalai' => ['lat' => 2.9667, 'lng' => 99.8000],
+            'sibolga' => ['lat' => 1.7427, 'lng' => 98.7792],
+            'padangsidimpuan' => ['lat' => 1.3795, 'lng' => 99.2720],
+            'gunungsitoli' => ['lat' => 1.2833, 'lng' => 97.6167],
+            'kabupaten-simalungun' => ['lat' => 2.9686, 'lng' => 98.8422],
+            'kabupaten-asahan' => ['lat' => 2.9845, 'lng' => 99.6261],
+            'kabupaten-batu-bara' => ['lat' => 3.1794, 'lng' => 99.4178],
+            'kabupaten-labuhanbatu' => ['lat' => 2.1000, 'lng' => 99.8333],
+            'kabupaten-labuhanbatu-utara' => ['lat' => 2.5700, 'lng' => 99.6350],
+            'kabupaten-labuhanbatu-selatan' => ['lat' => 1.8942, 'lng' => 100.0956],
+            'kabupaten-dairi' => ['lat' => 2.7486, 'lng' => 98.3106],
+            'kabupaten-pakpak-bharat' => ['lat' => 2.5594, 'lng' => 98.3214],
+            'kabupaten-toba' => ['lat' => 2.3333, 'lng' => 99.0667],
+            'kabupaten-samosir' => ['lat' => 2.6167, 'lng' => 98.6986],
+            'kabupaten-tapanuli-utara' => ['lat' => 2.0167, 'lng' => 98.9667],
+            'kabupaten-humbang-hasundutan' => ['lat' => 2.2653, 'lng' => 98.7486],
+            'kabupaten-tapanuli-tengah' => ['lat' => 1.6939, 'lng' => 98.8267],
+            'kabupaten-tapanuli-selatan' => ['lat' => 1.6083, 'lng' => 99.2725],
+            'kabupaten-padang-lawas' => ['lat' => 1.0706, 'lng' => 99.7408],
+            'kabupaten-padang-lawas-utara' => ['lat' => 1.5175, 'lng' => 99.6242],
+            'kabupaten-mandailing-natal' => ['lat' => 0.8553, 'lng' => 99.5614],
+            'kabupaten-nias' => ['lat' => 1.1186, 'lng' => 97.7056],
+            'kabupaten-nias-selatan' => ['lat' => 0.5625, 'lng' => 97.8194],
+            'kabupaten-nias-utara' => ['lat' => 1.4392, 'lng' => 97.3728],
+            'kabupaten-nias-barat' => ['lat' => 1.0056, 'lng' => 97.4886],
         ];
 
         $districtCentroids = [
@@ -1077,10 +1506,133 @@ class RegionService
             'panyileukan' => ['lat' => -6.9350, 'lng' => 107.7050],
             'rancasari' => ['lat' => -6.9550, 'lng' => 107.6650],
             'ujungberung' => ['lat' => -6.9150, 'lng' => 107.6983],
+            // Java Anchor Districts (city-scoped keys prevent collisions across cities)
+            'surabaya/gubeng' => ['lat' => -7.2735, 'lng' => 112.7521],
+            'surabaya/wonokromo' => ['lat' => -7.2958, 'lng' => 112.7378],
+            'surabaya/rungkut' => ['lat' => -7.3208, 'lng' => 112.7850],
+            'surabaya/sukolilo' => ['lat' => -7.2892, 'lng' => 112.7950],
+            'surabaya/wiyung' => ['lat' => -7.3119, 'lng' => 112.6956],
+            'kabupaten-sidoarjo/waru' => ['lat' => -7.3564, 'lng' => 112.7425],
+            'kabupaten-sidoarjo/taman' => ['lat' => -7.3500, 'lng' => 112.6958],
+            'kabupaten-sidoarjo/buduran' => ['lat' => -7.4236, 'lng' => 112.7250],
+            'kabupaten-sidoarjo/candi' => ['lat' => -7.4822, 'lng' => 112.7128],
+            'kabupaten-sidoarjo/krian' => ['lat' => -7.4086, 'lng' => 112.5789],
+            'kabupaten-gresik/kebomas' => ['lat' => -7.1672, 'lng' => 112.6331],
+            'kabupaten-gresik/manyar' => ['lat' => -7.1258, 'lng' => 112.6033],
+            'kabupaten-gresik/driyorejo' => ['lat' => -7.3589, 'lng' => 112.6164],
+            'kabupaten-gresik/menganti' => ['lat' => -7.2967, 'lng' => 112.5831],
+            'malang/klojen' => ['lat' => -7.9778, 'lng' => 112.6339],
+            'malang/lowokwaru' => ['lat' => -7.9436, 'lng' => 112.6156],
+            'malang/blimbing' => ['lat' => -7.9408, 'lng' => 112.6461],
+            'malang/sukun' => ['lat' => -7.9978, 'lng' => 112.6175],
+            'malang/kedungkandang' => ['lat' => -8.0067, 'lng' => 112.6581],
+            'batu/bumiaji' => ['lat' => -7.8350, 'lng' => 112.5364],
+            'batu/junrejo' => ['lat' => -7.9039, 'lng' => 112.5644],
+            'batu/sisir' => ['lat' => -7.8719, 'lng' => 112.5264],
+            'yogyakarta/gondokusuman' => ['lat' => -7.7847, 'lng' => 110.3822],
+            'yogyakarta/umbulharjo' => ['lat' => -7.8136, 'lng' => 110.3883],
+            'yogyakarta/kotagede' => ['lat' => -7.8286, 'lng' => 110.3983],
+            'yogyakarta/jetis' => ['lat' => -7.7825, 'lng' => 110.3631],
+            'yogyakarta/wirobrajan' => ['lat' => -7.8017, 'lng' => 110.3506],
+            'kabupaten-sleman/depok' => ['lat' => -7.7689, 'lng' => 110.4050],
+            'kabupaten-sleman/mlati' => ['lat' => -7.7372, 'lng' => 110.3547],
+            'kabupaten-sleman/ngaglik' => ['lat' => -7.7175, 'lng' => 110.4036],
+            'kabupaten-sleman/kalasan' => ['lat' => -7.7675, 'lng' => 110.4728],
+            'kabupaten-sleman/gamping' => ['lat' => -7.7989, 'lng' => 110.3208],
+            'kabupaten-bantul/kasihan' => ['lat' => -7.8275, 'lng' => 110.3336],
+            'kabupaten-bantul/sewon' => ['lat' => -7.8489, 'lng' => 110.3600],
+            'kabupaten-bantul/banguntapan' => ['lat' => -7.8189, 'lng' => 110.4150],
+            'kabupaten-bantul/sedayu' => ['lat' => -7.8178, 'lng' => 110.2583],
+            'kabupaten-bantul/piyungan' => ['lat' => -7.8364, 'lng' => 110.4678],
+            'surakarta/laweyan' => ['lat' => -7.5694, 'lng' => 110.7931],
+            'surakarta/serengan' => ['lat' => -7.5819, 'lng' => 110.8189],
+            'surakarta/pasar-kliwon' => ['lat' => -7.5811, 'lng' => 110.8314],
+            'surakarta/jebres' => ['lat' => -7.5608, 'lng' => 110.8511],
+            'surakarta/banjarsari' => ['lat' => -7.5514, 'lng' => 110.8150],
+            'kabupaten-banyumas/purwokerto-timur' => ['lat' => -7.4244, 'lng' => 109.2478],
+            'kabupaten-banyumas/purwokerto-barat' => ['lat' => -7.4211, 'lng' => 109.2167],
+            'kabupaten-banyumas/purwokerto-selatan' => ['lat' => -7.4450, 'lng' => 109.2417],
+            'kabupaten-banyumas/purwokerto-utara' => ['lat' => -7.4025, 'lng' => 109.2456],
+            'kabupaten-banyumas/sokaraja' => ['lat' => -7.4547, 'lng' => 109.2939],
+            'kabupaten-karawang/karawang-barat' => ['lat' => -6.3061, 'lng' => 107.2947],
+            'kabupaten-karawang/karawang-timur' => ['lat' => -6.3189, 'lng' => 107.3389],
+            'kabupaten-karawang/telukjambe-timur' => ['lat' => -6.3319, 'lng' => 107.2856],
+            'kabupaten-karawang/klari' => ['lat' => -6.3578, 'lng' => 107.3672],
+            'kabupaten-karawang/cikampek' => ['lat' => -6.4178, 'lng' => 107.4556],
+            'cirebon/kejaksan' => ['lat' => -6.7058, 'lng' => 108.5553],
+            'cirebon/kesambi' => ['lat' => -6.7278, 'lng' => 108.5528],
+            'cirebon/harjamukti' => ['lat' => -6.7525, 'lng' => 108.5597],
+            'cirebon/lemahwungkuk' => ['lat' => -6.7222, 'lng' => 108.5736],
+            'kabupaten-bandung-barat/lembang' => ['lat' => -6.8117, 'lng' => 107.6175],
+            'kabupaten-bandung-barat/padalarang' => ['lat' => -6.8428, 'lng' => 107.4792],
+            'kabupaten-bandung-barat/ngamprah' => ['lat' => -6.8453, 'lng' => 107.5161],
+            'kabupaten-bandung-barat/parongpong' => ['lat' => -6.8150, 'lng' => 107.5750],
+            'kabupaten-bandung-barat/batujajar' => ['lat' => -6.9061, 'lng' => 107.4889],
+            'kabupaten-tangerang/kelapa-dua' => ['lat' => -6.2456, 'lng' => 106.6156],
+            'kabupaten-tangerang/cikupa' => ['lat' => -6.2300, 'lng' => 106.5197],
+            'kabupaten-tangerang/curug' => ['lat' => -6.2611, 'lng' => 106.5586],
+            'kabupaten-tangerang/pasar-kemis' => ['lat' => -6.1667, 'lng' => 106.5269],
+            'kabupaten-tangerang/balaraja' => ['lat' => -6.2008, 'lng' => 106.4589],
+            // Expanded Kota Surabaya & Yogyakarta Anchor Districts
+            'surabaya/genteng' => ['lat' => -7.2603, 'lng' => 112.7436],
+            'surabaya/tegalsari' => ['lat' => -7.2747, 'lng' => 112.7383],
+            'surabaya/sawahan' => ['lat' => -7.2719, 'lng' => 112.7192],
+            'surabaya/tambaksari' => ['lat' => -7.2533, 'lng' => 112.7689],
+            'surabaya/mulyorejo' => ['lat' => -7.2672, 'lng' => 112.7936],
+            'surabaya/dukuh-pakis' => ['lat' => -7.2917, 'lng' => 112.7072],
+            'surabaya/wonocolo' => ['lat' => -7.3219, 'lng' => 112.7392],
+            'surabaya/gayungan' => ['lat' => -7.3331, 'lng' => 112.7258],
+            'surabaya/lakarsantri' => ['lat' => -7.3022, 'lng' => 112.6486],
+            'surabaya/tandes' => ['lat' => -7.2572, 'lng' => 112.6817],
+            'yogyakarta/danurejan' => ['lat' => -7.7911, 'lng' => 110.3728],
+            'yogyakarta/gedongtengen' => ['lat' => -7.7908, 'lng' => 110.3611],
+            'yogyakarta/kraton' => ['lat' => -7.8086, 'lng' => 110.3642],
+            'yogyakarta/mergangsan' => ['lat' => -7.8167, 'lng' => 110.3736],
+            'yogyakarta/mantrijeron' => ['lat' => -7.8192, 'lng' => 110.3597],
+            // Sumatera Utara: Kota Medan (21 Kecamatan) & Mebidangro Anchors
+            'medan/medan-amplas' => ['lat' => 3.5364, 'lng' => 98.7169],
+            'medan/medan-area' => ['lat' => 3.5750, 'lng' => 98.7056],
+            'medan/medan-barat' => ['lat' => 3.6061, 'lng' => 98.6714],
+            'medan/medan-baru' => ['lat' => 3.5703, 'lng' => 98.6556],
+            'medan/medan-belawan' => ['lat' => 3.7753, 'lng' => 98.6836],
+            'medan/medan-deli' => ['lat' => 3.6611, 'lng' => 98.6689],
+            'medan/medan-denai' => ['lat' => 3.5681, 'lng' => 98.7208],
+            'medan/medan-helvetia' => ['lat' => 3.6094, 'lng' => 98.6361],
+            'medan/medan-johor' => ['lat' => 3.5333, 'lng' => 98.6736],
+            'medan/medan-kota' => ['lat' => 3.5786, 'lng' => 98.6908],
+            'medan/medan-labuhan' => ['lat' => 3.7267, 'lng' => 98.6750],
+            'medan/medan-maimun' => ['lat' => 3.5689, 'lng' => 98.6819],
+            'medan/medan-marelan' => ['lat' => 3.7028, 'lng' => 98.6514],
+            'medan/medan-perjuangan' => ['lat' => 3.6039, 'lng' => 98.6989],
+            'medan/medan-petisah' => ['lat' => 3.5919, 'lng' => 98.6589],
+            'medan/medan-polonia' => ['lat' => 3.5675, 'lng' => 98.6711],
+            'medan/medan-selayang' => ['lat' => 3.5567, 'lng' => 98.6369],
+            'medan/medan-sunggal' => ['lat' => 3.5836, 'lng' => 98.6256],
+            'medan/medan-tembung' => ['lat' => 3.6064, 'lng' => 98.7169],
+            'medan/medan-timur' => ['lat' => 3.6122, 'lng' => 98.6853],
+            'medan/medan-tuntungan' => ['lat' => 3.5125, 'lng' => 98.6131],
+            'kabupaten-deli-serdang/lubuk-pakam' => ['lat' => 3.5561, 'lng' => 98.8758],
+            'kabupaten-deli-serdang/percut-sei-tuan' => ['lat' => 3.6267, 'lng' => 98.7611],
+            'kabupaten-deli-serdang/sunggal' => ['lat' => 3.5892, 'lng' => 98.5872],
+            'kabupaten-deli-serdang/tanjung-morawa' => ['lat' => 3.5269, 'lng' => 98.7917],
+            'kabupaten-deli-serdang/deli-tua' => ['lat' => 3.4936, 'lng' => 98.6761],
+            'binjai/binjai-kota' => ['lat' => 3.6019, 'lng' => 98.4856],
+            'binjai/binjai-timur' => ['lat' => 3.6042, 'lng' => 98.5086],
+            'pematangsiantar/siantar-barat' => ['lat' => 2.9597, 'lng' => 99.0608],
+            'pematangsiantar/siantar-timur' => ['lat' => 2.9617, 'lng' => 99.0761],
+            'tebing-tinggi/tebing-tinggi-kota' => ['lat' => 3.3286, 'lng' => 99.1625],
+            'kabupaten-karo/berastagi' => ['lat' => 3.1853, 'lng' => 98.5042],
+            'kabupaten-karo/kabanjahe' => ['lat' => 3.1003, 'lng' => 98.4906],
+            'kabupaten-langkat/stabat' => ['lat' => 3.7606, 'lng' => 98.4525],
+            'kabupaten-serdang-bedagai/sei-rampah' => ['lat' => 3.4883, 'lng' => 99.1319],
         ];
 
         if ($districtName !== null) {
             $districtSlug = Str::slug($districtName);
+            $scopedKey = Str::slug($citySlug) . '/' . $districtSlug;
+            if (isset($districtCentroids[$scopedKey])) {
+                return $districtCentroids[$scopedKey];
+            }
             if (isset($districtCentroids[$districtSlug])) {
                 return $districtCentroids[$districtSlug];
             }

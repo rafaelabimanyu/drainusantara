@@ -258,6 +258,7 @@ class CustomerServicePagesTest extends TestCase
         ]);
 
         $this->resetSeoTools();
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
         $this->get(route('customer-service.show', ['socialMedia' => 'whatsapp']))
             ->assertOk()
             ->assertSee('Sedot Lemak Sink Resto')
@@ -343,18 +344,29 @@ class CustomerServicePagesTest extends TestCase
         $contactPage = $this->get(route('contact'))->assertOk()->getContent();
         $homePage = $this->get('/')->assertOk()->getContent();
 
-        $expectedUrls = [route('customer-service.index')];
+        $hubUrl = route('customer-service.index');
+        $this->assertStringContainsString("<loc>{$hubUrl}</loc>", $sitemapXml);
+        $this->assertStringContainsString($hubUrl, $htmlSitemap);
+        $this->assertStringContainsString($hubUrl, $contactPage);
+        $this->assertStringContainsString($hubUrl, $homePage);
+
+        // Hub stays indexable; 7 social channel bio sub-pages are noindex, follow and excluded from sitemap.xml
+        $this->resetSeoTools();
+        $hubHtml = $this->get($hubUrl)->assertOk()->getContent();
+        $this->assertStringNotContainsString('noindex', strtolower($hubHtml));
+
         foreach (array_keys(config('customer_service.channels', [])) as $slug) {
-            $expectedUrls[] = route('customer-service.show', ['socialMedia' => $slug]);
-        }
+            $channelUrl = route('customer-service.show', ['socialMedia' => $slug]);
+            $this->assertStringNotContainsString("<loc>{$channelUrl}</loc>", $sitemapXml);
+            $this->assertStringContainsString($channelUrl, $htmlSitemap);
+            $this->assertStringContainsString($channelUrl, $contactPage);
 
-        foreach ($expectedUrls as $url) {
-            $this->assertStringContainsString("<loc>{$url}</loc>", $sitemapXml);
-            $this->assertStringContainsString($url, $htmlSitemap);
-            $this->assertStringContainsString($url, $contactPage);
+            $this->resetSeoTools();
+            $channelHtml = $this->get($channelUrl)->assertOk()->getContent();
+            $xpath = $this->dom($channelHtml);
+            $robots = strtolower(trim($xpath->evaluate('string(//meta[@name="robots"]/@content)')));
+            $this->assertSame('noindex, follow', $robots, "Expected noindex, follow on {$channelUrl}");
         }
-
-        $this->assertStringContainsString(route('customer-service.index'), $homePage);
     }
 
     public function test_official_social_urls_and_compact_bounded_pickers_are_rendered(): void

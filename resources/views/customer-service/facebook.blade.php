@@ -43,7 +43,7 @@
 
                 <div class="p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
                     <span class="font-bold text-slate-900">Alamat Workshop Pusat:</span>
-                    PT Jawa Jaya Rooter, Jl. Manunggal XVII No. 104, Lubang Buaya, Cipayung, Kota Jakarta Timur 13810.
+                    PT Jawa Jaya Group, Jl. Manunggal XVII No. 104, Lubang Buaya, Cipayung, Kota Jakarta Timur 13810.
                 </div>
             </div>
 

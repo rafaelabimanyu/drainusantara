@@ -29,16 +29,35 @@ function getWebMcpData() {
     };
 }
 
-function getSearchableAreas() {
+async function getSearchableAreas() {
+    if (Array.isArray(window.__DRAINUSANTARA_AREAS__) && window.__DRAINUSANTARA_AREAS__.length > 0) {
+        return window.__DRAINUSANTARA_AREAS__;
+    }
     try {
         const el = document.getElementById('drainusantara-areas-data');
         if (el && el.textContent) {
-            return JSON.parse(el.textContent);
+            const parsed = JSON.parse(el.textContent);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                window.__DRAINUSANTARA_AREAS__ = parsed;
+                return parsed;
+            }
         }
     } catch {
         // Fallback gracefully
     }
-    return window.__DRAINUSANTARA_AREAS__ || [];
+    try {
+        const response = await fetch('/data/areas-index.json', { headers: { Accept: 'application/json' } });
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                window.__DRAINUSANTARA_AREAS__ = data;
+                return data;
+            }
+        }
+    } catch {
+        // Fallback gracefully
+    }
+    return [];
 }
 
 export function registerWebMcpTools() {
@@ -52,12 +71,16 @@ export function registerWebMcpTools() {
     const data = getWebMcpData();
     const baseUrl = data.baseUrl || window.location.origin;
     const waNumber = (data.whatsappNumber || '6285609009009').replace(/[^0-9]/g, '');
+    const showPricing = Boolean(data.showPublicPricing);
+    const pricingCtaLabel = data.pricingCtaLabel || 'Tanya Estimasi via WA';
 
     // Tool 1: Cari Layanan & Estimasi Biaya
     try {
         mc.registerTool({
             name: 'cari_layanan',
-            description: 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara beserta harga estimasi mulai dari Rp 400.000.',
+            description: showPricing
+                ? 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara beserta harga estimasi mulai dari Rp 400.000.'
+                : 'Mencari katalog layanan pelancaran saluran pipa mampet, wastafel, kloset, dan inspeksi CCTV pipa Drainusantara (tanpa bongkar keramik, No Cure No Pay, konsultasi estimasi via WhatsApp).',
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -70,6 +93,8 @@ export function registerWebMcpTools() {
             }
         }, async (params = {}) => {
             const currentData = getWebMcpData();
+            const currentShowPricing = Boolean(currentData.showPublicPricing);
+            const currentPricingCta = currentData.pricingCtaLabel || pricingCtaLabel;
             const q = (params.kata_kunci || '').trim().toLowerCase();
             let items = currentData.services || [];
 
@@ -85,7 +110,9 @@ export function registerWebMcpTools() {
                 layanan: items.map(s => ({
                     nama: s.name,
                     deskripsi: s.short_description,
-                    harga: `Mulai dari Rp ${(s.price_starting_from || 400000).toLocaleString('id-ID')}`,
+                    harga: currentShowPricing
+                        ? `Mulai dari Rp ${(s.price_starting_from || 400000).toLocaleString('id-ID')}`
+                        : `${currentPricingCta} (No Cure No Pay)`,
                     metode: 'Mekanik Spiral Baja Rotary Tanpa Bongkar Keramik',
                     garansi: '30 Hari Kalender'
                 }))
@@ -99,13 +126,13 @@ export function registerWebMcpTools() {
     try {
         mc.registerTool({
             name: 'cek_jangkauan_area',
-            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di Jabodetabek, Semarang, dan Bandar Lampung.',
+            description: 'Memeriksa ketersediaan jangkauan armada posko siaga teknisi Drainusantara di kota atau kecamatan tertentu di seluruh Pulau Jawa, Sumatera Utara (Medan), Bandar Lampung, dan Bali.',
             inputSchema: {
                 type: 'object',
                 properties: {
                     lokasi: {
                         type: 'string',
-                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Kebayoran Baru, Semarang, Bandar Lampung)'
+                        description: 'Nama kota atau kecamatan yang ingin diperiksa (contoh: Jakarta Selatan, Bandung, Semarang, Yogyakarta, Surabaya, Medan, Bandar Lampung, Denpasar)'
                     }
                 },
                 required: ['lokasi']
@@ -116,7 +143,7 @@ export function registerWebMcpTools() {
                 return { status: 'gagal', pesan: 'Parameter lokasi diperlukan.' };
             }
 
-            const areas = getSearchableAreas();
+            const areas = await getSearchableAreas();
             const matched = areas.filter(a =>
                 (a.name && a.name.toLowerCase().includes(loc)) ||
                 (a.search && a.search.toLowerCase().includes(loc)) ||

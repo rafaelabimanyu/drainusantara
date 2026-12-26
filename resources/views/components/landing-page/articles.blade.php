@@ -28,9 +28,9 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-8 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
+             class="reveal-group flex lg:grid lg:grid-cols-3 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-8 pb-4 pt-1 px-4 -mx-4 sm:mx-0 sm:px-0">
             @forelse($articles as $article)
-                <article class="w-[85vw] sm:w-85 lg:w-auto shrink-0 snap-center bg-white rounded-xl border border-slate-200/90 overflow-hidden hover:border-sky-300 hover:shadow-md transition-all flex flex-col justify-between group card-lift reveal-soft stagger-{{ ($loop->iteration % 3) + 1 }}">
+                <article class="w-[85vw] sm:w-85 lg:w-auto shrink-0 snap-center bg-white rounded-xl border border-slate-200/90 overflow-hidden transition-colors flex flex-col justify-between group card-lift">
                     <div>
                         <div class="relative aspect-16/10 bg-slate-100 overflow-hidden border-b border-slate-100">
                             <img 

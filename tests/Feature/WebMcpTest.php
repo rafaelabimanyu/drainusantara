@@ -39,7 +39,16 @@ class WebMcpTest extends TestCase
 
         $this->assertCount(1, $data['services']);
         $this->assertEquals('Wastafel Mampet', $data['services'][0]['name']);
-        $this->assertEquals(400000, $data['services'][0]['price_starting_from']);
+        $this->assertFalse($data['showPublicPricing']);
+        $this->assertArrayNotHasKey('price_starting_from', $data['services'][0]);
+
+        // When CMS pricing toggle is turned ON, price_starting_from is exposed in WebMCP payload
+        \App\Models\SiteSetting::set(\App\Models\SiteSetting::KEY_SHOW_PUBLIC_PRICING, true);
+        $contentOn = $this->get('/')->assertOk()->getContent();
+        preg_match('/<script type="application\/json" id="drainusantara-webmcp-data">\s*(\{.*?\})\s*<\/script>/s', $contentOn, $matchesOn);
+        $dataOn = json_decode($matchesOn[1], true);
+        $this->assertTrue($dataOn['showPublicPricing']);
+        $this->assertEquals(400000, $dataOn['services'][0]['price_starting_from']);
     }
 
     public function test_admin_and_auth_pages_do_not_expose_webmcp_data(): void

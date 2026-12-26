@@ -72,8 +72,8 @@
         </div>
 
         <!-- Desktop Sidebar -->
-        <aside class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-64 lg:flex-col border-r border-slate-800 bg-slate-900">
-            <div class="flex flex-col grow gap-y-4 overflow-y-auto px-5 pb-4">
+        <aside class="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col border-r border-slate-800 bg-slate-900">
+            <div class="flex flex-col grow gap-y-4 overflow-y-auto px-4 pb-4">
                 <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-lg bg-white border border-slate-700 flex items-center justify-center p-1 overflow-hidden shadow-2xs">
@@ -94,7 +94,7 @@
         </aside>
 
         <!-- Main Wrapper -->
-        <div class="lg:pl-64 flex flex-col flex-1 min-w-0">
+        <div class="lg:pl-72 flex flex-col flex-1 min-w-0">
             <!-- Top Navbar -->
             <header class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-slate-200 bg-white px-4 shadow-2xs sm:gap-x-6 sm:px-6 lg:px-8">
                 <button type="button" @click="sidebarOpen = true" class="-m-2 p-2 text-slate-700 lg:hidden rounded-lg hover:bg-slate-100" aria-label="Buka navigasi">
@@ -120,27 +120,28 @@
                     <form method="POST" action="{{ route('admin.system.refresh-cache') }}" class="inline">
                         @csrf
                         <button type="submit" 
-                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-2.5 sm:px-3 py-1.5 rounded-lg border border-emerald-300 transition-colors shadow-2xs btn-press cursor-pointer"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-2.5 sm:px-3 py-1.5 rounded-lg border border-emerald-300 transition-colors shadow-2xs btn-press cursor-pointer whitespace-nowrap"
                                 title="Bersihkan cache publik dan kirim sinyal update ke Google & IndexNow">
-                            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                             </svg>
-                            <span class="hidden sm:inline">Segarkan Cache & Sinyal SEO</span>
+                            <span class="hidden sm:inline xl:hidden">Segarkan Cache</span>
+                            <span class="hidden xl:inline">Segarkan Cache &amp; Sinyal SEO</span>
                         </button>
                     </form>
 
-                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-sky-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors">
-                        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <a href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 hover:text-sky-700 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors whitespace-nowrap">
+                        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                         </svg>
                         <span class="hidden sm:inline">Lihat Web</span>
                     </a>
 
                     <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
-                        <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">
+                        <div class="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
                             DN
                         </div>
-                        <div class="hidden md:block text-left">
+                        <div class="hidden xl:block text-left">
                             <span class="text-xs font-bold text-slate-900 block leading-tight">{{ Auth::user()?->name ?? 'Drainusantara@admin' }}</span>
                             <span class="text-[11px] text-slate-500 font-medium">
                                 Sesi Aktif
@@ -150,7 +151,7 @@
 
                     <form method="POST" action="{{ route('logout') }}" class="inline">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer" title="Keluar dari sesi CMS">
+                        <button type="submit" class="inline-flex items-center gap-1 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap" title="Keluar dari sesi CMS">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                             </svg>

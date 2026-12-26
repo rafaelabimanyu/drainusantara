@@ -66,26 +66,26 @@ class AboutController extends Controller
     }
 
     /**
-     * Sub-Page 2: Struktur Entitas Induk PT Jawa Jaya Rooter
+     * Sub-Page 2: Struktur Entitas Induk PT Jawa Jaya Group
      */
     public function aboutHolding(): View
     {
         $companyPage = CompanyPage::getByKey('holding');
 
-        PageMetadata::title($companyPage->meta_title ?: 'Struktur Entitas Induk PT Jawa Jaya Rooter');
-        SEOMeta::setDescription($companyPage->meta_description ?: 'Drainusantara bernaung di bawah entitas induk PT Jawa Jaya Rooter. Sinergi rantai pasok mesin mekanik, kendali mutu, dan standarisasi operasional terpadu.');
+        PageMetadata::title($companyPage->meta_title ?: 'Struktur Entitas Induk PT Jawa Jaya Group');
+        SEOMeta::setDescription($companyPage->meta_description ?: 'Drainusantara bernaung di bawah entitas induk PT Jawa Jaya Group. Sinergi rantai pasok mesin mekanik, kendali mutu, dan standarisasi operasional terpadu.');
         SEOMeta::setCanonical(route('about.holding'));
 
-        OpenGraph::setDescription($companyPage->meta_description ?: 'Fondasi korporasi kokoh di bawah naungan PT Jawa Jaya Rooter dengan jaringan logistik armada dan pengawasan mutu sanitasi.');
+        OpenGraph::setDescription($companyPage->meta_description ?: 'Fondasi korporasi kokoh di bawah naungan PT Jawa Jaya Group dengan jaringan logistik armada dan pengawasan mutu sanitasi.');
         OpenGraph::setUrl(route('about.holding'));
         OpenGraph::addImage(asset($companyPage->hero_image ?: 'images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
         TwitterCard::setDescription($companyPage->meta_description ?: 'Ekosistem perseroan induk sanitasi dan drainase modern di Indonesia.');
         TwitterCard::setImage(asset($companyPage->hero_image ?: 'images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
-        JsonLdMulti::setTitle($companyPage->meta_title ?: 'Struktur Induk PT Jawa Jaya Rooter - Drainusantara');
+        JsonLdMulti::setTitle($companyPage->meta_title ?: 'Struktur Induk PT Jawa Jaya Group - Drainusantara');
         JsonLdMulti::setType('AboutPage');
-        $this->addAboutBreadcrumb('Induk PT Jawa Jaya Rooter', 'about.holding');
+        $this->addAboutBreadcrumb('Induk PT Jawa Jaya Group', 'about.holding');
 
         return view('about.holding', compact('companyPage'));
     }
@@ -224,7 +224,7 @@ class AboutController extends Controller
         JsonLdMulti::addValues([
             '@id' => url('/#organization'),
             'name' => 'Drainusantara',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => url('/'),
             'image' => $imageUrl,
             'telephone' => $this->formatInternationalPhone(),

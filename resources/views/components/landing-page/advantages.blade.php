@@ -24,10 +24,10 @@
              @touchstart="pause()"
              @touchend="resume()"
              @touchcancel="resume()"
-             class="flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-1 -mx-1 sm:mx-0 sm:px-0">
+             class="reveal-group flex md:grid md:grid-cols-2 lg:grid-cols-3 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar gap-4 lg:gap-6 pb-4 pt-1 px-1 -mx-1 sm:mx-0 sm:px-0">
             
             <!-- Card 1 (Featured: Col Span 2 on Desktop): Spiral Baja Tanpa Bongkar -->
-            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-2 shrink-0 snap-center p-6 sm:p-8 rounded-xl bg-linear-to-br from-sky-50/70 via-white to-slate-50/60 border border-sky-200/80 hover:border-sky-500 card-lift reveal-soft stagger-1 shadow-xs">
+            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-2 shrink-0 snap-center p-6 sm:p-8 rounded-xl bg-linear-to-br from-sky-50/70 via-white to-slate-50/60 border border-sky-200/80 card-lift shadow-xs">
                 <div>
                     <div class="mb-4">
                         <div class="w-11 h-11 rounded-lg bg-sky-100 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
@@ -44,7 +44,7 @@
             </div>
 
             <!-- Card 2: Inspeksi Visual Kamera CCTV 30M -->
-            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 hover:border-sky-500 card-lift reveal-soft stagger-2 shadow-xs">
+            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 card-lift shadow-xs">
                 <div>
                     <div class="mb-4">
                         <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
@@ -60,8 +60,8 @@
                 </div>
             </div>
 
-            <!-- Card 3: Biaya Transparan Mulai Rp 400.000 -->
-            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 hover:border-sky-500 card-lift reveal-soft stagger-3 shadow-xs">
+            <!-- Card 3: Transparansi Biaya & No Cure No Pay -->
+            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 card-lift shadow-xs">
                 <div>
                     <div class="mb-4">
                         <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
@@ -70,7 +70,9 @@
                             </svg>
                         </div>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 tracking-tight">Estimasi Biaya Jelas Mulai Rp 400.000</h3>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2 tracking-tight">
+                        {{ \App\Models\SiteSetting::showPublicPricing() ? 'Estimasi Biaya Jelas Mulai Rp 400.000' : 'Estimasi Transparan & No Cure No Pay' }}
+                    </h3>
                     <p class="text-sm text-slate-600 leading-relaxed">
                         Total biaya disepakati bersama sebelum mesin dinyalakan, tanpa sistem hitungan per meter yang menjebak. Anda hanya membayar setelah saluran diuji lancar tuntas (No Cure No Pay).
                     </p>
@@ -78,7 +80,7 @@
             </div>
 
             <!-- Card 4: Garansi Resmi 30 Hari -->
-            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 hover:border-sky-500 card-lift reveal-soft stagger-2 shadow-xs">
+            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 card-lift shadow-xs">
                 <div>
                     <div class="mb-4">
                         <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">
@@ -95,7 +97,7 @@
             </div>
 
             <!-- Card 5: Kerja Higienis & APD Steril -->
-            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 hover:border-sky-500 card-lift reveal-soft stagger-3 shadow-xs">
+            <div class="w-[85vw] sm:w-85 md:w-auto lg:col-span-1 shrink-0 snap-center p-6 rounded-xl bg-white border border-slate-200/90 card-lift shadow-xs">
                 <div>
                     <div class="mb-4">
                         <div class="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center shrink-0">

@@ -36,7 +36,7 @@
             'specs' => [
                 'Mengikis kerak lemak jenuh tanpa merusak sifon',
                 'Aman untuk sambungan pipa PVC leher angsa',
-                'Pengerjaan 30-45 menit rapi tanpa kotor',
+                'Pengerjaan secepatnya, rapi tanpa kotor',
                 'Garansi resmi 30 hari nota tertulis',
             ],
             'price' => 400000,
@@ -181,7 +181,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-8 space-y-5 sm:space-y-6">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
                         <span>POSKO ARMADA SIAGA 24 JAM PROVINSI {{ strtoupper($provinceData['name']) }}</span>
                     </div>
 
@@ -201,10 +201,14 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                     </svg>
                                 </div>
-                                <div class="text-[11px] text-slate-500 font-semibold leading-tight">Biaya Mulai</div>
+                                <div class="text-[11px] text-slate-500 font-semibold leading-tight">{{ \App\Models\SiteSetting::showPublicPricing() ? 'Biaya Mulai' : 'Estimasi Biaya' }}</div>
                             </div>
                             <div>
-                                <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Rp {{ number_format($area->resolved_price, 0, ',', '.') }}</div>
+                                @if(\App\Models\SiteSetting::showPublicPricing())
+                                    <div class="text-xs sm:text-sm font-extrabold text-sky-900 leading-snug">Rp {{ number_format($area->resolved_price, 0, ',', '.') }}</div>
+                                @else
+                                    <a href="{{ $contextualWaUrl ?? ('https://wa.me/' . (config('app.whatsapp_number') ?: '6285609009009')) }}" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-extrabold text-emerald-800 hover:underline leading-snug block">{{ \App\Models\SiteSetting::pricingCtaLabel() }}</a>
+                                @endif
                                 <div class="text-[11px] text-emerald-700 font-bold mt-0.5 leading-tight">No Cure No Pay</div>
                             </div>
                         </div>
@@ -347,7 +351,7 @@
                         <div class="absolute inset-0 bg-linear-to-t from-slate-950/80 via-transparent to-transparent"></div>
                         <div class="absolute bottom-4 left-4 right-4 text-white">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-700/90 text-white text-[10px] font-bold uppercase tracking-wider mb-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
                                 Posko Siaga Aktif
                             </span>
                             <h4 class="text-base font-extrabold text-white">Jaringan Armada Provinsi {{ $provinceData['name'] }}</h4>
@@ -848,53 +852,126 @@
     <!-- 10. SECTION CAKUPAN DAERAH OPERASIONAL DRAINUSANTARA -->
     <x-area.regional-coverage :current-province="$provinceData['name']" />
 
-    <!-- 11. SECTION WILAYAH LAYANAN (DAFTAR KOTA & KABUPATEN DI PROVINSI) -->
-    <section id="wilayah-layanan" class="py-14 lg:py-20 bg-white border-b border-slate-200">
+    <!-- 11. SECTION WILAYAH LAYANAN (DAFTAR KOTA & KABUPATEN DI PROVINSI + LIVE SEARCH) -->
+    @php
+        $provinceCitySearchIndex = [];
+        foreach ($provinceData['cities'] as $cSlug => $cData) {
+            $provinceCitySearchIndex[] = [
+                'slug' => $cSlug,
+                'q' => mb_strtolower($cData['name'] . ' ' . $cSlug . ' ' . implode(' ', $cData['districts'])),
+            ];
+        }
+        $provinceTotalCities = count($provinceData['cities']);
+    @endphp
+    <section id="wilayah-layanan"
+             class="py-14 lg:py-20 bg-white border-b border-slate-200"
+             x-data="{
+                 search: '',
+                 cities: @js($provinceCitySearchIndex),
+                 get normalizedQuery() {
+                     return this.search.trim().toLowerCase();
+                 },
+                 matches(slug) {
+                     if (!this.normalizedQuery) return true;
+                     const item = this.cities.find(c => c.slug === slug);
+                     return item ? item.q.includes(this.normalizedQuery) : false;
+                 },
+                 get visibleCount() {
+                     if (!this.normalizedQuery) return this.cities.length;
+                     return this.cities.filter(c => c.q.includes(this.normalizedQuery)).length;
+                 }
+             }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-10">
-                <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
-                    KOTA &amp; KABUPATEN YANG DILAYANI
-                </p>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                    Pilih Kota atau Kabupaten Anda di {{ $provinceData['name'] }}
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
-                    Pilih kota untuk melihat posko spesifik, atau klik langsung nama area Anda di bawahnya untuk respon cepat teknisi terdekat.
-                </p>
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div class="max-w-3xl">
+                    <p class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-2">
+                        KOTA &amp; KABUPATEN YANG DILAYANI
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+                        Pilih Kota atau Kabupaten Anda di {{ $provinceData['name'] }}
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                        Cari kota, kabupaten, atau kecamatan di {{ $provinceData['name'] }} untuk melihat posko spesifik dan respon cepat teknisi terdekat.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-96 shrink-0 space-y-1.5">
+                    <div class="relative">
+                        <label for="province-city-search" class="sr-only">Cari kota atau kecamatan di {{ $provinceData['name'] }}</label>
+                        <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input id="province-city-search"
+                               type="search"
+                               x-model.debounce.120ms="search"
+                               placeholder="Cari kota atau kecamatan di {{ $provinceData['name'] }}..."
+                               class="w-full min-h-12 pl-10 pr-10 py-2.5 rounded-lg bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-sky-600 focus:outline-hidden focus:ring-2 focus:ring-sky-600/30">
+                        <button type="button"
+                                x-cloak
+                                x-show="search.length > 0"
+                                @click="search = ''"
+                                aria-label="Hapus pencarian kota"
+                                class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-slate-500 hover:text-slate-800 hover:bg-slate-200 flex items-center justify-center cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-slate-600 font-medium px-0.5" aria-live="polite">
+                        <span>Menampilkan <strong class="text-slate-900" x-text="visibleCount">{{ $provinceTotalCities }}</strong> dari {{ $provinceTotalCities }} kota/kabupaten</span>
+                        <button type="button" x-cloak x-show="search.length > 0" @click="search = ''" class="text-sky-800 font-bold hover:underline cursor-pointer">
+                            Reset
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="flex lg:hidden items-center justify-start gap-1.5 text-xs text-sky-700 font-medium mb-4 px-1" aria-hidden="true">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                <span>Geser untuk melihat kota &amp; kabupaten lain</span>
+            <!-- Empty Search State (R-27) -->
+            <div x-cloak x-show="visibleCount === 0" class="rounded-lg border border-slate-200 bg-slate-50 p-8 text-center space-y-3 mb-6">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                    Tidak ada kota atau kecamatan yang cocok dengan "<span x-text="search"></span>" di {{ $provinceData['name'] }}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+                    Coba ketik nama kabupaten/kota utama atau hubungi WhatsApp teknisi kami untuk memastikan rute ke lokasi Anda.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button type="button" @click="search = ''" class="min-h-11 px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 font-bold text-xs cursor-pointer hover:bg-slate-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
+                        Tampilkan Semua Kota
+                    </button>
+                    <a href="{{ $waUrl }}" target="_blank" rel="noopener noreferrer" class="min-h-11 inline-flex items-center px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors">
+                        Tanya Armada via WhatsApp
+                    </a>
+                </div>
             </div>
 
-            <div class="flex lg:grid lg:grid-cols-2 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar gap-5 lg:gap-6 pb-3 pt-1 px-4 -mx-4 lg:mx-0 lg:px-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6" x-show="visibleCount > 0">
                 @foreach($provinceData['cities'] as $citySlug => $city)
-                    <div class="w-[86vw] max-w-[420px] lg:w-auto lg:max-w-none shrink-0 snap-center bg-slate-50 city-card rounded-lg border border-slate-200 p-5 sm:p-7 hover:border-sky-300 flex flex-col justify-between shadow-2xs card-lift reveal-soft stagger-{{ ($loop->iteration % 2) + 1 }}">
+                    <div x-show="matches('{{ $citySlug }}')"
+                         class="bg-slate-50 city-card rounded-lg border border-slate-200 p-5 sm:p-6 hover:border-sky-600 flex flex-col justify-between transition-colors">
                         <div>
-                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-200">
                                 <div>
-                                    <div class="flex items-center gap-2 mb-2 text-xs">
+                                    <div class="flex items-center gap-2 mb-1.5 text-xs">
                                         <span class="font-bold uppercase tracking-wide text-sky-800">
                                             {{ $city['type'] }}
                                         </span>
-                                        <span class="text-slate-300">&bull;</span>
-                                        <span class="text-xs text-emerald-700 font-semibold">
+                                        <span class="text-slate-400" aria-hidden="true">&bull;</span>
+                                        <span class="text-xs text-emerald-800 font-semibold">
                                             Armada Siaga
                                         </span>
                                     </div>
-                                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">
+                                    <h3 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
                                         <a href="{{ route('area.city', ['city' => $citySlug]) }}" class="hover:text-sky-700 transition-colors">
                                             {{ $city['name'] }}
                                         </a>
                                     </h3>
-                                    <p class="text-xs text-slate-500 mt-1">
+                                    <p class="text-xs text-slate-600 mt-1">
                                         {{ $city['posko_address'] }}
                                     </p>
                                 </div>
 
                                 <a href="{{ route('area.city', ['city' => $citySlug]) }}" 
-                                   class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-sky-700 hover:bg-sky-800 px-4 py-2.5 rounded-lg transition-colors shrink-0 shadow-2xs min-h-11">
+                                   class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-sky-700 hover:bg-sky-800 px-4 py-2.5 rounded-lg transition-colors shrink-0 min-h-11 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
                                     <span>Buka Halaman Kota</span>
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -902,8 +979,8 @@
                                 </a>
                             </div>
 
-                            <div class="mt-5">
-                                <span class="text-xs text-slate-500 uppercase font-bold tracking-wider block mb-3">
+                            <div class="mt-4">
+                                <span class="text-xs text-slate-600 uppercase font-bold tracking-wider block mb-2.5">
                                     PILIH AREA DI {{ strtoupper($city['name']) }}:
                                 </span>
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
@@ -915,11 +992,11 @@
                                         @endphp
                                         @if($isDistrictIndexable)
                                             <a href="{{ route('area.detail', ['city' => $citySlug, 'district' => $districtSlug]) }}" 
-                                               class="p-2.5 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-slate-800 hover:text-sky-700 font-semibold transition-all truncate flex items-center gap-1.5 min-h-11 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
+                                               class="p-2.5 rounded-lg bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-300 text-slate-800 hover:text-sky-800 font-semibold transition-colors truncate flex items-center gap-1.5 min-h-11 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600">
                                                 <span class="truncate">{{ $district }}</span>
                                             </a>
                                         @else
-                                            <span class="p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 font-medium truncate flex items-center gap-1.5 min-h-11">
+                                            <span class="p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-medium truncate flex items-center gap-1.5 min-h-11">
                                                 <span class="truncate">{{ $district }}</span>
                                             </span>
                                         @endif
@@ -955,7 +1032,10 @@
                     <div class="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-2xs hover:border-sky-300 transition-colors">
                         <button type="button" 
                                 @click="active = (active === {{ $idx }} ? null : {{ $idx }})"
-                                class="w-full py-4 px-4 sm:px-5 text-left font-semibold text-slate-900 flex items-center justify-between gap-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600 cursor-pointer">
+                                aria-expanded="false"
+                                :aria-expanded="active === {{ $idx }} ? 'true' : 'false'"
+                                aria-controls="province-faq-ans-{{ $idx }}"
+                                class="w-full py-4 px-4 sm:px-5 text-left font-semibold text-slate-900 flex items-center justify-between gap-3 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-600 cursor-pointer">
                             <div class="flex items-center gap-3">
                                 <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-600 border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0">
                                     {{ $idx + 1 }}
@@ -964,12 +1044,16 @@
                             </div>
                             <svg class="w-4 h-4 shrink-0 transform transition-transform duration-200 text-slate-400" 
                                  :class="{ 'rotate-180 text-sky-700': active === {{ $idx }} }" 
-                                 fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
-                        <div x-show="active === {{ $idx }}" x-cloak class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
-                            <p>{{ $faq['answer'] }}</p>
+                        <div id="province-faq-ans-{{ $idx }}" class="faq-panel" :data-open="active === {{ $idx }} ? 'true' : 'false'" :aria-hidden="active === {{ $idx }} ? 'false' : 'true'">
+                            <div class="faq-panel-inner">
+                                <div class="px-4 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 pl-12 sm:pl-13">
+                                    <p>{{ $faq['answer'] }}</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 @endforeach

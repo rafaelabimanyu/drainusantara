@@ -26,8 +26,9 @@ class ComprehensiveEnhancementsV5Test extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('G-VN5KHRRZ1D', false);
-        $response->assertSee('googletagmanager.com/gtag/js?id=G-VN5KHRRZ1D', false);
+        $response->assertSee('GTM-5C655FNM', false);
+        $response->assertSee('https://www.googletagmanager.com/gtm.js?id=', false);
+        $response->assertDontSee('googletagmanager.com/gtag/js', false);
     }
 
     public function test_legal_pages_privacy_policy_and_terms_of_service(): void
@@ -35,7 +36,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $privacy = $this->get(route('legal.privacy'));
         $privacy->assertStatus(200);
         $privacy->assertSee('Kebijakan Privasi', false);
-        $privacy->assertSee('PT JAWA JAYA ROOTER', false);
+        $privacy->assertSee('PT JAWA JAYA GROUP', false);
 
         $terms = $this->get(route('legal.terms'));
         $terms->assertStatus(200);
@@ -70,8 +71,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $this->assertStringContainsString('Paragraf ke-1 mengenai penanganan', $rendered);
         $this->assertStringContainsString('Paragraf ke-200 mengenai penanganan', $rendered);
 
-        $this->get(route('articles.show', $article->slug))->assertRedirect($article->silo_url);
-        $response = $this->get($article->silo_url);
+        $response = $this->get(route('articles.show', $article->slug));
         $response->assertStatus(200);
         $response->assertSee('Paragraf ke-200 mengenai penanganan', false);
     }
@@ -133,8 +133,7 @@ class ComprehensiveEnhancementsV5Test extends TestCase
 
         $currentArticle = $created[0];
 
-        $this->get(route('articles.show', $currentArticle->slug))->assertRedirect($currentArticle->silo_url);
-        $response = $this->get($currentArticle->silo_url);
+        $response = $this->get(route('articles.show', $currentArticle->slug));
         $response->assertStatus(200);
 
         $recentArticles = $response->viewData('recentArticles');
@@ -197,10 +196,21 @@ class ComprehensiveEnhancementsV5Test extends TestCase
         $response->assertRedirect(route('admin.portfolios.index'));
 
         $portfolio = Portfolio::where('client_name', 'PT Boga Rasa')->first();
-        $this->assertNotNull($portfolio);
-        $this->assertIsArray($portfolio->documentation_images);
-        $this->assertCount(2, $portfolio->documentation_images);
-        $this->assertSame('Unit spiral baja Ridgid', $portfolio->documentation_images[0]['caption']);
+        try {
+            $this->assertNotNull($portfolio);
+            $this->assertIsArray($portfolio->documentation_images);
+            $this->assertCount(2, $portfolio->documentation_images);
+            $this->assertSame('Unit spiral baja Ridgid', $portfolio->documentation_images[0]['caption']);
+        } finally {
+            if ($portfolio && is_array($portfolio->documentation_images)) {
+                foreach ($portfolio->documentation_images as $doc) {
+                    $relativePath = ltrim((string) parse_url((string) ($doc['path'] ?? $doc['image'] ?? ''), PHP_URL_PATH), '/');
+                    if ($relativePath !== '' && str_starts_with($relativePath, 'images/portfolio/')) {
+                        @unlink(public_path($relativePath));
+                    }
+                }
+            }
+        }
     }
 
     public function test_about_page_5_steps_responsive_structure(): void

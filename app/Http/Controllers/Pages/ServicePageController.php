@@ -67,7 +67,7 @@ class ServicePageController extends Controller
         JsonLdMulti::addValues([
             '@id' => route('services.index') . '#localbusiness',
             'name' => 'Drainusantara - Layanan Jasa Saluran Pipa Mampet',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => route('services.index'),
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
@@ -150,7 +150,7 @@ class ServicePageController extends Controller
                 'faqs' => [
                     [
                         'question' => "Berapa lama pengerjaan {$dbService->name}?",
-                        'answer' => 'Rata-rata pengerjaan tuntas dalam 30–45 menit langsung di lokasi Anda.',
+                        'answer' => 'Pengerjaan dilakukan secepatnya hingga tuntas langsung di lokasi Anda, menyesuaikan kondisi sumbatan.',
                     ],
                     [
                         'question' => "Apakah pengerjaan {$dbService->name} membongkar lantai keramik?",
@@ -191,13 +191,13 @@ class ServicePageController extends Controller
         JsonLdMulti::addValues([
             '@id' => url('/#organization'),
             'name' => 'Drainusantara',
-            'legalName' => 'PT Jawa Jaya Rooter',
+            'legalName' => 'PT Jawa Jaya Group',
             'url' => url('/'),
             'image' => $serviceImageUrl,
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
             'address' => $this->getHeadquartersAddress(),
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
         ]);
 
         // Schema JSON-LD Service
@@ -211,17 +211,8 @@ class ServicePageController extends Controller
             'provider' => [
                 '@id' => url('/#organization'),
             ],
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
-            'offers' => [
-                '@type' => 'Offer',
-                'price' => (string) $service['price_starting_from'],
-                'priceCurrency' => 'IDR',
-                'priceSpecification' => [
-                    '@type' => 'PriceSpecification',
-                    'price' => (string) $service['price_starting_from'],
-                    'priceCurrency' => 'IDR',
-                ],
-            ],
+            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
+            'offers' => \App\Models\SiteSetting::schemaOffer((int) $service['price_starting_from']),
         ]);
 
         // Schema JSON-LD FAQPage

@@ -10,7 +10,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-sky-400 text-xs font-bold uppercase tracking-wider mb-4">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                 <span>Pusat Koordinasi Armada Siaga 24 Jam</span>
             </div>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
@@ -119,7 +119,7 @@
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">Kantor Pusat &amp; Workshop (HQ)</span>
                                 <p class="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
-                                    PT JAWA JAYA ROOTER &bull; Drainusantara
+                                    PT JAWA JAYA GROUP &bull; Drainusantara
                                 </p>
                                 <p class="text-xs text-slate-600 mt-1 leading-relaxed">
                                     {{ config('services.company.address.full', 'Jl. Manunggal XVII No. 104, RT.5/RW.11, Lubang Buaya, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13810') }}
@@ -154,20 +154,28 @@
                     </h3>
                     <ul class="space-y-2.5 text-xs text-slate-600">
                         <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 mt-1.5 shrink-0"></span>
-                            <span><strong>Jabodetabek & Banten:</strong> Jakarta Selatan, Jakarta Barat, Jakarta Timur, Jakarta Utara, Jakarta Pusat, Depok, Tangerang Kota, Tangsel, Bekasi & Cikarang.</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>DKI Jakarta &amp; Banten:</strong> Jakarta Pusat, Utara, Barat, Selatan, Timur, Tangerang, Tangsel, Serang, hingga Cilegon.</span>
                         </li>
                         <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mt-1.5 shrink-0"></span>
-                            <span><strong>Jawa Barat & Bandung Raya:</strong> Kota Bandung, Kabupaten Bandung, Kota Cimahi, Bogor, Cibinong.</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>Jawa Barat:</strong> Depok, Bekasi, Cikarang, Bogor, Bandung Raya, Cimahi, Karawang, Cirebon, hingga Tasikmalaya.</span>
                         </li>
                         <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
-                            <span><strong>Jawa Tengah & Pantura:</strong> Kota Semarang, Kabupaten Semarang (Ungaran/Ambarawa), Kabupaten Demak.</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>Jawa Tengah &amp; D.I. Yogyakarta:</strong> Semarang, Demak, Solo (Surakarta), Magelang, Purwokerto, Tegal, Yogyakarta, Sleman, dan Bantul.</span>
                         </li>
                         <li class="flex items-start gap-2">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
-                            <span><strong>Sumatera / Lampung:</strong> Bandar Lampung, Tanjung Karang, Kedaton & sekitarnya.</span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>Jawa Timur:</strong> Surabaya, Sidoarjo, Gresik, Malang, Batu, Kediri, Jember, hingga Banyuwangi.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>Sumatera Utara (33 Wilayah):</strong> Kota Medan (21 kecamatan penuh), Deli Serdang, Binjai, Pematangsiantar, Tebing Tinggi, Karo, Langkat, hingga Toba &amp; Nias.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-1.5 shrink-0" aria-hidden="true"></span>
+                            <span><strong>Lampung &amp; Bali:</strong> Bandar Lampung, Denpasar, Badung (Kuta/Canggu/Nusa Dua), Gianyar (Ubud), hingga Tabanan.</span>
                         </li>
                     </ul>
                 </div>
@@ -182,7 +190,11 @@
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">Isi formulir di bawah ini, dispatcher kami akan segera merespons via WhatsApp atau telepon dalam 5-15 menit.</p>
                     </div>
 
-                    <form method="POST" action="{{ route('contact.submit') }}" class="space-y-4 sm:space-y-5">
+                    <form method="POST"
+                          action="{{ route('contact.submit') }}"
+                          x-data="{ submitting: false }"
+                          @submit="if (submitting) { $event.preventDefault(); return; } submitting = true"
+                          class="space-y-4 sm:space-y-5">
                         @csrf
 
                         <!-- Honeypot -->
@@ -320,12 +332,18 @@
 
                         <!-- Submit Button -->
                         <div class="pt-2">
-                            <button type="submit" 
-                                    class="w-full inline-flex items-center justify-center gap-2 bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-2xs transition-colors cursor-pointer btn-press">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <button type="submit"
+                                    :disabled="submitting"
+                                    :aria-busy="submitting ? 'true' : 'false'"
+                                    class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 bg-sky-700 hover:bg-sky-800 disabled:bg-sky-800/80 disabled:cursor-wait text-white font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-lg shadow-2xs transition-colors cursor-pointer btn-press focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2">
+                                <svg x-show="!submitting" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                                 </svg>
-                                <span>Kirim Permohonan Layanan Sekarang</span>
+                                <svg x-show="submitting" x-cloak class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+                                </svg>
+                                <span x-text="submitting ? 'Mengirim Permohonan...' : 'Kirim Permohonan Layanan Sekarang'">Kirim Permohonan Layanan Sekarang</span>
                             </button>
                             <p class="text-[11px] text-slate-500 text-center mt-2">
                                 Dilindungi prinsip No Cure No Pay &amp; Garansi 30 Hari Tanpa Biaya Tambahan.

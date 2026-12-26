@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <!-- Preconnect & DNS-Prefetch for Google Tag Manager / Analytics -->
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+
+@if($gtmId = config('services.gtm.id'))
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','{{ $gtmId }}');</script>
+    <!-- End Google Tag Manager -->
+@endif
+
     {!! SEO::generate() !!}
 
     <!-- Browser, Mobile OS & Progressive Display -->
@@ -46,9 +60,7 @@
 
     <link rel="preload" as="font" href="{{ asset('fonts/plus-jakarta-sans-latin.woff2') }}" type="font/woff2" crossorigin>
 
-    <!-- Preconnect & DNS-Prefetch for Third-Party Analytics and WhatsApp Dispatch -->
-    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+    <!-- Preconnect & DNS-Prefetch for WhatsApp Dispatch -->
     <link rel="preconnect" href="https://wa.me" crossorigin>
     <link rel="dns-prefetch" href="https://wa.me">
 
@@ -59,6 +71,10 @@
     @endif
 
     <!-- Global Application State Data (Lightweight, Non-blocking) -->
+    @php
+        $globalShowPublicPricing = \App\Models\SiteSetting::showPublicPricing();
+        $globalPricingCtaLabel = \App\Models\SiteSetting::pricingCtaLabel();
+    @endphp
     <script>
         window.__DRAINUSANTARA_WA__ = "{{ config('app.whatsapp_number') ?: '6285609009009' }}";
         window.__DRAINUSANTARA_DYNAMIC_WA_URL__ = "{{ $contextualWaUrl ?? 'https://wa.me/6285609009009' }}";
@@ -71,33 +87,21 @@
         });
     </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VN5KHRRZ1D"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-VN5KHRRZ1D');
-    </script>
-
-    @if(config('services.gtm.id'))
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','{{ config('services.gtm.id') }}');</script>
-    <!-- End Google Tag Manager -->
-    @endif
     <script type="application/json" id="drainusantara-webmcp-data">
         {!! json_encode([
-            'services' => ($navServices ?? collect())->map(fn ($s) => [
-                'name' => $s->name,
-                'slug' => $s->slug,
-                'short_description' => $s->short_description,
-                'price_starting_from' => (int) $s->price_starting_from,
-            ])->values()->all(),
+            'services' => ($navServices ?? collect())->map(function ($s) use ($globalShowPublicPricing) {
+                $item = [
+                    'name' => $s->name,
+                    'slug' => $s->canonical_slug,
+                    'short_description' => $s->short_description,
+                ];
+                if ($globalShowPublicPricing) {
+                    $item['price_starting_from'] = (int) $s->price_starting_from;
+                }
+                return $item;
+            })->values()->all(),
+            'showPublicPricing' => $globalShowPublicPricing,
+            'pricingCtaLabel' => $globalPricingCtaLabel,
             'whatsappNumber' => config('app.whatsapp_number') ?: '6285609009009',
             'baseUrl' => url('/'),
         ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
@@ -108,9 +112,16 @@
 
     <noscript>
         <style>
-            .reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in {
+            .reveal-soft, .reveal-fade, .reveal-scale, .reveal-group > *, .fade-up, .fade-in, .zoom-in {
                 opacity: 1 !important;
                 transform: none !important;
+            }
+            .faq-panel {
+                grid-template-rows: 1fr !important;
+                opacity: 1 !important;
+            }
+            .faq-panel-inner {
+                visibility: visible !important;
             }
         </style>
     </noscript>
@@ -118,14 +129,9 @@
     <style>
         [x-cloak] { display: none !important; }
         dialog:not([open]) { display: none !important; }
-
         @media (prefers-reduced-motion: reduce) {
-            .reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in, .card-lift, .btn-press, .mobile-nav-dock {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-                animation: none !important;
-            }
+            html { scroll-behavior: auto; }
+            .reveal-soft, .reveal-fade, .reveal-scale, .reveal-group > * { opacity: 1 !important; transform: none !important; transition: none !important; }
         }
     </style>
 
@@ -136,12 +142,12 @@
       x-data="layoutData"
       @keydown.escape.window="activeMenu = null; sidebarOpen = false; mobileSearchOpen = false">
 
-    @if(config('services.gtm.id'))
+@if($gtmId = config('services.gtm.id'))
     <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ config('services.gtm.id') }}"
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    @endif
+@endif
 
     <a href="#main-content" 
        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2.5 focus:bg-slate-900 focus:text-white focus:text-xs focus:font-bold focus:rounded-lg focus:shadow-xl focus:ring-2 focus:ring-sky-500 focus:outline-hidden">
@@ -164,10 +170,12 @@
 
     @stack('scripts')
 
-    <!-- Scroll Visibility Observer (Progressive Enhancement & Safe Fallback) -->
+    <!-- Scroll Visibility Observer (Progressive Enhancement, No Premature Timer) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const animatedElements = document.querySelectorAll('.reveal-soft, .reveal-fade, .reveal-scale, .fade-up, .fade-in, .zoom-in');
+            const animatedElements = Array.from(
+                document.querySelectorAll('.reveal-soft, .reveal-fade, .reveal-scale, .reveal-group, .fade-up, .fade-in, .zoom-in')
+            );
             const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
             if (prefersReduced || !('IntersectionObserver' in window) || animatedElements.length === 0) {
@@ -175,26 +183,30 @@
                 return;
             }
 
-            const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
-            animatedElements.forEach(el => {
-                const rect = el.getBoundingClientRect();
-                if (rect.top < viewportHeight * 0.95) {
-                    el.classList.add('is-visible');
-                }
-            });
+            const revealInOrAboveViewport = () => {
+                const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
+                animatedElements.forEach(el => {
+                    if (el.classList.contains('is-visible')) return;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < viewportHeight * 0.92) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            };
 
+            revealInOrAboveViewport();
             document.documentElement.classList.add('js-reveal-ready');
 
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.92) {
                         entry.target.classList.add('is-visible');
                         obs.unobserve(entry.target);
                     }
                 });
             }, {
                 root: null,
-                rootMargin: '0px 0px -20px 0px',
+                rootMargin: '0px 0px -48px 0px',
                 threshold: 0.01
             });
 
@@ -204,10 +216,8 @@
                 }
             });
 
-            // Safety fallback so automated crawlers and fast scrollers never get stuck invisible
-            setTimeout(() => {
-                animatedElements.forEach(el => el.classList.add('is-visible'));
-            }, 1500);
+            window.addEventListener('hashchange', revealInOrAboveViewport, { passive: true });
+            window.addEventListener('pageshow', revealInOrAboveViewport, { passive: true });
         });
     </script>
 </body>

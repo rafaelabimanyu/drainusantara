@@ -15,10 +15,10 @@ class AboutPageTest extends TestCase
         $resProfile = $this->get('/tentang-kami/profil');
         $resProfile->assertStatus(200);
         $resProfile->assertSee('Profil Resmi Drainusantara');
-        $resProfile->assertSee('PT JAWA JAYA ROOTER');
+        $resProfile->assertSee('PT JAWA JAYA GROUP');
         $resProfile->assertSee('100% Non-Destruktif');
         $resProfile->assertSee('Bebas Bahan Kimia');
-        $resProfile->assertSee('STAFF &amp; TEKNISI DRAINUSANTARA PT JAWA JAYA ROOTER', false);
+        $resProfile->assertSee('STAFF &amp; TEKNISI DRAINUSANTARA PT JAWA JAYA GROUP', false);
         $resProfile->assertSee('Staff &amp; Teknisi Lapangan Siaga', false);
         $resProfile->assertSee('Daftar Staff &amp; Teknisi Lapangan Sedang Diperbarui', false);
 
@@ -27,10 +27,10 @@ class AboutPageTest extends TestCase
         $resMain->assertStatus(301);
         $resMain->assertRedirect(route('about.profile'));
 
-        // 2. Struktur Induk PT Jawa Jaya Rooter
+        // 2. Struktur Induk PT Jawa Jaya Group
         $resHolding = $this->get('/tentang-kami/holding');
         $resHolding->assertStatus(200);
-        $resHolding->assertSee('PT JAWA JAYA ROOTER');
+        $resHolding->assertSee('PT JAWA JAYA GROUP');
         $resHolding->assertSee('Transparansi Harga Total');
         $resHolding->assertSee('Formalitas Kelengkapan Administrasi &amp; Kemitraan Korporat', false);
         $resHolding->assertSee('NIB (Nomor Induk Berusaha)');
@@ -86,7 +86,7 @@ class AboutPageTest extends TestCase
         $resHow = $this->get('/cara-kerja');
         $resHow->assertStatus(200);
         $resHow->assertSee('5 Tahapan Pelancaran Saluran Pipa Mekanis');
-        $resHow->assertSee('PT JAWA JAYA ROOTER');
+        $resHow->assertSee('PT JAWA JAYA GROUP');
         $resHow->assertSee('Ridgid Rotary Rooter');
         $resHow->assertSee('No Cure No Pay');
         $resHow->assertSee('Diagnosa &amp; Inspeksi Visual Endoskopi CCTV', false);
@@ -101,7 +101,7 @@ class AboutPageTest extends TestCase
 
         // Desktop popover dropdown and triggers
         $response->assertSee('activeMenu === \'tentang\'', false);
-        $response->assertSee('Induk PT Jawa Jaya Rooter');
+        $response->assertSee('Induk PT Jawa Jaya Group');
         $response->assertSee('SOP K3');
         $response->assertSee('Profil Perusahaan');
         $response->assertSee('Peralatan &amp; Teknologi', false);
@@ -120,7 +120,7 @@ class AboutPageTest extends TestCase
         $response->assertSee(route('about.faq'));
 
         // Footer hotline & official legal name
-        $response->assertSee('PT JAWA JAYA ROOTER');
+        $response->assertSee('PT JAWA JAYA GROUP');
         $response->assertSee('0856-0900-9009');
 
         // Mobile drawer accordion trigger

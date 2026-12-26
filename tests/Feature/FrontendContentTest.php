@@ -102,11 +102,11 @@ class FrontendContentTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $redirectResponse = $this->get("/artikel/{$article->slug}");
+        $redirectResponse = $this->get("/edukasi/{$article->category_slug}/{$article->subcategory_slug}/{$article->slug}");
         $redirectResponse->assertStatus(301);
-        $redirectResponse->assertRedirect($article->silo_url);
+        $redirectResponse->assertRedirect(route('articles.show', $article->slug));
 
-        $response = $this->get($article->silo_url);
+        $response = $this->get(route('articles.show', $article->slug));
 
         $response->assertStatus(200);
         $response->assertSee('Cara Merawat Saluran Air Mandi');

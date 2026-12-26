@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Http\Middleware\PublicPageCache;
 use Illuminate\Support\Facades\Cache;
 
 class CacheService
@@ -29,7 +30,12 @@ class CacheService
         'sitemap_xml',
         'sitemap.html_data',
         'llms.txt',
+        'llms-full.txt',
         'ai-catalog.json',
+        'areas-index.json',
+        'articles.primary_author_staff',
+        'site_settings.all',
+        'schema.plumber.services',
     ];
 
     /**
@@ -40,6 +46,8 @@ class CacheService
         foreach (self::PUBLIC_KEYS as $key) {
             Cache::forget($key);
         }
+
+        PublicPageCache::invalidate();
 
         $staticSitemapPath = public_path('sitemap.xml');
         if (is_file($staticSitemapPath)) {

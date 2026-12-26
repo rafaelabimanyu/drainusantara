@@ -89,14 +89,14 @@ class CompanyPage extends Model
             ],
             'holding' => [
                 'page_key' => 'holding',
-                'title' => 'Struktur Entitas Induk PT Jawa Jaya Rooter',
-                'subtitle' => 'Drainusantara beroperasi dengan dukungan penuh entitas induk PT Jawa Jaya Rooter, menghadirkan kekuatan rantai pasok mesin mekanik dan standarisasi layanan di seluruh Nusantara.',
-                'meta_title' => 'Struktur Entitas Induk PT Jawa Jaya Rooter',
-                'meta_description' => 'Drainusantara bernaung di bawah entitas induk PT Jawa Jaya Rooter. Sinergi rantai pasok mesin mekanik, kendali mutu, dan standarisasi operasional terpadu.',
+                'title' => 'Struktur Entitas Induk PT Jawa Jaya Group',
+                'subtitle' => 'Drainusantara beroperasi dengan dukungan penuh entitas induk PT Jawa Jaya Group, menghadirkan kekuatan rantai pasok mesin mekanik dan standarisasi layanan di seluruh Nusantara.',
+                'meta_title' => 'Struktur Entitas Induk PT Jawa Jaya Group',
+                'meta_description' => 'Drainusantara bernaung di bawah entitas induk PT Jawa Jaya Group. Sinergi rantai pasok mesin mekanik, kendali mutu, dan standarisasi operasional terpadu.',
                 'hero_image' => 'images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp',
-                'content' => 'Sebagai bagian dari entitas bisnis terintegrasi PT Jawa Jaya Rooter, Drainusantara memiliki akses langsung ke inovasi teknologi sanitasi modern, ketersediaan suku cadang mesin, serta pelatihan sertifikasi teknisi berkelanjutan.',
+                'content' => 'Sebagai bagian dari entitas bisnis terintegrasi PT Jawa Jaya Group, Drainusantara memiliki akses langsung ke inovasi teknologi sanitasi modern, ketersediaan suku cadang mesin, serta pelatihan sertifikasi teknisi berkelanjutan.',
                 'sections_data' => [
-                    'holding_name' => 'PT Jawa Jaya Rooter',
+                    'holding_name' => 'PT Jawa Jaya Group',
                     'synergies' => [
                         ['title' => 'Rantai Pasok Teknologi', 'desc' => 'Pengadaan langsung unit mesin drain cleaner Ridgid dan modul spiral baja high-torque original.'],
                         ['title' => 'Pusat Diklat Teknisi', 'desc' => 'Pelatihan berkala bagi seluruh teknisi mengenai keselamatan K3, plumbing code, dan etika pelayanan hunian.'],
@@ -150,7 +150,7 @@ class CompanyPage extends Model
                 'content' => 'Drainusantara dipercaya oleh puluhan brand kuliner, hotel berbintang, dan pengelola properti untuk penanganan darurat 24 jam serta pemeliharaan berkala grease trap pencegah overflow.',
                 'sections_data' => [
                     'benefits' => [
-                        ['title' => 'Service Level Agreement (SLA) 24 Jam', 'desc' => 'Prioritas dispatch armada teknisi dalam waktu 30-45 menit untuk panggilan darurat bisnis F&B.'],
+                        ['title' => 'Service Level Agreement (SLA) 24 Jam', 'desc' => 'Prioritas dispatch armada teknisi secepatnya untuk panggilan darurat bisnis F&B.'],
                         ['title' => 'Faktur Pajak & Dokumen Resmi Lengkap', 'desc' => 'Kemudahan administrasi perusahaan dengan penagihan resmi, invoice, dan laporan berita acara foto pengerjaan.'],
                         ['title' => 'Paket Maintenance Rutin Grease Trap', 'desc' => 'Pencegahan pipa mampet berkala terjadwal di luar jam operasional resto sehingga tidak mengganggu pengunjung.'],
                     ],

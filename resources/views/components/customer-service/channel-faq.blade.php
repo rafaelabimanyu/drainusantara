@@ -97,7 +97,7 @@
                         {{ $subheading }}
                     </p>
                     <p class="text-xs text-slate-600 border-t border-slate-200 pt-3">
-                        Hotline Resmi: <a href="tel:085609009009" class="font-bold text-sky-700 hover:underline">0856-0900-9009</a> (PT Jawa Jaya Rooter).
+                        Hotline Resmi: <a href="tel:085609009009" class="font-bold text-sky-700 hover:underline">0856-0900-9009</a> (PT Jawa Jaya Group).
                     </p>
                 </div>
 
