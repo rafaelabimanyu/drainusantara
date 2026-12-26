@@ -65,6 +65,8 @@
             <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
                 <img src="{{ $heroBgImage }}" 
                      alt="Latar Belakang {{ $area->district }}" 
+                     width="1920"
+                     height="1080"
                      loading="eager"
                      decoding="async"
                      class="w-full h-full object-cover object-center opacity-45 md:opacity-60 scale-105 transition-transform duration-700">
@@ -233,6 +235,8 @@
                         <img 
                             src="{{ $presencePhoto }}" 
                             alt="Operasional Teknisi Drainusantara Hadir di {{ $area->district }}, {{ $area->city }}"
+                            width="800"
+                            height="600"
                             loading="lazy"
                             decoding="async"
                             class="w-full h-full object-cover"

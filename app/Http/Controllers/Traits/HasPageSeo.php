@@ -4,10 +4,23 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Traits;
 
+use App\Services\RegionService;
 use Artesaos\SEOTools\Facades\JsonLdMulti;
 
 trait HasPageSeo
 {
+    /**
+     * Canonical list of all served provinces derived from RegionService (single source of truth).
+     *
+     * @return array<int, string>
+     */
+    protected function getAllProvinceNames(): array
+    {
+        return array_values(array_map(
+            static fn (array $province): string => (string) $province['name'],
+            RegionService::all()
+        ));
+    }
     /**
      * Add standard About Us breadcrumbs to JSON-LD BreadcrumbList.
      */

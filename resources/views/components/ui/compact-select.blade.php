@@ -94,6 +94,16 @@
             this.selected = val;
             this.open = false;
             this.query = '';
+        },
+        toggle(isDisabled) {
+            if (isDisabled) return;
+            this.open = !this.open;
+            if (this.open) {
+                const input = this.$refs.searchInput;
+                this.$nextTick(function () { input?.focus(); });
+            } else {
+                this.query = '';
+            }
         }
      }"
      x-modelable="selected"
@@ -109,7 +119,7 @@
             aria-haspopup="listbox"
             :aria-expanded="open ? 'true' : 'false'"
             :disabled="{{ $disabledJs }}"
-            @click="if (!({{ $disabledJs }})) { open = !open; if (open) { $nextTick(() => $refs.searchInput?.focus()); } else { query = ''; } }"
+            @click="toggle({{ $disabledJs }})"
             class="w-full h-10 px-3 py-1.5 rounded-md border border-slate-300 bg-white text-xs sm:text-sm text-left text-slate-900 flex items-center justify-between gap-2 transition-colors cursor-pointer disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed focus:outline-hidden focus-visible:ring-2 {{ $ringClass }}">
         <span class="truncate"
               :class="selected ? 'text-slate-900 font-medium' : 'text-slate-500'"

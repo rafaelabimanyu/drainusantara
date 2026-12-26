@@ -19,6 +19,7 @@
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
+/public/hot.dev
 /public/storage
 /public/sitemap.xml
 /storage/*.key

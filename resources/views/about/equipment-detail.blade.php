@@ -56,7 +56,7 @@
 @endphp
 
 <!-- 2. Main Content & Sidebar -->
-<main class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200">
+<div class="py-12 lg:py-16 bg-slate-50 border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
             
@@ -73,6 +73,9 @@
                             alt="{{ $equipment->name }}" 
                             width="1200" 
                             height="750" 
+                            loading="eager"
+                            fetchpriority="high"
+                            decoding="async"
                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
                             onerror="this.onerror=null; this.src='{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}';">
                         <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1.5 shadow-md pointer-events-none">
@@ -309,6 +312,10 @@
                             <div class="w-12 h-10 rounded overflow-hidden bg-slate-900 shrink-0 border border-slate-200">
                                 <img src="{{ $other->image ?: asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}" 
                                      alt="{{ $other->name }}" 
+                                     width="96"
+                                     height="80"
+                                     loading="lazy"
+                                     decoding="async"
                                      class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0 flex-1">
@@ -327,7 +334,7 @@
 
         </div>
     </div>
-</main>
+</div>
 
 <x-media.lightbox-viewer />
 @endsection

@@ -4,7 +4,7 @@
         style="margin: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: transparent; display: none;"
         @cancel.prevent="mobileSearchOpen = false" @close="mobileSearchOpen = false"
         @keydown.tab="trapSearchFocus($event)"
-        @resize.window="if (window.innerWidth >= 1024) mobileSearchOpen = false">
+        @resize.window="if (window.innerWidth &gt;= 1024) mobileSearchOpen = false">
     <div x-show="mobileSearchOpen"
          x-transition:enter="transition-opacity ease-out duration-200"
          x-transition:enter-start="opacity-0"

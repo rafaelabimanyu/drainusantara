@@ -33,7 +33,7 @@
         </header>
 
         <!-- Main Body Content -->
-        <main class="bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-8 text-slate-700 text-sm sm:text-base leading-relaxed">
+        <article class="bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-8 text-slate-700 text-sm sm:text-base leading-relaxed">
             
             <section class="space-y-3">
                 <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
@@ -41,7 +41,7 @@
                     <span>Pendahuluan &amp; Komitmen Kami</span>
                 </h2>
                 <p>
-                    PT JAWA JAYA GROUP selaku pengelola resmi situs web <strong>Drainusantara</strong> (www.drainusantara.id) berkomitmen penuh melindungi hak privasi setiap pengunjung, pelanggan residensial, dan mitra korporat B2B. Dokumen Kebijakan Privasi ini menjelaskan bagaimana data dan informasi pribadi Anda dikumpulkan, digunakan, dilindungi, dan tidak pernah diperjualbelikan kepada pihak ketiga manapun.
+                    PT JAWA JAYA GROUP selaku pengelola resmi situs web <strong>Drainusantara</strong> (drainusantara.id) berkomitmen penuh melindungi hak privasi setiap pengunjung, pelanggan residensial, dan mitra korporat B2B. Dokumen Kebijakan Privasi ini menjelaskan bagaimana data dan informasi pribadi Anda dikumpulkan, digunakan, dilindungi, dan tidak pernah diperjualbelikan kepada pihak ketiga manapun.
                 </p>
             </section>
 
@@ -111,7 +111,7 @@
                 </div>
             </section>
 
-        </main>
+        </article>
     </div>
 </div>
 @endsection

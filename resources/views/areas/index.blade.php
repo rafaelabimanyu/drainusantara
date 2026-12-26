@@ -34,6 +34,8 @@
         <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
             <img src="{{ $heroBgImage }}"
                  alt="Jasa Saluran Pipa Mampet Seluruh Pulau Jawa, Lampung dan Bali - Armada Drainusantara"
+                 width="1920"
+                 height="1080"
                  loading="eager"
                  decoding="async"
                  class="w-full h-full object-cover object-center opacity-50 md:opacity-65 scale-105">
@@ -239,6 +241,8 @@
                             <div class="hidden sm:block w-16 h-16 rounded-lg overflow-hidden shrink-0 border border-slate-200 bg-slate-900">
                                 <img src="{{ $provImg }}"
                                      alt="Jasa Saluran Pipa Mampet {{ $province['name'] }} - Armada Drainusantara"
+                                     width="64"
+                                     height="64"
                                      loading="lazy"
                                      decoding="async"
                                      class="w-full h-full object-cover">

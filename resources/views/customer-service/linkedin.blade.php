@@ -157,7 +157,7 @@
                              class="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 pb-2 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:pb-0">
                             <article class="w-[84vw] max-w-[330px] sm:w-auto sm:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden">
                                 <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                                    <img src="{{ asset('images/dokumentasi/pembersihan-grease-trap-restoran.webp') }}" alt="Pembersihan grease trap dan pipa lemak dapur restoran" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                    <img src="{{ asset('images/dokumentasi/pembersihan-grease-trap-restoran.webp') }}" alt="Pembersihan grease trap dan pipa lemak dapur restoran" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                 </div>
                                 <div class="p-4 space-y-1">
                                     <span class="text-xs font-bold text-sky-700 block">Dapur Restoran &amp; F&amp;B</span>
@@ -167,7 +167,7 @@
                             </article>
                             <article class="w-[84vw] max-w-[330px] sm:w-auto sm:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden">
                                 <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                                    <img src="{{ asset('images/dokumentasi/proyek-pelancaran-saluran-stasiun-kai-1.webp') }}" alt="Pelancaran saluran fasilitas publik dan area komersial" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                    <img src="{{ asset('images/dokumentasi/proyek-pelancaran-saluran-stasiun-kai-1.webp') }}" alt="Pelancaran saluran fasilitas publik dan area komersial" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                 </div>
                                 <div class="p-4 space-y-1">
                                     <span class="text-xs font-bold text-sky-700 block">Fasilitas Publik &amp; Gedung</span>

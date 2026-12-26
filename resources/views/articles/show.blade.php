@@ -184,7 +184,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             <!-- Main Content Column -->
-            <main class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs">
+            <article class="lg:col-span-8 bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs">
                 
                 <!-- Placement: Image di Konten (Tengah, Ukuran Kompak & Proporsional) -->
                 @if($article->thumbnail && $article->image_placement !== 'hero')
@@ -423,7 +423,7 @@
                     </div>
                 </div>
 
-            </main>
+            </article>
 
             <!-- Sticky Sidebar Column -->
             <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">

@@ -75,6 +75,8 @@
         <div class="absolute inset-0 z-0">
             <img src="{{ $resolvedBgImage }}" 
                  alt="{{ $heading }}" 
+                 width="1920"
+                 height="600"
                  class="w-full h-full object-cover object-center filter brightness-90"
                  loading="eager"
                  decoding="async">

@@ -41,6 +41,8 @@
             <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
                 <img src="{{ $heroBgImage }}" 
                      alt="{{ $partnership->client_name }}" 
+                     width="1920"
+                     height="800"
                      loading="eager" 
                      decoding="async" 
                      class="w-full h-full object-cover object-center filter brightness-90 scale-105">

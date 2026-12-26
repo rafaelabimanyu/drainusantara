@@ -230,7 +230,10 @@ class AboutController extends Controller
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
             'address' => $this->getHeadquartersAddress(),
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'geo' => $this->getHeadquartersGeo(),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
+            'sameAs' => $this->getSameAsUrls(),
+            'areaServed' => $this->getAllProvinceNames(),
         ]);
 
         $serviceJsonLd = JsonLdMulti::newJsonLd();
@@ -243,7 +246,7 @@ class AboutController extends Controller
             'url' => $canonicalUrl,
             'image' => $imageUrl,
             'provider' => ['@id' => url('/#organization')],
-            'areaServed' => ['DKI Jakarta', 'Jawa Barat', 'Banten', 'Jawa Tengah', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
         ]);
 
         $this->addBreadcrumb(

@@ -83,7 +83,7 @@ class CustomerServiceController extends Controller
                     'telephone' => $this->formatInternationalPhone(),
                     'contactType' => 'customer service',
                     'availableLanguage' => ['Indonesian', 'English'],
-                    'areaServed' => ['Jabodetabek', 'Bandung', 'Semarang', 'Demak', 'Lampung', 'Bali'],
+                    'areaServed' => $this->getAllProvinceNames(),
                 ],
             ],
         ]);
@@ -154,7 +154,7 @@ class CustomerServiceController extends Controller
                     'telephone' => $intlPhone,
                     'contactType' => "customer service {$channel['name']}",
                     'availableLanguage' => ['Indonesian', 'English'],
-                    'areaServed' => ['Jabodetabek', 'Bandung', 'Semarang', 'Demak', 'Lampung', 'Bali'],
+                    'areaServed' => $this->getAllProvinceNames(),
                 ],
             ],
         ]);

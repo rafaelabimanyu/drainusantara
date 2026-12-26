@@ -161,6 +161,8 @@
             <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
                 <img src="{{ $heroBgImage }}" 
                      alt="Latar Belakang Wilayah {{ $provinceData['name'] }}" 
+                     width="1920"
+                     height="1080"
                      loading="eager"
                      decoding="async"
                      class="w-full h-full object-cover object-center opacity-60 md:opacity-75 scale-105 transition-transform duration-700">
@@ -699,7 +701,7 @@
                         <div class="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center rounded-lg border border-slate-200 overflow-hidden bg-white shadow-2xs hover:border-sky-300 transition-colors flex flex-col justify-between">
                             <div>
                                 <div class="relative aspect-16/10 bg-slate-900 overflow-hidden">
-                                    <img src="{{ $photo }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
+                                    <img src="{{ $photo }}" alt="{{ $item->title }}" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                     @if($hasComparison)
                                         <span class="absolute top-2 left-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-2xs">
                                             Foto Before - After
@@ -808,7 +810,7 @@
                     <div class="w-[82vw] max-w-[340px] md:w-auto md:max-w-none shrink-0 snap-center rounded-lg border border-slate-200 overflow-hidden bg-white shadow-2xs hover:border-sky-300 transition-colors flex flex-col justify-between group">
                         <div>
                             <div class="relative aspect-16/10 bg-slate-100 overflow-hidden">
-                                <img src="{{ $coverImg }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                                <img src="{{ $coverImg }}" alt="{{ $post->title }}" width="640" height="400" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
                                 <div class="absolute top-2.5 left-2.5">
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-900/80 text-white backdrop-blur-xs border border-white/20">
                                         {{ $catBadge }}

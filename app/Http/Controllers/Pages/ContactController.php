@@ -42,30 +42,32 @@ class ContactController extends Controller
         TwitterCard::setDescription($metaDesc);
         TwitterCard::setImage(asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
+        $phone = $this->formatInternationalPhone();
+        $contactImage = asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp');
+        $areaServed = $this->getAllProvinceNames();
+
         JsonLdMulti::setTitle($pageTitle);
         JsonLdMulti::setType('ContactPage');
         JsonLdMulti::addValues([
             'mainEntity' => [
                 '@type' => 'Plumber',
                 'name' => 'Drainusantara',
-                'telephone' => '+6285609009009',
+                'legalName' => 'PT Jawa Jaya Group',
+                'image' => $contactImage,
+                'telephone' => $phone,
+                'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
+                'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
+                'address' => $this->getHeadquartersAddress(),
+                'geo' => $this->getHeadquartersGeo(),
+                'sameAs' => $this->getSameAsUrls(),
                 'url' => route('contact'),
+                'areaServed' => $areaServed,
                 'contactPoint' => [
                     '@type' => 'ContactPoint',
-                    'telephone' => '+6285609009009',
+                    'telephone' => $phone,
                     'contactType' => 'customer service',
                     'availableLanguage' => ['Indonesian', 'English'],
-                    'areaServed' => [
-                        'DKI Jakarta',
-                        'Banten',
-                        'Jawa Barat',
-                        'Jawa Tengah',
-                        'D.I. Yogyakarta',
-                        'Jawa Timur',
-                        'Sumatera Utara',
-                        'Lampung',
-                        'Bali',
-                    ],
+                    'areaServed' => $areaServed,
                 ],
             ],
         ]);

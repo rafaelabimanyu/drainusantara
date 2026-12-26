@@ -61,6 +61,7 @@ class ServicePageController extends Controller
         TwitterCard::setDescription($desc);
         TwitterCard::setImage(asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp'));
 
+        $indexImage = asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp');
         JsonLdMulti::setTitle($title);
         JsonLdMulti::setDescription($desc);
         JsonLdMulti::setType('Plumber');
@@ -69,9 +70,15 @@ class ServicePageController extends Controller
             'name' => 'Drainusantara - Layanan Jasa Saluran Pipa Mampet',
             'legalName' => 'PT Jawa Jaya Group',
             'url' => route('services.index'),
+            'image' => $indexImage,
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
+            'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'address' => $this->getHeadquartersAddress(),
+            'geo' => $this->getHeadquartersGeo(),
+            'sameAs' => $this->getSameAsUrls(),
+            'areaServed' => $this->getAllProvinceNames(),
+            'parentOrganization' => $this->getParentOrganizationSchema(),
         ]);
 
         $this->addBreadcrumb(['Layanan', route('services.index')]);
@@ -197,7 +204,7 @@ class ServicePageController extends Controller
             'telephone' => $this->formatInternationalPhone(),
             'email' => (string) config('services.company.email', 'drainusantara@gmail.com'),
             'address' => $this->getHeadquartersAddress(),
-            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
         ]);
 
         // Schema JSON-LD Service
@@ -211,7 +218,7 @@ class ServicePageController extends Controller
             'provider' => [
                 '@id' => url('/#organization'),
             ],
-            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
             'offers' => \App\Models\SiteSetting::schemaOffer((int) $service['price_starting_from']),
         ]);
 

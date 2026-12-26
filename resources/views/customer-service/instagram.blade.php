@@ -153,6 +153,8 @@
                 <div class="lg:col-span-7 bg-slate-950 aspect-[16/10] lg:aspect-auto overflow-hidden">
                     <img src="{{ $featuredImg }}"
                          alt="{{ $featuredGallery->title }}"
+                         width="800"
+                         height="500"
                          loading="lazy"
                          decoding="async"
                          class="w-full h-full object-cover">
@@ -208,6 +210,8 @@
                                 <div class="aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-100">
                                     <img src="{{ $itemImg }}"
                                          alt="{{ $item->title }}"
+                                         width="640"
+                                         height="400"
                                          loading="lazy"
                                          decoding="async"
                                          class="w-full h-full object-cover">
@@ -248,7 +252,7 @@
                      class="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
                     <article class="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-200">
-                            <img src="{{ asset('images/dokumentasi/teknisi-pelancar-wastafel-mesin-ridgid.webp') }}" alt="Pelancaran pipa wastafel dapur dengan mesin Ridgid" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/dokumentasi/teknisi-pelancar-wastafel-mesin-ridgid.webp') }}" alt="Pelancaran pipa wastafel dapur dengan mesin Ridgid" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 space-y-1">
                             <span class="text-xs font-bold text-sky-700 block">Wastafel Dapur</span>
@@ -257,7 +261,7 @@
                     </article>
                     <article class="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-200">
-                            <img src="{{ asset('images/dokumentasi/proses-ridgid-spiral-floor-drain.webp') }}" alt="Proses rooter floor drain kamar mandi tanpa bongkar keramik" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/dokumentasi/proses-ridgid-spiral-floor-drain.webp') }}" alt="Proses rooter floor drain kamar mandi tanpa bongkar keramik" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 space-y-1">
                             <span class="text-xs font-bold text-sky-700 block">Floor Drain Kamar Mandi</span>
@@ -266,7 +270,7 @@
                     </article>
                     <article class="w-[82vw] max-w-[320px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-950 overflow-hidden border-b border-slate-200">
-                            <img src="{{ asset('images/dokumentasi/pelancaran-kloset-spiral-baja-profesional.webp') }}" alt="Penanganan kloset tersumbat memakai spiral baja fleksibel" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/dokumentasi/pelancaran-kloset-spiral-baja-profesional.webp') }}" alt="Penanganan kloset tersumbat memakai spiral baja fleksibel" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 space-y-1">
                             <span class="text-xs font-bold text-sky-700 block">Kloset &amp; Toilet</span>

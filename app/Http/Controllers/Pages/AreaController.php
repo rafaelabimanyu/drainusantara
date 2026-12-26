@@ -172,7 +172,7 @@ class AreaController extends Controller
             'geo' => $this->getHeadquartersGeo(),
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
-            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
             'priceRange' => \App\Models\SiteSetting::schemaPriceRange(400000),
             'parentOrganization' => $this->getParentOrganizationSchema(),
         ]);
@@ -295,12 +295,12 @@ class AreaController extends Controller
         $serviceJsonLd = JsonLdMulti::newJsonLd();
         $serviceJsonLd->setType('Service');
         $serviceJsonLd->addValues([
-            '@id' => route('area.province', ['province' => $province]) . '#service',
+            '@id' => $canonicalProvinceUrl . '#service',
             'name' => "Jasa Saluran Pipa Mampet Provinsi {$provinceData['name']}",
             'serviceType' => 'Plumbing Service',
             'description' => "Layanan pelancaran saluran pipa wastafel, kloset toilet, dan floor drain di seluruh kota wilayah {$provinceData['name']} tanpa bongkar keramik bergaransi 30 hari.",
             'provider' => [
-                '@id' => route('area.province', ['province' => $province]) . '#localbusiness',
+                '@id' => $canonicalProvinceUrl . '#localbusiness',
             ],
             'areaServed' => $provinceData['name'],
             'offers' => \App\Models\SiteSetting::schemaOffer($area->resolved_price),
@@ -308,7 +308,7 @@ class AreaController extends Controller
 
         $this->addBreadcrumb(
             ['Area Layanan', route('area.index')],
-            [$provinceData['name'], route('area.province', ['province' => $province])]
+            [$provinceData['name'], $canonicalProvinceUrl]
         );
 
         $faqs = $area->resolved_faqs;
@@ -316,7 +316,7 @@ class AreaController extends Controller
             $faqJsonLd = JsonLdMulti::newJsonLd();
             $faqJsonLd->setType('FAQPage');
             $faqJsonLd->addValues([
-                '@id' => route('area.province', ['province' => $province]) . '#faq',
+                '@id' => $canonicalProvinceUrl . '#faq',
                 'mainEntity' => array_map(static fn (array $faq): array => [
                     '@type' => 'Question',
                     'name' => $faq['question'],
@@ -1015,7 +1015,8 @@ class AreaController extends Controller
                     'bandung', 'cimahi',
                     'semarang', 'demak', 'ungaran', 'surakarta', 'solo', 'magelang', 'purwokerto', 'banyumas', 'kudus', 'tegal', 'pekalongan',
                     'yogyakarta', 'jogja', 'sleman', 'bantul',
-                    'surabaya', 'sidoarjo', 'gresik', 'malang', 'batu',
+                    'surabaya', 'sidoarjo', 'gresik', 'malang', 'batu', 'kediri', 'mojokerto', 'madiun', 'pasuruan', 'probolinggo', 'jember', 'banyuwangi', 'madura',
+                    'medan', 'sumatera utara', 'sumut', 'deli serdang', 'binjai', 'pematangsiantar', 'siantar', 'tebing tinggi', 'karo', 'langkat', 'asahan', 'simalungun', 'toba', 'samosir', 'labuhanbatu', 'nias',
                     'lampung',
                     'bali', 'denpasar', 'badung', 'gianyar', 'tabanan',
                 ];

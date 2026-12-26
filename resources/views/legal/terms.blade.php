@@ -33,7 +33,7 @@
         </header>
 
         <!-- Main Body Content -->
-        <main class="bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-8 text-slate-700 text-sm sm:text-base leading-relaxed">
+        <article class="bg-white rounded-xl border border-slate-200 p-6 sm:p-10 shadow-xs space-y-8 text-slate-700 text-sm sm:text-base leading-relaxed">
             
             <section class="space-y-3">
                 <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
@@ -111,7 +111,7 @@
                 </div>
             </section>
 
-        </main>
+        </article>
     </div>
 </div>
 @endsection

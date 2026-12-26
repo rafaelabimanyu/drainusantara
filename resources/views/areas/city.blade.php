@@ -170,6 +170,8 @@
             <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
                 <img src="{{ $heroBgImage }}" 
                      alt="Latar Belakang Wilayah {{ $cityData['name'] }}" 
+                     width="1920"
+                     height="1080"
                      loading="eager"
                      decoding="async"
                      class="w-full h-full object-cover object-center opacity-60 md:opacity-75 scale-105 transition-transform duration-700">

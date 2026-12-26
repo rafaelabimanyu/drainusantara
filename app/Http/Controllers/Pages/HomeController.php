@@ -103,7 +103,7 @@ class HomeController extends Controller
             'geo' => $this->getHeadquartersGeo(),
             'sameAs' => $this->getSameAsUrls(),
             'hasMap' => config('services.company.google_maps_url') ?: null,
-            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
             'serviceType' => [
                 'Jasa Saluran Pipa Mampet',
                 'Tukang Saluran Mampet & Pipa Tersumbat',
@@ -126,7 +126,7 @@ class HomeController extends Controller
             'provider' => [
                 '@id' => url('/#organization'),
             ],
-            'areaServed' => ['DKI Jakarta', 'Banten', 'Jawa Barat', 'Jawa Tengah', 'D.I. Yogyakarta', 'Jawa Timur', 'Sumatera Utara', 'Lampung', 'Bali'],
+            'areaServed' => $this->getAllProvinceNames(),
             'offers' => \App\Models\SiteSetting::schemaOffer(400000),
         ]);
 
@@ -141,6 +141,43 @@ class HomeController extends Controller
                 'target' => url('/pengetahuan?q={search_term_string}'),
                 'query-input' => 'required name=search_term_string',
             ],
+        ]);
+
+        $homeFaqs = [
+            [
+                'question' => 'Apakah pengerjaan benar-benar 100% tanpa bongkar keramik atau lantai?',
+                'answer' => 'Benar, 100% tanpa bongkar ubin keramik! Kami menggunakan mesin drain rooter fleksibel berteknologi spiral baja yang mampu meliuk mengikuti belokan pipa (knee/elbow) hingga ke titik sumbatan. Mesin ini mengikis kerak minyak beku atau menarik benda asing keluar tanpa melukai pipa PVC hunian Anda.',
+            ],
+            [
+                'question' => 'Berapa lama estimasi waktu pengerjaan saluran mampet?',
+                'answer' => (string) config('service_facts.duration_answer'),
+            ],
+            [
+                'question' => 'Bagaimana syarat dan klaim Garansi 30 Hari Drainusantara?',
+                'answer' => 'Setiap pengerjaan kami berikan nota garansi resmi selama 30 hari kalender. Apabila dalam kurun waktu tersebut saluran pada titik yang sama mengalami mampet kembali, teknisi kami siap datang kembali untuk penanganan ulang tanpa dipungut biaya jasa tambahan apapun.',
+            ],
+            [
+                'question' => 'Mengapa tidak disarankan menggunakan soda api?',
+                'answer' => 'Soda api bereaksi menghasilkan panas eksotermik di atas 90°C sehingga sangat rentan membengkokkan pipa PVC dan merusak lem sambungan pipa. Selain itu, soda api yang bereaksi dengan minyak makanan akan mengeras menjadi sabun padat seperti batu semen (saponifikasi), yang justru membuat pipa tersumbat total secara permanen.',
+            ],
+            [
+                'question' => 'Bagaimana cara memesan jadwal kedatangan teknisi?',
+                'answer' => 'Cukup klik tombol hijau WhatsApp "Panggil Teknisi via WhatsApp" di website ini untuk terhubung langsung dengan admin kami. Sampaikan jenis masalah saluran Anda beserta alamat, teknisi terdekat akan segera dijadwalkan meluncur menuju lokasi Anda.',
+            ],
+        ];
+
+        $faqJsonLd = JsonLdMulti::newJsonLd();
+        $faqJsonLd->setType('FAQPage');
+        $faqJsonLd->addValues([
+            '@id' => url('/#faq'),
+            'mainEntity' => array_map(static fn (array $faq): array => [
+                '@type' => 'Question',
+                'name' => $faq['question'],
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => $faq['answer'],
+                ],
+            ], $homeFaqs),
         ]);
 
         $services = Cache::remember('landing.services', 86400, function () {

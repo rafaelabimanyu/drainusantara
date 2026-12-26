@@ -47,6 +47,7 @@ final class SafeJsonLdMulti extends JsonLdMulti
                     unset($raw['name'], $raw['description'], $raw['image']);
                 }
 
+                $raw = self::stripEmptyValues($raw);
                 $data = array_merge(['@context' => 'https://schema.org'], $raw);
 
                 $html .= '<script type="application/ld+json">'.json_encode(
@@ -57,5 +58,36 @@ final class SafeJsonLdMulti extends JsonLdMulti
         }
 
         return $html;
+    }
+
+    /**
+     * Recursively remove null and empty-string properties so JSON-LD never emits invalid empty fields.
+     *
+     * @param  array<mixed>  $data
+     * @return array<mixed>
+     */
+    private static function stripEmptyValues(array $data): array
+    {
+        $isList = array_is_list($data);
+        $cleaned = [];
+
+        foreach ($data as $key => $value) {
+            if (is_array($value)) {
+                $value = self::stripEmptyValues($value);
+                if ($value === []) {
+                    continue;
+                }
+            } elseif ($value === null || $value === '') {
+                continue;
+            }
+
+            if ($isList) {
+                $cleaned[] = $value;
+            } else {
+                $cleaned[$key] = $value;
+            }
+        }
+
+        return $cleaned;
     }
 }

@@ -16,6 +16,7 @@ use App\Services\RegionService;
 use App\Support\PageMetadata;
 use Artesaos\SEOTools\Facades\OpenGraph;
 use Artesaos\SEOTools\Facades\SEOMeta;
+use Artesaos\SEOTools\Facades\TwitterCard;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
@@ -37,9 +38,15 @@ class SitemapController extends Controller
         SEOMeta::setCanonical(route('sitemap.html'));
         SEOMeta::setRobots('noindex, follow');
 
+        $sitemapDesc = 'Peta situs resmi Drainusantara: panduan navigasi lengkap menuju katalog layanan pelancar pipa mampet, cakupan wilayah, portofolio, dan artikel edukasi.';
+        $sitemapImage = asset('images/drainusantara-jasa-saluran-pipa-mampet-teknisi-profesional.webp');
         OpenGraph::setTitle('Peta Situs Resmi | Navigasi Lengkap Drainusantara');
-        OpenGraph::setDescription('Peta situs resmi Drainusantara: panduan navigasi lengkap menuju katalog layanan pelancar pipa mampet, cakupan wilayah, portofolio, dan artikel edukasi.');
+        OpenGraph::setDescription($sitemapDesc);
         OpenGraph::setUrl(route('sitemap.html'));
+        OpenGraph::addImage($sitemapImage);
+
+        TwitterCard::setDescription($sitemapDesc);
+        TwitterCard::setImage($sitemapImage);
 
         $this->addBreadcrumb(['Peta Situs', route('sitemap.html')]);
 
@@ -409,15 +416,8 @@ class SitemapController extends Controller
         $urls[] = ['loc' => route('about.warranty'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
         $urls[] = ['loc' => route('about.faq'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
         $urls[] = ['loc' => route('legal.terms'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'monthly', 'priority' => '0.5'];
+        // Keep only /customer-service hub indexable; channel bio sub-pages use noindex, follow.
         $urls[] = ['loc' => route('customer-service.index'), 'lastmod' => $fallbackLastmod, 'changefreq' => 'weekly', 'priority' => '0.8'];
-        foreach (array_keys(config('customer_service.channels', [])) as $csSlug) {
-            $urls[] = [
-                'loc' => route('customer-service.show', ['socialMedia' => $csSlug]),
-                'lastmod' => $fallbackLastmod,
-                'changefreq' => 'weekly',
-                'priority' => '0.8',
-            ];
-        }
 
         $provinces = RegionService::all();
         foreach ($provinces as $provSlug => $prov) {

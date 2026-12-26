@@ -144,7 +144,7 @@
                         <div class="flex items-start justify-between gap-3 mb-3">
                             <div class="flex items-center gap-2.5">
                                 @if(!empty($review['avatar_url']))
-                                    <img src="{{ $review['avatar_url'] }}" alt="{{ $review['customer_name'] }}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200" loading="lazy">
+                                    <img src="{{ $review['avatar_url'] }}" alt="{{ $review['customer_name'] }}" width="40" height="40" class="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200" loading="lazy" decoding="async">
                                 @else
                                     <div class="w-10 h-10 rounded-full {{ $review['avatar_bg'] ?? 'bg-sky-700' }} text-white text-xs font-black flex items-center justify-center shrink-0 shadow-2xs">
                                         {{ $review['initials'] ?? 'DN' }}

@@ -138,7 +138,7 @@
                         @endphp
                         <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50 flex flex-col justify-between card-lift">
                             <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                                <img src="{{ $eqImg }}" alt="{{ $eq->name }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                                <img src="{{ $eqImg }}" alt="{{ $eq->name }}" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                             </div>
                             <div class="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                                 <div class="space-y-2.5">
@@ -183,7 +183,7 @@
                      class="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pb-0">
                     <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                            <img src="{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}" alt="Mesin spiral baja Ridgid K-50 Drainusantara" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/TOOLKIT/mesin-rooter-ridgid-k50-spiral-baja.webp') }}" alt="Mesin spiral baja Ridgid K-50 Drainusantara" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 sm:p-5 space-y-2">
                             <span class="text-xs font-bold text-sky-700 block">Mesin Spiral Baja</span>
@@ -193,7 +193,7 @@
                     </article>
                     <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                            <img src="{{ asset('assets/TOOLKIT/inspeksi-cctv-set-lengkap-drainusantara.webp') }}" alt="Kamera endoskopi CCTV IP68 30 meter Drainusantara" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/TOOLKIT/inspeksi-cctv-set-lengkap-drainusantara.webp') }}" alt="Kamera endoskopi CCTV IP68 30 meter Drainusantara" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 sm:p-5 space-y-2">
                             <span class="text-xs font-bold text-sky-700 block">Kamera Diagnostik</span>
@@ -203,7 +203,7 @@
                     </article>
                     <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
                         <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                            <img src="{{ asset('assets/TOOLKIT/hydro-jetting-high-pressure-hose.webp') }}" alt="Selang high pressure hydro-jetting 100 sampai 200 bar" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('assets/TOOLKIT/hydro-jetting-high-pressure-hose.webp') }}" alt="Selang high pressure hydro-jetting 100 sampai 200 bar" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 sm:p-5 space-y-2">
                             <span class="text-xs font-bold text-sky-700 block">Tekanan Tinggi</span>
@@ -242,7 +242,7 @@
                  class="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0">
                 <div class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col">
                     <div class="aspect-[16/9] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                        <img src="{{ asset('assets/TOOLKIT/kabel-spiral-baja-flexible-rotary.webp') }}" alt="Kabel spiral baja lentur rotary rooter" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <img src="{{ asset('assets/TOOLKIT/kabel-spiral-baja-flexible-rotary.webp') }}" alt="Kabel spiral baja lentur rotary rooter" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     </div>
                     <div class="p-4 sm:p-6 space-y-3">
                         <h3 class="text-lg font-extrabold text-slate-900">Cukup Mesin Spiral Rotary Rooter</h3>
@@ -256,7 +256,7 @@
                 </div>
                 <div class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col">
                     <div class="aspect-[16/9] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                        <img src="{{ asset('images/dokumentasi/inspeksi-cctv-saluran-kloset-mampet.webp') }}" alt="Inspeksi visual kamera CCTV dalam saluran pipa mampet" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <img src="{{ asset('images/dokumentasi/inspeksi-cctv-saluran-kloset-mampet.webp') }}" alt="Inspeksi visual kamera CCTV dalam saluran pipa mampet" width="640" height="360" loading="lazy" decoding="async" class="w-full h-full object-cover">
                     </div>
                     <div class="p-4 sm:p-6 space-y-3">
                         <h3 class="text-lg font-extrabold text-slate-900">Perlu Inspeksi Kamera CCTV IP68 30M</h3>

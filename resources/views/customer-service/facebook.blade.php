@@ -361,7 +361,7 @@
                      class="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 no-scrollbar gap-4 -mx-4 px-4 pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0">
                     <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden">
                         <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                            <img src="{{ asset('images/dokumentasi/pelancaran-wastafel-mampet-rumah-warga.webp') }}" alt="Pelancaran saluran wastafel mampet di rumah warga" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/dokumentasi/pelancaran-wastafel-mampet-rumah-warga.webp') }}" alt="Pelancaran saluran wastafel mampet di rumah warga" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
                             <div>
@@ -372,7 +372,7 @@
                     </article>
                     <article class="w-[84vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start bg-white border border-slate-200 rounded-lg overflow-hidden">
                         <div class="aspect-[16/10] bg-slate-900 border-b border-slate-200 overflow-hidden">
-                            <img src="{{ asset('images/dokumentasi/pelancar-bak-kontrol-perumahan-warga.webp') }}" alt="Pelancaran bak kontrol saluran utama di perumahan warga" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/dokumentasi/pelancar-bak-kontrol-perumahan-warga.webp') }}" alt="Pelancaran bak kontrol saluran utama di perumahan warga" width="640" height="400" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
