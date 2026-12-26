@@ -5,6 +5,7 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
+/docs
 /.codex
 /.cursor/
 /.idea
@@ -13,11 +14,13 @@
 /.vscode
 /.zed
 /auth.json
+/graphify-out/
 /node_modules
 /public/build
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage
+/public/sitemap.xml
 /storage/*.key
 /storage/pail
 /vendor
